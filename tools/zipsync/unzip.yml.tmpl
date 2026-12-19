@@ -1,0 +1,109 @@
+# unzip.yml, phiên bản 2 (2026-12-02): thêm đồng bộ xóa tệp dư (có rào chắn an toàn).
+name: Giải nén zip
+
+# Cách dùng: tải đúng 1 tệp .zip lên thư mục gốc của kho, rồi vào Actions > "Giải nén zip" > Run workflow.
+# Giữ nguyên các ô mặc định là đủ. Kết quả ghi ngay ở tiêu đề commit "Giai nen du an ...":
+#   - "(xoa N tep du)": đã xóa N tệp có trong kho nhưng không có trong zip (thân commit liệt kê tên).
+#   - "(khong xoa tep du: ...)": zip thiếu tệp đặc trưng hoặc vượt giới hạn an toàn nên KHÔNG xóa gì, chỉ ghi đè.
+on:
+  workflow_dispatch:
+    inputs:
+      xoa_tep_du:
+        description: "Xóa tệp dư: tệp có trong kho nhưng không có trong zip (bỏ chọn = chỉ ghi đè như trước)"
+        type: boolean
+        default: true
+      cho_phep_xoa_nhieu:
+        description: "Cho phép xóa nhiều tệp, vượt giới hạn an toàn (chỉ chọn khi chắc zip là bản đầy đủ)"
+        type: boolean
+        default: false
+
+# GITHUB_TOKEN chỉ cần quyền ghi nội dung để đẩy commit.
+permissions:
+  contents: write
+
+# Mỗi lúc chỉ chạy một lượt giải nén; lượt sau xếp hàng chờ chứ không bị hủy.
+concurrency:
+  group: giai-nen-zip
+  cancel-in-progress: false
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Giải nén, xóa tệp dư và commit
+        env:
+          # Giá trị ô nhập đi qua biến môi trường (không chèn thẳng vào mã lệnh) để không thể chèn lệnh.
+          XOA_TEP_DU: ${{ inputs.xoa_tep_du }}
+          CHO_PHEP_XOA_NHIEU: ${{ inputs.cho_phep_xoa_nhieu }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+
+          # ===== Cấu hình đồng bộ xóa tệp dư (chỉnh ở đây nếu cấu trúc dự án đổi) =====
+          # Zip phải chứa đủ các tệp này mới được coi là bản đầy đủ của dự án; thiếu bất kỳ tệp nào thì KHÔNG xóa gì.
+          markers=(settings.gradle.kts app/build.gradle.kts)
+          # Giới hạn an toàn: định xóa nhiều hơn tỉ lệ này (% số tệp trong kho, tối thiểu 10 tệp) thì dừng,
+          # trừ khi chọn ô "Cho phép xóa nhiều tệp".
+          max_percent=40
+          # ==============================================================================
+
+          zips=(*.zip)
+          if [ "${#zips[@]}" -ne 1 ]; then
+            echo "::error::Cần đúng 1 tệp .zip ở thư mục gốc, hiện có ${#zips[@]}"
+            exit 1
+          fi
+          zipfile="${zips[0]}"
+
+          tmp="$(mktemp -d)"
+          unzip -o -q "./$zipfile" -d "$tmp"
+          rm -rf "$tmp/__MACOSX"
+          shopt -s dotglob
+          entries=("$tmp"/*)
+          src="$tmp"
+          if [ "${#entries[@]}" -eq 1 ] && [ -d "${entries[0]}" ]; then
+            src="${entries[0]}"
+            echo "Zip có thư mục bọc ngoài: $(basename "$src") -> lấy nội dung bên trong"
+          fi
+          # Không bao giờ lấy .github (GITHUB_TOKEN không được sửa workflow) và .git (sẽ phá kho) từ zip.
+          rm -rf "$src/.github" "$src/.git"
+
+          # Mã đồng bộ xóa tệp dư (Python). Chạy ở chế độ cô lập (-I): bỏ qua biến môi trường PYTHON* và thư mục người dùng.
+          tools="$(mktemp -d)"
+          cat > "$tools/zipsync.py" <<'PY'
+          @@ZIPSYNC@@
+          PY
+
+          msg_file="$tools/message.txt"
+          printf 'Giai nen du an\n' > "$msg_file"
+
+          lower() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
+          case "$(lower "${XOA_TEP_DU:-true}")" in
+            false|0|no|off)
+              echo "Đã tắt xóa tệp dư: chỉ ghi đè như trước."
+              ;;
+            *)
+              # Dạng --tùy-chọn=giá-trị để tên tệp bắt đầu bằng dấu gạch ngang (vd "-x.zip") không bị hiểu thành tùy chọn.
+              args=(--src="$src" --zip="$zipfile" --message-file="$msg_file" --max-percent="$max_percent")
+              for m in "${markers[@]}"; do args+=(--marker="$m"); done
+              case "$(lower "${CHO_PHEP_XOA_NHIEU:-false}")" in
+                true|1|yes|on) args+=(--allow-many) ;;
+              esac
+              python3 -I "$tools/zipsync.py" "${args[@]}"
+              ;;
+          esac
+
+          # Tệp dư đã được xóa ở bước trên, nên chép đè bây giờ cũng giải quyết được xung đột tệp/thư mục trùng tên.
+          cp -a "$src"/. .
+          rm -- "$zipfile"
+          if [ -f gradlew ]; then chmod +x gradlew; fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -F "$msg_file"
+          git push origin HEAD
+          git show --shortstat --format='Đã commit %h: %s' HEAD

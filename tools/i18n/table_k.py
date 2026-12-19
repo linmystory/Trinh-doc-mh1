@@ -1,0 +1,53 @@
+# -*- coding: utf-8 -*-
+# Chuỗi thêm ở v2.35.0: quét mã QR/mã vạch, hỏi thêm về ảnh bằng AI đám mây, danh sách mô hình theo nhà cung cấp (kèm nút tải).
+# Cột: khóa, en, vi, fr, es, ru, ar, zh.
+K = [
+    # --- Chế độ quét mã ---
+    ("cam_mode_code", "Scan QR code or barcode", "Quét mã QR, mã vạch", "Scanner un code QR ou un code-barres", "Escanear código QR o de barras", "Сканировать QR-код или штрихкод", "مسح رمز QR أو الباركود", "扫描二维码或条形码"),
+    ("cam_mode_code_hint", "Point the camera at a QR code or barcode", "Hãy hướng camera vào mã QR hoặc mã vạch", "Dirigez la caméra vers un code QR ou un code-barres", "Apunta la cámara a un código QR o de barras", "Направьте камеру на QR-код или штрихкод", "وجّه الكاميرا نحو رمز QR أو الباركود", "请将相机对准二维码或条形码"),
+    # --- Hỏi thêm về ảnh ---
+    ("cam_btn_ask", "Ask a question about the last photo", "Hỏi thêm về ảnh vừa chụp", "Poser une question sur la dernière photo", "Hacer una pregunta sobre la última foto", "Задать вопрос о последнем фото", "اطرح سؤالًا عن آخر صورة", "就上一张照片提问"),
+    ("cam_ask_no_photo", "No photo yet. First take a photo and describe it with cloud AI", "Chưa có ảnh. Hãy chụp và mô tả bằng AI đám mây trước", "Pas encore de photo. Prenez d'abord une photo et décrivez-la avec l'IA en ligne", "Aún no hay foto. Primero haz una foto y descríbela con IA en la nube", "Фото пока нет. Сначала сфотографируйте и опишите его облачным ИИ", "لا توجد صورة بعد. التقط صورة أولًا وصفها بالذكاء الاصطناعي السحابي", "还没有照片。请先拍照并用云端 AI 描述"),
+    ("cam_ask_title", "Ask about the photo", "Hỏi thêm về ảnh", "Question sur la photo", "Preguntar sobre la foto", "Вопрос о фото", "سؤال عن الصورة", "就照片提问"),
+    ("cam_ask_body", "Your question and the same photo will be sent again to %1$s.", "Câu hỏi và chính bức ảnh vừa rồi sẽ được gửi lại cho %1$s.", "Votre question et la même photo seront renvoyées à %1$s.", "Tu pregunta y la misma foto se enviarán de nuevo a %1$s.", "Ваш вопрос и то же фото будут снова отправлены в %1$s.", "سيتم إرسال سؤالك والصورة نفسها مرة أخرى إلى %1$s.", "你的问题和同一张照片将再次发送给 %1$s。"),
+    ("cam_ask_hint", "Type your question", "Nhập câu hỏi của bạn", "Saisissez votre question", "Escribe tu pregunta", "Введите ваш вопрос", "اكتب سؤالك", "请输入你的问题"),
+    ("cam_ask_send", "Send question", "Gửi câu hỏi", "Envoyer la question", "Enviar pregunta", "Отправить вопрос", "إرسال السؤال", "发送问题"),
+    ("cam_ask_empty", "You have not typed a question", "Bạn chưa nhập câu hỏi", "Vous n'avez pas saisi de question", "No has escrito ninguna pregunta", "Вы не ввели вопрос", "لم تكتب سؤالًا", "你还没有输入问题"),
+    ("cam_ask_sending", "Asking %1$s", "Đang hỏi %1$s", "Question envoyée à %1$s", "Preguntando a %1$s", "Спрашиваю %1$s", "جارٍ سؤال %1$s", "正在询问 %1$s"),
+    # --- Lời đọc cho mã QR / mã vạch ---
+    ("code_fmt_qr", "QR code", "Mã QR", "Code QR", "Código QR", "QR-код", "رمز QR", "二维码"),
+    ("code_fmt_bar", "Barcode", "Mã vạch", "Code-barres", "Código de barras", "Штрихкод", "باركود", "条形码"),
+    ("code_fmt_named", "%1$s code", "Mã %1$s", "Code %1$s", "Código %1$s", "Код %1$s", "رمز %1$s", "%1$s 码"),
+    ("code_url", "web link %1$s", "đường dẫn %1$s", "lien web %1$s", "enlace web %1$s", "веб-ссылка %1$s", "رابط ويب %1$s", "网址 %1$s"),
+    ("code_wifi", "Wi-Fi network %1$s, security %2$s", "mạng Wi-Fi %1$s, bảo mật %2$s", "réseau Wi-Fi %1$s, sécurité %2$s", "red Wi-Fi %1$s, seguridad %2$s", "сеть Wi-Fi %1$s, защита %2$s", "شبكة Wi-Fi %1$s، الأمان %2$s", "Wi-Fi 网络 %1$s，安全类型 %2$s"),
+    ("code_wifi_bad", "Wi-Fi code that cannot be read", "mã Wi-Fi không đọc được", "code Wi-Fi illisible", "código Wi-Fi ilegible", "нечитаемый код Wi-Fi", "رمز Wi-Fi غير مقروء", "无法读取的 Wi-Fi 码"),
+    ("code_sec_open", "open, no password", "mở, không mật khẩu", "ouvert, sans mot de passe", "abierta, sin contraseña", "открытая, без пароля", "مفتوحة بدون كلمة مرور", "开放，无密码"),
+    ("code_sec_password", "password protected", "có mật khẩu", "protégé par mot de passe", "protegida con contraseña", "защищена паролем", "محمية بكلمة مرور", "有密码"),
+    ("code_wifi_pass_hidden", "The password is in the code but is not read aloud", "Mật khẩu có trong mã nhưng không được đọc to", "Le mot de passe est dans le code mais n'est pas lu à voix haute", "La contraseña está en el código pero no se lee en voz alta", "Пароль есть в коде, но не зачитывается вслух", "كلمة المرور موجودة في الرمز لكنها لا تُقرأ بصوت عالٍ", "密码在码中，但不会朗读出来"),
+    ("code_phone", "phone number %1$s", "số điện thoại %1$s", "numéro de téléphone %1$s", "número de teléfono %1$s", "номер телефона %1$s", "رقم الهاتف %1$s", "电话号码 %1$s"),
+    ("code_email", "email address %1$s", "địa chỉ thư điện tử %1$s", "adresse e-mail %1$s", "dirección de correo %1$s", "адрес электронной почты %1$s", "عنوان البريد الإلكتروني %1$s", "电子邮件地址 %1$s"),
+    ("code_sms", "text message to %1$s", "tin nhắn tới số %1$s", "SMS au %1$s", "mensaje de texto al %1$s", "SMS на номер %1$s", "رسالة نصية إلى %1$s", "发给 %1$s 的短信"),
+    ("code_sms_body", "text message to %1$s: %2$s", "tin nhắn tới số %1$s, nội dung: %2$s", "SMS au %1$s : %2$s", "mensaje de texto al %1$s: %2$s", "SMS на номер %1$s: %2$s", "رسالة نصية إلى %1$s: %2$s", "发给 %1$s 的短信：%2$s"),
+    ("code_geo", "location, latitude %1$s, longitude %2$s", "vị trí, vĩ độ %1$s, kinh độ %2$s", "position, latitude %1$s, longitude %2$s", "ubicación, latitud %1$s, longitud %2$s", "место, широта %1$s, долгота %2$s", "موقع، خط العرض %1$s، خط الطول %2$s", "位置，纬度 %1$s，经度 %2$s"),
+    ("code_contact", "contact card %1$s", "danh bạ %1$s", "fiche de contact %1$s", "tarjeta de contacto %1$s", "контакт %1$s", "بطاقة اتصال %1$s", "名片 %1$s"),
+    ("code_contact_phone", "phone %1$s", "điện thoại %1$s", "téléphone %1$s", "teléfono %1$s", "телефон %1$s", "الهاتف %1$s", "电话 %1$s"),
+    ("code_contact_email", "email %1$s", "thư điện tử %1$s", "e-mail %1$s", "correo %1$s", "почта %1$s", "البريد الإلكتروني %1$s", "邮箱 %1$s"),
+    ("code_contact_org", "organization %1$s", "tổ chức %1$s", "organisation %1$s", "organización %1$s", "организация %1$s", "المؤسسة %1$s", "单位 %1$s"),
+    ("code_event", "calendar event %1$s", "lịch hẹn %1$s", "événement %1$s", "evento de calendario %1$s", "событие календаря %1$s", "حدث في التقويم %1$s", "日历事件 %1$s"),
+    ("code_event_start", "starts %1$s", "bắt đầu %1$s", "début %1$s", "empieza %1$s", "начало %1$s", "يبدأ %1$s", "开始时间 %1$s"),
+    ("code_event_place", "at %1$s", "tại %1$s", "lieu %1$s", "en %1$s", "место %1$s", "في %1$s", "地点 %1$s"),
+    ("code_product", "product number %1$s", "mã sản phẩm %1$s", "numéro de produit %1$s", "número de producto %1$s", "номер товара %1$s", "رقم المنتج %1$s", "商品编号 %1$s"),
+    ("code_isbn", "book ISBN %1$s", "sách, số ISBN %1$s", "livre, ISBN %1$s", "libro, ISBN %1$s", "книга, ISBN %1$s", "كتاب، رقم ISBN %1$s", "图书，ISBN %1$s"),
+    ("code_text", "content: %1$s", "nội dung: %1$s", "contenu : %1$s", "contenido: %1$s", "содержимое: %1$s", "المحتوى: %1$s", "内容：%1$s"),
+    # --- Cài đặt AI: danh sách mô hình ---
+    ("cs_models_load", "Load model list", "Tải danh sách mô hình", "Charger la liste des modèles", "Cargar lista de modelos", "Загрузить список моделей", "تحميل قائمة النماذج", "加载模型列表"),
+    ("cs_models_loading", "Loading the model list", "Đang tải danh sách mô hình", "Chargement de la liste des modèles", "Cargando la lista de modelos", "Загружаю список моделей", "جارٍ تحميل قائمة النماذج", "正在加载模型列表"),
+    ("cs_models_loaded", "Model list updated", "Đã cập nhật danh sách mô hình", "Liste des modèles mise à jour", "Lista de modelos actualizada", "Список моделей обновлён", "تم تحديث قائمة النماذج", "模型列表已更新"),
+    ("cs_models_failed", "Could not load the list. You can still type a model name", "Không tải được danh sách. Bạn vẫn có thể tự gõ tên mô hình", "Impossible de charger la liste. Vous pouvez toujours saisir un nom de modèle", "No se pudo cargar la lista. Aún puedes escribir el nombre de un modelo", "Не удалось загрузить список. Вы всё равно можете ввести название модели", "تعذّر تحميل القائمة. ما زال بإمكانك كتابة اسم النموذج", "无法加载列表。你仍然可以手动输入模型名称"),
+    ("cs_models_empty", "The provider returned no usable models. Type a model name instead", "Nhà cung cấp không trả về mô hình dùng được. Hãy tự gõ tên mô hình", "Le fournisseur n'a renvoyé aucun modèle utilisable. Saisissez un nom de modèle", "El proveedor no devolvió modelos utilizables. Escribe el nombre de un modelo", "Поставщик не вернул подходящих моделей. Введите название модели", "لم يُرجع المزوّد نماذج صالحة. اكتب اسم النموذج بنفسك", "服务商没有返回可用的模型。请手动输入模型名称"),
+    ("cs_models_need_key", "Paste the API key first, then load the list", "Hãy dán khóa API trước rồi mới tải danh sách", "Collez d'abord la clé API, puis chargez la liste", "Primero pega la clave API y luego carga la lista", "Сначала вставьте ключ API, затем загрузите список", "الصق مفتاح API أولًا ثم حمّل القائمة", "请先粘贴 API 密钥，再加载列表"),
+    ("cs_models_suggested", "Suggested models, not yet checked against your account. Press Load model list to see the real list", "Các mô hình gợi ý, chưa kiểm với tài khoản của bạn. Bấm Tải danh sách mô hình để xem danh sách thật", "Modèles suggérés, non vérifiés avec votre compte. Appuyez sur Charger la liste des modèles pour voir la vraie liste", "Modelos sugeridos, aún sin comprobar con tu cuenta. Pulsa Cargar lista de modelos para ver la lista real", "Рекомендуемые модели, не проверенные для вашего аккаунта. Нажмите «Загрузить список моделей», чтобы увидеть настоящий список", "نماذج مقترحة لم يتم التحقق منها مع حسابك. اضغط تحميل قائمة النماذج لرؤية القائمة الحقيقية", "推荐的模型，尚未用你的账号核对。点击“加载模型列表”查看真实列表"),
+    ("cs_models_live", "Models available to your account", "Các mô hình tài khoản của bạn dùng được", "Modèles disponibles pour votre compte", "Modelos disponibles para tu cuenta", "Модели, доступные вашему аккаунту", "النماذج المتاحة لحسابك", "你的账号可用的模型"),
+    ("cs_models_none", "No suggestions for this provider. Press Load model list or type a model name", "Nhà cung cấp này chưa có gợi ý. Hãy bấm Tải danh sách mô hình hoặc tự gõ tên mô hình", "Aucune suggestion pour ce fournisseur. Appuyez sur Charger la liste des modèles ou saisissez un nom de modèle", "No hay sugerencias para este proveedor. Pulsa Cargar lista de modelos o escribe el nombre de un modelo", "Для этого поставщика нет рекомендаций. Нажмите «Загрузить список моделей» или введите название модели", "لا توجد اقتراحات لهذا المزوّد. اضغط تحميل قائمة النماذج أو اكتب اسم النموذج", "该服务商暂无推荐。请点击“加载模型列表”或手动输入模型名称"),
+    ("cs_model_selected", "Selected model %1$s", "Đã chọn mô hình %1$s", "Modèle %1$s sélectionné", "Modelo %1$s seleccionado", "Выбрана модель %1$s", "تم اختيار النموذج %1$s", "已选择模型 %1$s"),
+]

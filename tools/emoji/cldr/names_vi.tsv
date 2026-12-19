@@ -1,0 +1,2326 @@
+# CLDR 49.0.0, ngôn ngữ vi: tên emoji (trường "tts") CHÉP NGUYÊN VĂN từ cldr-json, không sửa/dịch lại/rút gọn.
+# Nguồn: cldr-annotations-full/annotations/vi/annotations.json (sha256 76881dfc7dce10be23076ce502f5303ca07c4b146804206301152dae52c6ae19)
+#        cldr-annotations-derived-full/annotationsDerived/vi/annotations.json (sha256 d28796666cdd7e977b2b9dca44337589ec9945538a811da3e415564b7c291e96)
+# Thứ tự: như trong tệp JSON (annotations trước, annotationsDerived sau). Mục: 2321; bỏ 2040 mục có màu da đi kèm ký tự khác.
+# MÃ (hex, nối bằng '-', giữ nguyên U+FE0F)<TAB>tên
+007B	dấu ngoặc nhọn mở
+1F3FB	màu da sáng
+1F3FC	màu da sáng trung bình
+1F3FD	màu da trung bình
+1F3FE	màu da tối trung bình
+1F3FF	màu da tối
+203E	đường trên đầu
+005F	dấu gạch dưới
+002D	dấu gạch nối-dấu trừ
+2010	dấu gạch nối
+2013	dấu gạch ngắn
+2014	dấu gạch dài
+2015	dấu gạch ngang dài
+30FB	dấu chấm giữa katakana
+002C	dấu phẩy
+060C	dấu phẩy ả rập
+3001	dấu phẩy tượng hình
+003B	dấu chấm phẩy
+061B	dấu chấm phẩy ả rập
+003A	dấu hai chấm
+0021	dấu chấm than
+00A1	dấu chấm than ngược
+003F	dấu hỏi
+00BF	dấu hỏi ngược
+061F	dấu hỏi ả rập
+203D	dấu hỏi than
+002E	dấu chấm
+2026	dấu ba chấm
+3002	dấu chấm tượng hình
+00B7	dấu chấm giữa dòng
+0027	dấu móc lửng máy chữ
+2018	dấu móc lửng trái
+2019	dấu móc lửng phải
+201A	dấu móc dưới phải
+201C	dấu nháy kép trái
+201D	dấu nháy kép phải
+201E	dấu nháy kép dưới phải
+00AB	dấu ngoặc kép trái
+00BB	dấu ngoặc kép phải
+0029	dấu ngoặc đơn đóng
+005B	dấu ngoặc vuông mở
+005D	dấu ngoặc vuông đóng
+007D	dấu ngoặc nhọn đóng
+3008	dấu ngoặc góc mở
+3009	dấu ngoặc góc đóng
+300A	dấu ngoặc góc kép mở
+300B	dấu ngoặc góc kép đóng
+300C	dấu ngoặc chữ L mở
+300D	dấu ngoặc chữ L đóng
+300E	dấu ngoặc chữ L rỗng mở
+300F	dấu ngoặc chữ L rỗng đóng
+3010	dấu ngoặc thấu kính đen mở
+3011	dấu ngoặc thấu kính đen đóng
+3014	dấu ngoặc mai rùa mở
+3015	dấu ngoặc mai rùa đóng
+3016	dấu ngoặc thấu kính rỗng mở
+3017	dấu ngoặc thấu kính rỗng đóng
+00A7	mục
+00B6	dấu ngắt đoạn
+0040	a còng
+002A	dấu hoa thị
+002F	dấu sổ chéo
+005C	dấu sổ ngược
+0026	dấu và
+0023	dấu thăng
+0025	phần trăm
+2030	phần nghìn
+2020	biểu tượng kiếm ngược
+2021	biểu tượng song kiếm
+2022	dấu đầu câu
+2027	dấu chấm nối
+2032	dấu nháy
+2033	dấu nháy kép
+2034	dấu nháy ba
+2038	dấu sót
+203B	dấu tham chiếu
+2042	dấu chia văn bản
+0060	dấu huyền
+00B4	dấu sắc
+005E	dấu mũ
+00A8	dấu tách đôi
+00B0	độ
+2117	bản quyền ghi âm
+2190	mũi tên hướng trái
+219A	mũi tên trái có dấu gạch chéo
+2192	mũi tên hướng phải
+219B	mũi tên phải có dấu gạch chéo
+2191	mũi tên hướng lên
+2193	mũi tên hướng xuống
+219C	mũi tên sóng trái
+219D	mũi tên sóng phải
+219E	mũi tên trái hai đầu
+219F	mũi tên hướng lên hai đầu
+21A0	mũi tên phải hai đầu
+21A1	mũi tên hướng xuống hai đầu
+21A2	mũi tên trái có đuôi
+21A3	mũi tên phải có đuôi
+21A4	mũi tên trái từ thanh
+21A5	mũi tên hướng lên từ thanh
+21A6	mũi tên phải từ thanh
+21A7	mũi tên hướng xuống từ thanh
+21A8	mũi tên lên xuống có nét ngang
+21AB	mũi tên trái có vòng tròn nhỏ
+21AC	mũi tên phải có vòng tròn nhỏ
+21AD	mũi tên sóng trái phải
+21AF	mũi tên xuống hình dích dắc
+21B0	mũi tên hướng lên có đầu sang trái
+21B1	mũi tên hướng lên có đầu sang phải
+21B2	mũi tên hướng xuống có đầu sang trái
+21B3	mũi tên hướng xuống có đầu sang phải
+21B4	mũi tên phải có góc hướng xuống
+21B5	mũi tên hướng xuống có góc sang trái
+21B6	mũi tên hình bán nguyệt đầu ngược chiều kim đồng hồ
+21B7	mũi tên hình bán nguyệt đầu theo chiều kim đồng hồ
+21B8	mũi tên tây bắc đến thanh dài
+21B9	mũi tên trái đến thanh trên mũi tên phải đến thanh
+21BA	mũi tên mở tròn ngược chiều kim đồng hồ
+21BB	mũi tên mở tròn theo chiều kim đồng hồ
+21BC	nét thẳng trái có ngạnh hướng lên
+21BD	nét thẳng trái có ngạnh hướng xuống
+21BE	nét thẳng hướng lên có ngạnh sang phải
+21BF	nét thẳng hướng lên có ngạnh sang trái
+21C0	nét thẳng phải có ngạnh hướng lên
+21C1	nét thẳng phải có ngạnh hướng xuống
+21C2	nét thẳng hướng xuống có ngạnh sang phải
+21C3	nét thẳng hướng xuống có ngạnh sang trái
+21C4	mũi tên phải trên mũi tên trái
+21C5	mũi tên lên/xuống
+21C6	mũi tên trái/phải
+21C7	mũi tên ghép trái
+21C8	mũi tên ghép hướng lên
+21C9	mũi tên ghép phải
+21CA	mũi tên ghép hướng xuống
+21CB	nét thẳng có ngạnh trái trên nét thẳng có ngạnh phải
+21CC	nét thẳng có ngạnh phải trên nét thẳng có ngạnh trái
+21D0	mũi tên kép trái
+21CD	mũi tên kép trái có dấu gạch chéo
+21D1	mũi tên kép hướng lên
+21D2	mũi tên kép phải
+21CF	mũi tên kép phải có dấu gạch chéo
+21D3	mũi tên kép xuống
+21D4	mũi tên kép trái phải
+21CE	mũi tên kép trái phải có dấu gạch chéo
+21D6	mũi tên kép tây bắc
+21D7	mũi tên kép đông bắc
+21D8	mũi tên kép đông nam
+21D9	mũi tên kép tây nam
+21DA	mũi tên ba trái
+21DB	mũi tên ba phải
+21DC	mũi tên ngoằn ngoèo trái
+21DD	mũi tên ngoằn ngoèo phải
+21DE	mũi tên hướng lên có hai nét gạch
+21DF	mũi tên hướng xuống có hai nét gạch
+21E0	mũi tên trái nét đứt
+21E1	mũi tên hướng lên nét đứt
+21E2	mũi tên phải nét đứt
+21E3	mũi tên hướng xuống nét đứt
+21E4	mũi tên trái đến thanh
+21E5	mũi tên phải đến thanh
+21E6	mũi tên rỗng trái
+21E7	mũi tên rỗng hướng lên
+21E8	mũi tên rỗng phải
+21E9	mũi tên rỗng hướng xuống
+21EA	mũi tên rỗng hướng lên từ thanh
+21F5	mũi tên hướng xuống bên trái mũi tên hướng lên
+2200	với mọi
+2202	vi phân riêng phần
+2203	tồn tại
+2205	tập hợp rỗng
+2206	số gia
+2207	nabla
+2208	phần tử của
+2209	không thuộc
+220B	chứa
+220E	chứng minh kết thúc
+220F	tích đa phân
+2211	tổng đa phân
+002B	dấu cộng
+00B1	dấu cộng trừ
+00F7	biểu tượng dấu chia
+00D7	biểu tượng dấu nhân
+003C	dấu nhỏ hơn
+226E	không nhỏ hơn
+003D	dấu bằng
+2260	dấu khác
+003E	dấu lớn hơn
+226F	không lớn hơn
+00AC	dấu phủ định
+007C	dấu sổ thẳng
+007E	dấu ngã
+2212	dấu trừ
+207B	dấu trừ trên
+2213	trừ hoặc cộng
+2215	dấu gạch chéo phân chia
+2044	dấu gạch chéo phân số
+2217	toán tử dấu hoa thị
+2218	vòng toán tử
+2219	toán tử dấu đầu dòng
+221A	căn bậc hai
+221D	tỷ lệ
+221E	biểu tượng vô cực
+221F	góc vuông
+2220	góc
+2223	chia ra
+2225	song song
+2227	logic và
+2229	giao
+222A	hợp
+222B	tích phân
+222C	tích phân kép
+222E	tích phân theo chu tuyến
+2234	do đó
+2235	vì
+2236	tỉ số
+2237	tỷ lệ thức
+223C	toán tử tương ứng
+223D	dấu ngã ngược
+223E	cực thuận
+2243	gần bằng
+2245	xấp xỉ bằng
+2248	dấu xấp xỉ
+224C	như nhau
+2252	xấp xỉ
+2256	tương đương
+2261	bằng
+2263	tương đồng
+2264	dấu nhỏ hơn hoặc bằng
+2265	dấu lớn hơn hoặc bằng
+2266	nhỏ hơn bằng
+2267	lớn hơn bằng
+226A	ít hơn rất nhiều so với
+226B	lớn hơn nhiều
+226C	trong khoảng
+2273	lớn hơn tương đương
+227A	đứng trước
+227B	đứng sau
+2281	không đứng sau
+2282	tập hợp con của
+2283	tập cha
+2286	tập con bằng
+2287	tập cha bằng
+2295	dấu cộng trong vòng tròn
+2296	dấu trừ trong vòng tròn
+2297	dấu nhân trong vòng tròn
+2298	dấu chia trong vòng tròn
+2299	toán tử dấu chấm trong vòng tròn
+229A	toán tử hình khuyên trong vòng tròn
+229B	toán tử hoa thị trong vòng tròn
+229E	dấu cộng trong hình vuông
+229F	dấu trừ trong hình vuông
+22A5	chữ T lộn ngược
+22AE	không bắt buộc
+22B0	đứng trước trong hệ thức
+22B1	đứng sau trong hệ thức
+22ED	không chứa như nhóm con bình thường bằng
+22B6	gốc
+22B9	ma trận liên hợp hermitian
+22BF	tam giác vuông
+22C1	logic hoặc đa phân
+22C2	giao đa phân
+22C3	hợp đa phân
+22C5	toán tử dấu chấm
+22C6	toán tử dấu sao
+22C8	phép nối tự nhiên
+22D2	giao kép
+22D8	ít hơn rất nhiều
+22D9	lớn hơn rất nhiều
+22EE	dấu ba chấm dọc
+22EF	dấu ba chấm ngang đường trung tuyến
+22F0	dấu ba chấm chéo phải trên
+22F1	dấu ba chấm chéo phải xuống
+25A0	hình vuông đặc
+25A1	hình vuông rỗng
+25A2	hình vuông rỗng có góc bo tròn
+25A3	hình vuông rỗng chứa hình vuông đặc
+25A4	hình vuông có sọc ngang
+25A5	hình vuông có sọc dọc
+25A6	hình vuông có sọc ngang dọc thẳng góc
+25A7	hình vuông có sọc chéo từ trái trên xuống phải dưới
+25A8	hình vuông có sọc chéo từ phải trên xuống trái dưới
+25A9	hình vuông có sọc chéo song song
+25AC	hình chữ nhật đặc
+25AD	hình chữ nhật rỗng
+25AE	hình chữ nhật dọc đặc
+25B0	hình bình hành đặc
+25B2	tam giác hướng lên
+25B3	hình tam giác rỗng hướng lên
+25B4	hình tam giác nhỏ đặc hướng lên
+25B5	hình tam giác nhỏ rỗng hướng lên
+25B7	hình tam giác rỗng hướng sang phải
+25B8	hình tam giác nhỏ đặc hướng sang phải
+25B9	hình tam giác nhỏ rỗng hướng sang phải
+25BA	con trỏ đặc hướng sang phải
+25BB	con trỏ rỗng hướng sang phải
+25BC	tam giác hướng xuống
+25BD	hình tam giác rỗng hướng xuống
+25BE	hình tam giác nhỏ đặc hướng xuống
+25BF	hình tam giác nhỏ rỗng hướng xuống
+25C1	hình tam giác rỗng hướng sang trái
+25C2	hình tam giác nhỏ đặc hướng sang trái
+25C3	hình tam giác nhỏ rỗng hướng sang trái
+25C4	con trỏ đặc hướng sang trái
+25C5	con trỏ rỗng hướng sang trái
+25C6	hình kim cương đặc
+25C7	hình kim cương rỗng
+25C8	hình kim cương rỗng chứa hình kim cương đặc
+25C9	hình tròn rỗng chứa hình tròn đặc
+25CA	hình thoi
+25CB	chấm rỗng
+25CC	hình tròn chấm chấm
+25CD	hình tròn có sọc dọc
+25CE	hình tròn đồng tâm
+25CF	chấm tròn
+25D0	hình tròn nửa trái đặc
+25D1	hình tròn nửa phải đặc
+25D2	hình tròn nửa dưới đặc
+25D3	hình tròn nửa trên đặc
+25D4	hình tròn góc phần tư phía trên bên phải đặc
+25D5	hình tròn góc phần tư phía trên bên trái rỗng
+25D6	nửa hình tròn bên trái đặc
+25D7	nửa hình tròn bên phải đặc
+25D8	dấu đầu dòng ngược
+25D9	hình vuông đặc chứa hình tròn rỗng
+25DC	cung tròn góc phần tư phía trên bên trái
+25DD	cung tròn góc phần tư phía trên bên phải
+25DE	cung tròn góc phần tư phía dưới bên phải
+25DF	cung tròn góc phần tư phía dưới bên trái
+25E0	nửa hình tròn trên
+25E1	nửa hình tròn dưới
+25E2	hình tam giác phía dưới bên phải đặc
+25E3	hình tam giác phía dưới bên trái đặc
+25E4	hình tam giác phía trên bên trái đặc
+25E5	hình tam giác phía trên bên phải đặc
+25E6	dấu đầu dòng rỗng
+25EF	chấm rỗng lớn
+25F3	hình vuông rỗng góc phần tư phía trên bên phải
+25F7	hình tròn rỗng với góc phần tư phía trên bên phải
+25FF	hình tam giác dưới bên phải
+266A	nốt móc đơn
+2A27	dấu cộng với chỉ số dưới hai
+2A2F	tích vectơ hữu hướng
+2A3C	tích tự đẳng cấu trong
+2A63	logic hoặc gạch dưới kép
+2A7D	nhỏ hơn hoặc nghiêng bằng
+2A8D	nhỏ hơn hoặc đồng dạng bằng
+2A9A	dấu bằng kép hoặc lớn hơn
+2ABA	đứng sau hoặc gần như không bằng
+266D	nốt giáng
+266F	nốt thăng
+1F600	mặt cười toe toét
+1F603	mặt cười miệng há với mắt to
+1F604	mặt cười miệng há mắt cười
+1F601	mặt cười nhe răng và mắt cười
+1F606	mặt cười miệng há mắt nhắm chặt
+1F605	mặt cười toát mồ hôi
+1F923	mặt cười lăn cười bò
+1F602	mặt cười với nước mắt vui sướng
+1F642	mặt cười mỉm
+1F643	mặt lộn ngược
+1FAE0	mặt tan chảy
+1FAEB	mặt rạn nứt
+1F609	mặt nháy mắt
+1F60A	mặt cười híp mắt
+1F607	mặt cười có hào quang
+1F970	mặt cười với 3 trái tim
+1F60D	mặt cười mắt hình trái tim
+1F929	ngưỡng mộ
+1F618	mặt đang hôn gió
+1F617	mặt hôn
+263A	mặt cười
+1F61A	mặt hôn mắt nhắm
+1F619	mặt hôn mắt cười
+1F972	mặt cười với nước mắt
+1F60B	mặt thưởng thức món ngon
+1F61B	mặt lè lưỡi
+1F61C	mặt lè lưỡi nháy mắt
+1F92A	mặt làm trò hề
+1F61D	mặt thè lưỡi mắt nhắm chặt
+1F911	mặt có tiền ở miệng
+1F917	mặt ôm
+1F92D	mặt với tay che miệng
+1FAE2	mặt với cặp mắt mở to và tay che miệng
+1FAE3	mặt hé mắt nhìn trộm
+1F92B	mặt ra dấu suỵt
+1F914	mặt suy nghĩ
+1FAE1	mặt chào
+1F910	mặt có miệng bị kéo khóa
+1F928	mặt với lông mày rướn lên
+1F610	mặt trung lập
+1F611	mặt vô cảm
+1F636	mặt không có miệng
+1FAE5	mặt có đường viền chấm chấm
+1F636-200D-1F32B	mặt trong đám mây
+1F60F	mặt cười khẩy
+1F612	mặt buồn
+1F644	mặt có mắt đu đưa
+1F62C	mặt nhăn nhó
+1F62E-200D-1F4A8	mặt thở ra
+1F925	mặt nói dối
+1FAE8	mặt lắc
+1F642-200D-2194	lắc đầu
+1F642-200D-2195	gật đầu
+1F60C	mặt nhẹ nhõm
+1F614	mặt trầm ngâm
+1F62A	mặt buồn ngủ
+1F924	mặt chảy dãi
+1F634	mặt đang ngủ
+1FAE9	mặt có túi mắt
+1F637	mặt đeo khẩu trang y tế
+1F912	mặt có miệng ngậm nhiệt kế
+1F915	mặt đeo băng đầu
+1F922	mặt buồn nôn
+1F92E	mặt nôn mửa
+1F927	mặt hắt hơi
+1F975	mặt nóng
+1F976	mặt lạnh
+1F974	mặt choáng váng
+1F635	mặt chóng mặt
+1F635-200D-1F4AB	mặt có đôi mắt xoắn ốc
+1F92F	đầu nổ tung
+1F920	mặt đội mũ cao bồi
+1F973	mặt tiệc tùng
+1F978	mặt trá hình
+1F60E	mặt cười đeo kính
+1F913	mặt mọt sách
+1F9D0	mặt với kính một mắt
+1F615	mặt bối rối
+1FAE4	mặt có miệng xiên
+1F61F	mặt lo lắng
+1F641	mặt hơi cau mày
+2639	mặt cau mày
+1F62E	mặt có miệng há
+1F62F	mặt làm thinh
+1F632	mặt kinh ngạc
+1F633	mặt đỏ ửng
+1FAEA	mặt méo
+1F97A	mặt cầu xin
+1F979	mặt kìm nén nước mắt
+1F626	mặt cau miệng há
+1F627	mặt đau khổ
+1F628	mặt sợ hãi
+1F630	mặt lo lắng và toát mồ hôi
+1F625	mặt thất vọng nhưng nhẹ nhõm
+1F622	mặt khóc
+1F62D	mặt khóc to
+1F631	mặt la hét kinh hãi
+1F616	mặt xấu hổ
+1F623	mặt kiên nhẫn
+1F61E	mặt thất vọng
+1F613	mặt chán nản với mồ hôi
+1F629	mặt kiệt sức
+1F62B	mặt mệt mỏi
+1F971	mặt đang ngáp
+1F624	mặt có mũi đang phì hơi
+1F621	mặt hờn dỗi
+1F620	mặt giận giữ
+1F92C	mặt có các ký hiệu trên miệng
+1F608	mặt cười có sừng
+1F47F	mặt giận giữ có sừng
+1F480	đầu lâu
+2620	đầu lâu xương chéo
+1F4A9	đống phân
+1F921	mặt hề
+1F479	mặt quỷ
+1F47A	yêu tinh
+1F47B	ma
+1F47D	người ngoài hành tinh
+1F47E	quái vật ngoài hành tinh
+1F916	mặt rô-bốt
+1F63A	mặt mèo cười tươi
+1F638	mặt mèo cười tươi với hai mắt híp lại
+1F639	mặt mèo có nước mắt vui sướng
+1F63B	mặt mèo cười mắt hình trái tim
+1F63C	mặt mèo cười gượng
+1F63D	mặt mèo hôn mắt nhắm
+1F640	mặt mèo mệt lử
+1F63F	mặt mèo đang khóc
+1F63E	mặt mèo hờn dỗi
+1F648	khỉ không nhìn điều xấu
+1F649	khỉ không nghe điều xấu
+1F64A	khỉ không nói điều xấu
+1F48C	thư tình
+1F498	trái tim với mũi tên
+1F49D	trái tim với ruy băng
+1F496	trái tim lấp lánh
+1F497	trái tim lớn dần
+1F493	trái tim đang đập
+1F49E	trái tim xoay vòng
+1F495	hai trái tim
+1F49F	hình trang trí trái tim
+2763	dấu chấm than hình trái tim đậm
+1F494	trái tim tan vỡ
+2764-200D-1F525	trái tim bốc lửa
+2764-200D-1FA79	trái tim đang lành
+2764	trái tim màu đỏ
+1FA77	trái tim màu hồng
+1F9E1	trái tim màu cam
+1F49B	trái tim màu vàng
+1F49A	trái tim màu lục
+1F499	trái tim màu lam
+1FA75	trái tim màu xanh dương nhạt
+1F49C	trái tim màu tím
+1F90E	trái tim màu nâu
+1F5A4	trái tim màu đen
+1FA76	trái tim màu xám
+1F90D	trái tim màu trắng
+1F48B	dấu nụ hôn
+1F4AF	100 điểm
+1F4A2	biểu tượng giận giữ
+1FAEF	đám mây chiến đấu
+1F4A5	va chạm
+1F4AB	choáng váng
+1F4A6	giọt mồ hôi
+1F4A8	lao đi
+1F573	lỗ
+1F4AC	bong bóng lời nói
+1F441-200D-1F5E8	mắt trong bong bóng lời nói
+1F5E8	bong bóng lời nói trái
+1F5EF	bong bóng góc phải
+1F4AD	bong bóng suy nghĩ
+1F4A4	buồn ngủ
+1F44B	vẫy tay
+1F91A	mu bàn tay giơ lên
+1F590	tay xòe ngón giơ lên
+270B	bàn tay giơ lên
+1F596	tay thần lửa
+1FAF1	bàn tay hướng sang bên phải
+1FAF2	bàn tay hướng sang bên trái
+1FAF3	bàn tay có lòng bàn tay hướng xuống
+1FAF4	bàn tay có lòng bàn tay hướng lên
+1FAF7	bàn tay đẩy sang trái
+1FAF8	bàn tay đẩy sang phải
+1F44C	bàn tay làm dấu OK
+1F90C	ngón tay khum lại
+1F90F	tay chụm
+270C	tay chiến thắng
+1F91E	hai ngón tay bắt chéo
+1FAF0	bàn tay với ngón trỏ và ngón cái bắt chéo
+1F91F	cử chỉ yêu nhau
+1F918	ký hiệu cặp sừng
+1F919	bàn tay gọi cho tôi
+1F448	ngón trỏ trái chỉ sang trái
+1F449	ngón trỏ trái chỉ sang phải
+1F446	ngón trỏ trái chỉ lên
+1F595	ngón giữa
+1F447	ngón trỏ trái chỉ xuống
+261D	ngón trỏ chỉ lên trên
+1FAF5	ngón trỏ chỉ vào người xem
+1F44D	dấu ra hiệu đồng ý
+1F44E	dấu ra hiệu từ chối
+1FAF9	biểu tượng ngón tay cái chỉ sang trái
+1FAFA	biểu tượng ngón tay cái chỉ sang phải
+270A	nắm đấm giơ lên
+1F44A	nắm đấm
+1F91B	nắm đấm hướng phía trái
+1F91C	nắm đấm hướng sang phải
+1F44F	vỗ tay
+1F64C	hai bàn tay giơ lên
+1FAF6	hai bàn tay tạo hình trái tim
+1F450	hai bàn tay đang xòe
+1F932	hai bàn tay chạm vào nhau
+1F91D	bắt tay
+1F64F	chắp tay
+270D	bàn tay đang viết
+1F485	sơn móng tay
+1F933	tự sướng
+1F4AA	bắp tay gập lại
+1F9BE	cánh tay giả
+1F9BF	chân giả
+1F9B5	Chân
+1F9B6	bàn chân
+1F442	tai
+1F9BB	tai đeo thiết bị trợ thính
+1F443	mũi
+1F9E0	não
+1FAC0	cơ quan tim
+1FAC1	phổi
+1F9B7	răng
+1F9B4	xương
+1F440	đôi mắt
+1F441	mắt
+1F445	lưỡi
+1F444	miệng
+1FAE6	cắn môi
+1F476	trẻ con
+1F9D2	trẻ em
+1F466	con trai
+1F467	con gái
+1F9D1	người
+1F471	người tóc vàng hoe
+1F468	đàn ông
+1F9D4	người có râu
+1F9D4-200D-2642	người đàn ông có râu
+1F471-200D-2642	người đàn ông tóc vàng hoe
+1F469	phụ nữ
+1F9D4-200D-2640	người phụ nữ có râu
+1F471-200D-2640	người phụ nữ tóc vàng hoe
+1F9D3	người lớn tuổi
+1F474	cụ ông
+1F475	cụ bà
+1F64D	người đang cau mày
+1F64D-200D-2642	người đàn ông cau mày
+1F64D-200D-2640	người phụ nữ cau mày
+1F64E	người đang bĩu môi
+1F64E-200D-2642	người đàn ông bĩu môi
+1F64E-200D-2640	người phụ nữ bĩu môi
+1F645	người ra hiệu phản đối
+1F645-200D-2642	người đàn ông ra hiệu phản đối
+1F645-200D-2640	người phụ nữ ra hiệu phản đối
+1F646	người ra hiệu đồng ý
+1F646-200D-2642	người đàn ông ra hiệu đồng ý
+1F646-200D-2640	người phụ nữ ra hiệu đồng ý
+1F481	người ra hiệu trợ giúp
+1F481-200D-2642	người đàn ông ra hiệu trợ giúp
+1F481-200D-2640	người phụ nữ ra hiệu trợ giúp
+1F64B	người giơ cao tay
+1F64B-200D-2642	người đàn ông giơ cao tay
+1F64B-200D-2640	người phụ nữ giơ cao tay
+1F9CF	người khiếm thính
+1F9CF-200D-2642	người đàn ông khiếm thính
+1F9CF-200D-2640	người phụ nữ khiếm thính
+1F647	người đang cúi đầu
+1F647-200D-2642	người đàn ông cúi đầu
+1F647-200D-2640	người phụ nữ cúi đầu
+1F926	người lấy tay che mặt
+1F926-200D-2642	người đàn ông lấy tay che mặt
+1F926-200D-2640	người phụ nữ lấy tay che mặt
+1F937	người nhún vai
+1F937-200D-2642	người đàn ông nhún vai
+1F937-200D-2640	người phụ nữ nhún vai
+1F9D1-200D-2695	nhân viên y tế
+1F468-200D-2695	nhân viên y tế nam
+1F469-200D-2695	nhân viên y tế nữ
+1F9D1-200D-1F393	sinh viên
+1F468-200D-1F393	sinh viên nam
+1F469-200D-1F393	sinh viên nữ
+1F9D1-200D-1F3EB	giáo viên
+1F468-200D-1F3EB	giáo viên nam
+1F469-200D-1F3EB	giáo viên nữ
+1F9D1-200D-2696	thẩm phán
+1F468-200D-2696	thẩm phán nam
+1F469-200D-2696	thẩm phán nữ
+1F9D1-200D-1F33E	nông dân
+1F468-200D-1F33E	nông dân nam
+1F469-200D-1F33E	nông dân nữ
+1F9D1-200D-1F373	đầu bếp
+1F468-200D-1F373	đầu bếp nam
+1F469-200D-1F373	đầu bếp nữ
+1F9D1-200D-1F527	thợ máy
+1F468-200D-1F527	thợ máy nam
+1F469-200D-1F527	thợ máy nữ
+1F9D1-200D-1F3ED	công nhân nhà máy
+1F468-200D-1F3ED	công nhân nhà máy nam
+1F469-200D-1F3ED	công nhân nhà máy nữ
+1F9D1-200D-1F4BC	nhân viên văn phòng
+1F468-200D-1F4BC	nhân viên văn phòng nam
+1F469-200D-1F4BC	nhân viên văn phòng nữ
+1F9D1-200D-1F52C	nhà khoa học
+1F468-200D-1F52C	nhà khoa học nam
+1F469-200D-1F52C	nhà khoa học nữ
+1F9D1-200D-1F4BB	kỹ sư công nghệ
+1F468-200D-1F4BB	kỹ sư công nghệ nam
+1F469-200D-1F4BB	kỹ sư công nghệ nữ
+1F9D1-200D-1F3A4	ca sĩ
+1F468-200D-1F3A4	nam ca sĩ
+1F469-200D-1F3A4	nữ ca sĩ
+1F9D1-200D-1F3A8	họa sĩ
+1F468-200D-1F3A8	họa sĩ nam
+1F469-200D-1F3A8	họa sĩ nữ
+1F9D1-200D-2708	phi công
+1F468-200D-2708	phi công nam
+1F469-200D-2708	phi công nữ
+1F9D1-200D-1F680	phi hành gia
+1F468-200D-1F680	phi hành gia nam
+1F469-200D-1F680	phi hành gia nữ
+1F9D1-200D-1F692	lính cứu hỏa
+1F468-200D-1F692	lính cứu hỏa nam
+1F469-200D-1F692	lính cứu hỏa nữ
+1F46E	cảnh sát
+1F46E-200D-2642	cảnh sát nam
+1F46E-200D-2640	cảnh sát nữ
+1F575	thám tử
+1F575-200D-2642	thám tử nam
+1F575-200D-2640	thám tử nữ
+1F482	bảo vệ
+1F482-200D-2642	bảo vệ nam
+1F482-200D-2640	bảo vệ nữ
+1F977	ninja
+1F477	công nhân xây dựng
+1F477-200D-2642	công nhân xây dựng nam
+1F477-200D-2640	công nhân xây dựng nữ
+1FAC5	người đội vương miện
+1F934	hoàng tử
+1F478	công chúa
+1F473	người đội khăn xếp
+1F473-200D-2642	người đàn ông đội khăn xếp
+1F473-200D-2640	người phụ nữ đội khăn xếp
+1F472	người đàn ông đội mũ Trung Quốc
+1F9D5	người phụ nữ quàng khăn trùm đầu
+1F935	người mặc bộ vest
+1F935-200D-2642	người đàn ông mặc bộ vest
+1F935-200D-2640	người phụ nữ mặc bộ vest
+1F470	người đội khăn voan
+1F470-200D-2642	người đàn ông đội khăn voan
+1F470-200D-2640	người phụ nữ đội khăn voan
+1F930	người phụ nữ có thai
+1FAC3	người đàn ông mang bầu
+1FAC4	người mang bầu
+1F931	cho con bú
+1F469-200D-1F37C	người phụ nữ cho con bú
+1F468-200D-1F37C	người cho con bú
+1F9D1-200D-1F37C	người cho em bé bú
+1F47C	thiên thần nhỏ
+1F385	Ông già Noel
+1F936	mẹ giáng sinh
+1F9D1-200D-1F384	bà già Noel
+1F9B8	siêu anh hùng
+1F9B8-200D-2642	nam siêu anh hùng
+1F9B8-200D-2640	nữ siêu anh hùng
+1F9B9	nhân vật siêu phản diện
+1F9B9-200D-2642	nam siêu phản diện
+1F9B9-200D-2640	nữ siêu phản diện
+1F9D9	pháp sư
+1F9D9-200D-2642	pháp sư nam
+1F9D9-200D-2640	pháp sư nữ
+1F9DA	tiên
+1F9DA-200D-2642	ông tiên
+1F9DA-200D-2640	bà tiên
+1F9DB	ma cà rồng
+1F9DB-200D-2642	ma cà rồng nam
+1F9DB-200D-2640	ma cà rồng nữ
+1F9DC	người cá
+1F9DC-200D-2642	chàng tiên cá
+1F9DC-200D-2640	nàng tiên cá
+1F9DD	yêu ma
+1F9DD-200D-2642	nam quỷ
+1F9DD-200D-2640	nữ quỷ
+1F9DE	thần
+1F9DE-200D-2642	nam thần
+1F9DE-200D-2640	nữ thần
+1F9DF	xác chết sống lại
+1F9DF-200D-2642	xác chết nam sống lại
+1F9DF-200D-2640	xác chết nữ sống lại
+1F9CC	người khổng lồ độc ác
+1FAC8	sinh vật nhiều lông
+1F486	người được xoa bóp mặt
+1F486-200D-2642	người đàn ông được xoa bóp mặt
+1F486-200D-2640	người phụ nữ được xoa bóp mặt
+1F487	người được cắt tóc
+1F487-200D-2642	người đàn ông được cắt tóc
+1F487-200D-2640	người phụ nữ được cắt tóc
+1F6B6	người đi bộ
+1F6B6-200D-2642	người đàn ông đi bộ
+1F6B6-200D-2640	người phụ nữ đi bộ
+1F9CD	người đứng
+1F9CD-200D-2642	người đàn ông đứng
+1F9CD-200D-2640	người phụ nữ đứng
+1F9CE	người quỳ
+1F9CE-200D-2642	người đàn ông quỳ
+1F9CE-200D-2640	người phụ nữ quỳ
+1F9D1-200D-1F9AF	người với gậy dò đường
+1F468-200D-1F9AF	người đàn ông với gậy dò đường
+1F469-200D-1F9AF	người phụ nữ với gậy dò đường
+1F9D1-200D-1F9BC	người trên xe lăn điện
+1F468-200D-1F9BC	người đàn ông trên xe lăn điện
+1F469-200D-1F9BC	người phụ nữ trên xe lăn điện
+1F9D1-200D-1F9BD	người trên xe lăn tay
+1F468-200D-1F9BD	người đàn ông trên xe lăn tay
+1F469-200D-1F9BD	người phụ nữ trên xe lăn tay
+1F3C3	người chạy
+1F3C3-200D-2642	người đàn ông đang chạy
+1F3C3-200D-2640	người phụ nữ đang chạy
+1F9D1-200D-1FA70	vũ công ba lê
+1F483	người phụ nữ đang khiêu vũ
+1F57A	người đàn ông đang khiêu vũ
+1F574	người đàn ông mặc vest đang bay lên
+1F46F	những người đeo tai thỏ
+1F46F-200D-2642	những người đàn ông đeo tai thỏ
+1F46F-200D-2640	những người phụ nữ đeo tai thỏ
+1F9D6	người ở trong phòng xông hơi
+1F9D6-200D-2642	người đàn ông ở trong phòng xông hơi
+1F9D6-200D-2640	người phụ nữ ở trong phòng xông hơi
+1F9D7	người đang leo núi
+1F9D7-200D-2642	người đàn ông đang leo núi
+1F9D7-200D-2640	người phụ nữ đang leo núi
+1F93A	người đấu kiếm
+1F3C7	đua ngựa
+26F7	người trượt tuyết
+1F3C2	người trượt ván tuyết
+1F3CC	người chơi gôn
+1F3CC-200D-2642	người đàn ông chơi gôn
+1F3CC-200D-2640	người phụ nữ chơi gôn
+1F3C4	người lướt sóng
+1F3C4-200D-2642	người đàn ông lướt sóng
+1F3C4-200D-2640	người phụ nữ lướt sóng
+1F6A3	người chèo thuyền
+1F6A3-200D-2642	người đàn ông chèo thuyền
+1F6A3-200D-2640	người phụ nữ chèo thuyền
+1F3CA	người bơi
+1F3CA-200D-2642	người đàn ông đang bơi
+1F3CA-200D-2640	người phụ nữ đang bơi
+26F9	người chơi bóng
+26F9-200D-2642	người đàn ông chơi bóng
+26F9-200D-2640	người phụ nữ chơi bóng
+1F3CB	người cử tạ
+1F3CB-200D-2642	người đàn ông cử tạ
+1F3CB-200D-2640	người phụ nữ cử tạ
+1F6B4	người đi xe đạp
+1F6B4-200D-2642	người đàn ông đi xe đạp
+1F6B4-200D-2640	người phụ nữ đi xe đạp
+1F6B5	người đi xe đạp leo núi
+1F6B5-200D-2642	người đàn ông đi xe đạp leo núi
+1F6B5-200D-2640	người phụ nữ đi xe đạp leo núi
+1F938	người nhào lộn
+1F938-200D-2642	người đàn ông nhào lộn
+1F938-200D-2640	người phụ nữ nhào lộn
+1F93C	người chơi vật
+1F93C-200D-2642	những người đàn ông chơi vật
+1F93C-200D-2640	những người phụ nữ chơi vật
+1F93D	người chơi bóng nước
+1F93D-200D-2642	người đàn ông chơi bóng nước
+1F93D-200D-2640	người phụ nữ chơi bóng nước
+1F93E	người chơi bóng ném
+1F93E-200D-2642	người đàn ông chơi bóng ném
+1F93E-200D-2640	người phụ nữ chơi bóng ném
+1F939	người tung hứng
+1F939-200D-2642	người đàn ông tung hứng
+1F939-200D-2640	người phụ nữ tung hứng
+1F9D8	người ngồi kiết già
+1F9D8-200D-2642	người đàn ông ngồi kiết già
+1F9D8-200D-2640	người phụ nữ ngồi kiết già
+1F6C0	người đang tắm bồn
+1F6CC	người trên giường
+1F9D1-200D-1F91D-200D-1F9D1	hai người nắm tay
+1F46D	hai người phụ nữ nắm tay
+1F46B	người đàn ông và phụ nữ nắm tay
+1F46C	hai người đàn ông nắm tay
+1F48F	nụ hôn
+1F491	cặp đôi với trái tim
+1F5E3	đầu người đang nói
+1F464	bóng tượng bán thân
+1F465	các bóng tượng bán thân
+1FAC2	hai người ôm nhau
+1F46A	gia đình
+1F9D1-200D-1F9D1-200D-1F9D2	gia đình: người lớn, người lớn, trẻ em
+1F9D1-200D-1F9D1-200D-1F9D2-200D-1F9D2	gia đình: người lớn, người lớn, trẻ em, trẻ em
+1F9D1-200D-1F9D2	gia đình: người lớn, trẻ em
+1F9D1-200D-1F9D2-200D-1F9D2	gia đình: người lớn, trẻ em, trẻ em
+1F463	dấu chân
+1FAC6	dấu vân tay
+1F9B0	tóc đỏ
+1F9B1	tóc xoăn
+1F9B3	tóc trắng
+1F9B2	hói
+1F435	mặt khỉ
+1F412	khỉ
+1F98D	khỉ đột
+1F9A7	đười ươi
+1F436	mặt cún
+1F415	chó
+1F9AE	chó dẫn đường
+1F415-200D-1F9BA	chó hỗ trợ
+1F429	chó xù
+1F43A	chó sói
+1F98A	cáo
+1F99D	gấu trúc
+1F431	mặt mèo
+1F408	mèo
+1F408-200D-2B1B	mèo đen
+1F981	sư tử
+1F42F	mặt hổ
+1F405	hổ
+1F406	báo hoa mai
+1F434	mặt ngựa
+1FACE	nai sừng tấm Bắc Mỹ
+1FACF	con lừa
+1F40E	ngựa
+1F984	kỳ lân
+1F993	ngựa vằn
+1F98C	hươu
+1F9AC	bò rừng
+1F42E	mặt bò
+1F402	bò đực
+1F403	trâu nước
+1F404	bò cái
+1F437	mặt lợn
+1F416	lợn
+1F417	lợn rừng
+1F43D	mũi lợn
+1F40F	cừu đực
+1F411	cừu cái
+1F410	dê
+1F42A	lạc đà
+1F42B	lạc đà hai bướu
+1F999	lạc đà không bướu
+1F992	hươu cao cổ
+1F418	voi
+1F9A3	voi ma mút
+1F98F	tê giác
+1F99B	hà mã
+1F42D	mặt chuột
+1F401	chuột
+1F400	chuột cống
+1F439	mặt hamster
+1F430	mặt thỏ
+1F407	thỏ
+1F43F	sóc chuột
+1F9AB	hải ly
+1F994	nhím
+1F987	dơi
+1F43B	gấu
+1F43B-200D-2744	Gấu trắng Bắc Cực
+1F428	gấu túi
+1F43C	mặt gấu trúc
+1F9A5	con lười
+1F9A6	rái cá
+1F9A8	chồn hôi Mỹ
+1F998	chuột túi
+1F9A1	con lửng
+1F43E	dấu chân móng vuốt
+1F983	gà tây
+1F414	gà
+1F413	gà trống
+1F423	gà mới nở
+1F424	gà con
+1F425	mặt trước gà con
+1F426	chim
+1F427	chim cánh cụt
+1F54A	bồ câu
+1F985	đại bàng
+1F986	vịt
+1F9A2	thiên nga
+1F989	cú
+1F9A4	chim cưu
+1FAB6	lông chim
+1F9A9	hồng hạc
+1F99A	con công
+1F99C	con vẹt
+1FABD	cánh
+1F426-200D-2B1B	chim hoét đen
+1FABF	con ngỗng
+1F426-200D-1F525	phượng hoàng
+1F438	ếch
+1F40A	cá sấu
+1F422	rùa
+1F98E	thằn lằn
+1F40D	rắn
+1F432	mặt rồng
+1F409	rồng
+1F995	khủng long chân thằn lằn
+1F996	khủng long bạo chúa
+1F433	cá voi đang phun nước
+1F40B	cá voi
+1F42C	cá heo
+1FACD	cá voi sát thủ
+1F9AD	chó biển
+1F41F	cá
+1F420	cá nhiệt đới
+1F421	cá nóc
+1F988	cá mập
+1F419	bạch tuộc
+1F41A	vỏ xoắn ốc
+1FAB8	san hô
+1FABC	sứa
+1F980	cua
+1F99E	tôm hùm
+1F990	tôm
+1F991	mực ống
+1F9AA	hàu
+1F40C	ốc sên
+1F98B	bướm
+1FACC	bướm chúa
+1F41B	con bọ
+1F41C	kiến
+1F41D	ong mật
+1FAB2	bọ cánh cứng
+1F41E	bọ rùa
+1F997	dế
+1FAB3	con gián
+1F577	nhện
+1F578	mạng nhện
+1F982	bọ cạp
+1F99F	con muỗi
+1FAB0	con ruồi
+1FAB1	giun
+1F9A0	vi trùng
+1F490	bó hoa
+1F338	hoa anh đào
+1F4AE	hoa trắng
+1FAB7	hoa sen
+1F3F5	nơ hoa hồng
+1F339	hoa hồng
+1F940	hoa héo
+1F33A	hoa dâm bụt
+1F33B	hoa hướng dương
+1F33C	hoa
+1F337	hoa tulip
+1FABB	lục bình
+1F331	cây non
+1FAB4	cây trồng trong chậu
+1F332	cây thường xanh
+1F333	cây rụng lá
+1F334	cây cọ
+1F335	cây xương rồng
+1F33E	bó lúa
+1F33F	thảo mộc
+2618	cỏ ba lá
+1F340	cỏ bốn lá
+1F341	lá phong
+1F342	lá rụng
+1F343	lá rung rinh trong gió
+1FAB9	tổ trống rỗng
+1FABA	tổ có trứng
+1F344	nấm
+1FABE	cây trụi lá
+1F347	chùm nho
+1F348	dưa
+1F349	dưa hấu
+1F34A	quýt
+1F34B	chanh tây
+1F34B-200D-1F7E9	chanh ta
+1F34C	chuối
+1F34D	dứa
+1F96D	xoài
+1F34E	táo đỏ
+1F34F	táo xanh
+1F350	lê
+1F351	đào
+1F352	anh đào
+1F353	dâu tây
+1FAD0	quả việt quất
+1F95D	quả kiwi
+1F345	cà chua
+1FAD2	ôliu
+1F965	dừa
+1F951	quả bơ
+1F346	cà tím
+1F954	khoai tây
+1F955	cà rốt
+1F33D	bắp ngô
+1F336	quả ớt
+1FAD1	ớt chuông
+1F952	dưa chuột
+1FADD	dưa muối
+1F96C	xanh lá
+1F966	xúp lơ xanh
+1F9C4	tỏi
+1F9C5	hành
+1F95C	đậu phộng
+1FAD8	hạt đậu
+1F330	hạt dẻ
+1FADA	củ gừng
+1FADB	đậu Hà Lan
+1F344-200D-1F7EB	nấm màu nâu
+1FADC	rau củ
+1F35E	bánh mì
+1F950	bánh sừng bò
+1F956	bánh mì que
+1FAD3	bánh mỳ cắt lát
+1F968	bánh quy xoắn
+1F96F	bánh mỳ vòng
+1F95E	bánh kếp
+1F9C7	bánh quế
+1F9C0	miếng pho mát
+1F356	thịt bám xương
+1F357	đùi gia cầm
+1F969	tảng thịt
+1F953	thịt xông khói
+1F354	bánh hamburger
+1F35F	khoai tây chiên
+1F355	bánh pizza
+1F32D	bánh mì xúc xích
+1F96A	bánh mỳ kẹp
+1F32E	bánh taco
+1F32F	bánh burrito
+1FAD4	bánh tamale
+1F959	bánh mì kẹp thịt
+1F9C6	bánh rán nhân gà
+1F95A	trứng
+1F373	nấu ăn
+1F958	chảo thức ăn nông
+1F372	nồi thức ăn
+1FAD5	lẩu pho mai
+1F963	bát và thìa
+1F957	salad rau xanh
+1F37F	bỏng ngô
+1F9C8	bơ
+1F9C2	muối
+1F96B	thực phẩm đóng hộp
+1F371	hộp cơm bento
+1F358	bánh gạo
+1F359	cơm nắm
+1F35A	cơm
+1F35B	cơm cà ri
+1F35C	bát mì
+1F35D	spaghetti
+1F360	khoai lang nướng
+1F362	món oden
+1F363	sushi
+1F364	tôm chiên
+1F365	bánh cá có hình xoắn
+1F96E	bánh trung thu
+1F361	bánh trôi Nhật Bản
+1F95F	bánh bao
+1F960	bánh quy may mắn
+1F961	hộp đựng đồ ăn mang đi
+1F366	kem mềm
+1F367	đá bào
+1F368	kem
+1F369	bánh rán vòng
+1F36A	bánh quy
+1F382	bánh sinh nhật
+1F370	bánh ngọt
+1F9C1	bánh nướng nhỏ
+1F967	bánh nướng
+1F36B	thanh sô cô la
+1F36C	kẹo
+1F36D	kẹo mút
+1F36E	bánh trứng
+1F36F	hũ mật ong
+1F37C	bình sữa trẻ em
+1F95B	cốc sữa
+2615	đồ uống nóng
+1FAD6	ấm trà
+1F375	tách trà không có quai
+1F376	rượu sake
+1F37E	chai rượu với nút gỗ bật ra
+1F377	ly rượu vang
+1F378	ly cocktail
+1F379	đồ uống nhiệt đới
+1F37A	cốc bia
+1F37B	chạm cốc bia
+1F942	chạm cốc
+1F943	ly đáy phẳng
+1FAD7	đổ chất lỏng
+1F964	cốc và ống hút
+1F9CB	trà sữa trân châu
+1F9C3	hộp đồ uống
+1F9C9	trà nhựa ruồi
+1F9CA	viên đá
+1F962	đũa
+1F37D	dĩa và dao với đĩa
+1F374	dĩa và dao
+1F944	thìa
+1F52A	dao làm bếp
+1FAD9	bình đựng
+1F3FA	vò hai quai
+1F30D	địa cầu thể hiện Châu Âu-Châu Phi
+1F30E	địa cầu thể hiện Châu Mỹ
+1F30F	địa cầu thể hiện Châu Á-Châu Úc
+1F310	địa cầu có đường kinh tuyến
+1F5FA	bản đồ thế giới
+1F5FE	bản đồ Nhật Bản
+1F9ED	la bàn
+1F3D4	đỉnh núi phủ tuyết
+26F0	núi
+1F6D8	lở đất
+1F30B	núi lửa
+1F5FB	núi Phú Sĩ
+1F3D5	cắm trại
+1F3D6	bãi biển với chiếc ô
+1F3DC	sa mạc
+1F3DD	đảo hoang
+1F3DE	công viên quốc gia
+1F3DF	sân vận động
+1F3DB	tòa nhà cổ điển
+1F3D7	công trường xây dựng
+1F9F1	gạch
+1FAA8	đá
+1FAB5	gỗ
+1F6D6	túp lều
+1F3D8	những ngôi nhà
+1F3DA	ngôi nhà bỏ hoang
+1F3E0	ngôi nhà
+1F3E1	nhà có vườn
+1F3E2	tòa nhà văn phòng
+1F3E3	bưu điện Nhật Bản
+1F3E4	bưu điện
+1F3E5	bệnh viện
+1F3E6	ngân hàng
+1F3E8	khách sạn
+1F3E9	khách sạn tình yêu
+1F3EA	cửa hàng tiện lợi
+1F3EB	trường học
+1F3EC	cửa hàng bách hóa
+1F3ED	nhà máy
+1F3EF	lâu đài Nhật Bản
+1F3F0	lâu đài
+1F492	đám cưới
+1F5FC	tháp Tokyo
+1F5FD	Tượng Nữ thần Tự do
+26EA	nhà thờ
+1F54C	nhà thờ hồi giáo
+1F6D5	đền hindu
+1F54D	giáo đường Do thái
+26E9	đền thờ Nhật Bản
+1F54B	kaaba
+26F2	đài phun nước
+26FA	lều
+1F301	có sương
+1F303	đêm có sao
+1F3D9	khung cảnh thành phố
+1F304	bình minh trên núi
+1F305	bình minh
+1F306	khung cảnh thành phố lúc chạng vạng
+1F307	hoàng hôn
+1F309	cây cầu về đêm
+2668	suối nước nóng
+1F3A0	ngựa đu quay
+1F6DD	cầu trượt
+1F3A1	vòng đu quay
+1F3A2	tàu lượn siêu tốc
+1F488	biển hiệu của thợ cắt tóc
+1F3AA	lều rạp xiếc
+1F682	đầu máy xe lửa
+1F683	toa tàu
+1F684	tàu cao tốc
+1F685	tàu viên đạn
+1F686	tàu hỏa
+1F687	tàu điện ngầm
+1F688	tàu điện nhẹ
+1F689	ga tàu
+1F68A	xe điện
+1F69D	đường một ray
+1F69E	đường ray leo núi
+1F68B	tàu điện
+1F68C	xe buýt
+1F68D	xe buýt đang tới
+1F68E	ô tô điện
+1F690	xe buýt nhỏ
+1F691	xe cứu thương
+1F692	xe cứu hỏa
+1F693	xe cảnh sát
+1F694	xe cảnh sát đang tới
+1F695	taxi
+1F696	taxi đang tới
+1F697	ô tô
+1F698	ô tô đang tới
+1F699	xe thể thao đa dụng
+1F6FB	xe bán tải
+1F69A	xe tải giao hàng
+1F69B	đầu kéo rơ-moóc
+1F69C	máy kéo
+1F3CE	xe đua
+1F3CD	xe máy
+1F6F5	xe tay ga
+1F9BD	xe lăn tay
+1F9BC	xe lăn tự động
+1F6FA	xe lam
+1F6B2	xe đạp
+1F6F4	xe hẩy
+1F6F9	ván trượt
+1F6FC	giày trượt patin
+1F68F	điểm dừng xe buýt
+1F6E3	đường cao tốc
+1F6E4	đường ray
+1F6E2	thùng dầu
+26FD	bơm nhiên liệu
+1F6DE	bánh xe
+1F6A8	đèn xe cảnh sát
+1F6A5	đèn giao thông ngang
+1F6A6	đèn giao thông dọc
+1F6D1	ký hiệu dừng
+1F6A7	công trường
+1F6D9	hải đăng
+2693	mỏ neo
+1F6DF	phao cứu sinh
+26F5	thuyền buồm
+1F6F6	xuồng
+1F6A4	xuồng cao tốc
+1F6F3	tàu chở khách
+26F4	phà
+1F6E5	thuyền máy
+1F6A2	tàu thủy
+2708	máy bay
+1F6E9	máy bay nhỏ
+1F6EB	máy bay khởi hành
+1F6EC	máy bay đến nơi
+1FA82	dù
+1F4BA	cái ghế
+1F681	máy bay trực thăng
+1F69F	đường sắt trên cao
+1F6A0	cáp treo trên núi
+1F6A1	cáp treo
+1F6F0	vệ tinh
+1F680	tên lửa
+1F6F8	đĩa bay
+1F6CE	chuông gọi phục vụ
+1F9F3	hành lý
+231B	đồng hồ cát đã chảy hết
+23F3	đồng hồ cát đang chảy
+231A	đồng hồ đeo tay
+23F0	đồng hồ báo thức
+23F1	đồng hồ bấm giờ
+23F2	đồng hồ hẹn giờ
+1F570	đồng hồ để bàn
+1F55B	mười hai giờ
+1F567	mười hai giờ ba mươi phút
+1F550	một giờ
+1F55C	một giờ ba mươi phút
+1F551	hai giờ
+1F55D	hai giờ ba mươi phút
+1F552	ba giờ
+1F55E	ba giờ ba mươi phút
+1F553	bốn giờ
+1F55F	bốn giờ ba mươi phút
+1F554	năm giờ
+1F560	năm giờ ba mươi phút
+1F555	sáu giờ
+1F561	sáu giờ ba mươi phút
+1F556	bảy giờ
+1F562	bảy giờ ba mươi phút
+1F557	tám giờ
+1F563	tám giờ ba mươi phút
+1F558	chín giờ
+1F564	chín giờ ba mươi phút
+1F559	mười giờ
+1F565	mười giờ ba mươi phút
+1F55A	mười một giờ
+1F566	mười một giờ ba mươi phút
+1F311	trăng non
+1F312	trăng lưỡi liềm đầu tháng
+1F313	trăng thượng huyền
+1F314	trăng khuyết
+1F315	trăng tròn
+1F316	trăng khuyết cuối tháng
+1F317	trăng hạ huyền
+1F318	trăng lưỡi liềm cuối tháng
+1F319	trăng lưỡi liềm
+1F31A	mặt trăng non
+1F31B	trăng thượng huyền hình mặt người
+1F31C	trăng hạ huyền hình mặt người
+1F321	nhiệt kế
+2600	mặt trời
+1F31D	khuôn mặt trăng tròn
+1F31E	mặt trời có hình mặt người
+1FA90	hành tinh có vành đai bao quanh
+2B50	ngôi sao
+1F31F	ngôi sao lấp lánh
+1F320	sao băng
+1F30C	dải ngân hà
+2601	đám mây
+26C5	mặt trời sau đám mây
+26C8	đám mây kèm chớp và mưa
+1F324	mặt trời sau đám mây nhỏ
+1F325	mặt trời sau đám mây lớn
+1F326	mặt trời sau đám mây mưa
+1F327	mây và mưa
+1F328	đám mây với tuyết
+1F329	đám mây với tia chớp
+1F32A	lốc xoáy
+1F32B	sương mù
+1F32C	khuôn mặt gió
+1F300	hình lốc xoáy
+1F308	cầu vồng
+1F302	ô đã đóng
+2602	cái ô
+2614	cái ô với những giọt nước mưa
+26F1	cái ô trên mặt đất
+26A1	điện cao thế
+2744	bông tuyết
+2603	người tuyết
+26C4	người tuyết không có tuyết
+2604	sao chổi
+1FA8B	thiên thạch
+1F525	lửa
+1F4A7	giọt nước
+1F30A	sóng nước
+1F383	đèn lồng bí ngô
+1F384	cây thông noel
+1F386	pháo hoa
+1F387	pháo bông
+1F9E8	pháo
+2728	ánh lấp lánh
+1F388	bóng bay
+1F389	pháo giấy buổi tiệc
+1F38A	bóng hoa giấy
+1F38B	cây tanabata
+1F38D	trang trí cây thông
+1F38E	búp bê Nhật Bản
+1F38F	cờ cá chép
+1F390	chuông gió
+1F391	lễ ngắm trăng
+1F9E7	bao lì xì
+1F380	ruy băng
+1F381	gói quà
+1F397	ruy băng nhắc nhở
+1F39F	vé vào cửa
+1F3AB	vé
+1F396	huân chương quân đội
+1F3C6	cúp
+1F3C5	huy chương thể thao
+1F947	huy chương vàng
+1F948	huy chương bạc
+1F949	huy chương đồng
+26BD	bóng đá
+26BE	bóng chày
+1F94E	bóng mềm
+1F3C0	bóng rổ
+1F3D0	bóng chuyền
+1F3C8	bóng bầu dục Mỹ
+1F3C9	bóng bầu dục
+1F3BE	quần vợt
+1F94F	đĩa bay trò chơi
+1F3B3	bowling
+1F3CF	trò chơi cricket
+1F3D1	khúc côn cầu trên cỏ
+1F3D2	khúc côn cầu trên băng
+1F94D	bóng vợt
+1F3D3	bóng bàn
+1F3F8	cầu lông
+1F94A	găng tay quyền anh
+1F94B	đồng phục võ thuật
+1F945	khung thành
+26F3	cờ trong lỗ
+26F8	giày trượt băng
+1F3A3	cần câu cá
+1F93F	mặt nạ lặn
+1F3BD	áo chạy bộ
+1F3BF	ván trượt tuyết
+1F6F7	xe trượt tuyết
+1F94C	bi đá trên băng
+1F3AF	trúng đích
+1FA80	yo-yo
+1FA81	diều
+1F52B	súng nước
+1F3B1	bi-a 8 bóng
+1F52E	quả cầu pha lê
+1FA84	gậy thần
+1F3AE	trò chơi điện tử
+1F579	cần điều khiển
+1F3B0	máy giật xèng
+1F3B2	trò xúc xắc
+1F9E9	ghép hình
+1F9F8	gấu bông
+1FA85	piñata
+1FAA9	quả cầu gương
+1FA86	búp bê matryoshka
+2660	bộ bích
+2665	bộ cơ
+2666	bộ rô
+2663	bộ nhép
+265F	quân tốt
+1F0CF	quân phăng teo
+1F004	mạt chược rồng đỏ
+1F3B4	quân bài hình hoa
+1F3AD	nghệ thuật biểu diễn
+1F5BC	tranh trong khung
+1F3A8	bảng màu
+1F9F5	sợi chỉ
+1FAA1	kim may
+1F9F6	sợi
+1FAA2	nút thắt
+1F453	kính mắt
+1F576	kính râm
+1F97D	kính bảo hộ
+1F97C	áo phòng thí nghiệm
+1F9BA	áo bảo hộ
+1F454	cà vạt
+1F455	áo phông
+1F456	quần bò
+1F9E3	khăn quàng
+1F9E4	găng tay
+1F9E5	áo khoác
+1F9E6	tất
+1F457	váy
+1F458	kimono
+1F97B	xari
+1FA71	áo tắm một mảnh
+1FA72	quần lót
+1FA73	quần soóc
+1F459	áo tắm hai mảnh
+1F45A	quần áo nữ
+1FAAD	quạt giấy
+1F45B	ví
+1F45C	túi xách
+1F45D	túi cắp nách
+1F6CD	túi mua sắm
+1F392	ba lô đi học
+1FA74	dép xỏ ngón
+1F45E	giày nam
+1F45F	giày chạy
+1F97E	giày leo núi
+1F97F	giày bệt
+1F460	giày cao gót
+1F461	xăng đan nữ
+1FA70	giày múa balê
+1F462	giày bốt nữ
+1FAAE	lược Afro Pick
+1F451	vương miện
+1F452	mũ phụ nữ
+1F3A9	mũ chóp cao
+1F393	mũ tốt nghiệp
+1F9E2	mũ lưỡi trai
+1FA96	mũ sắt quân đội
+26D1	mũ bảo hiểm của lính cứu hộ
+1F4FF	tràng hạt
+1F484	son môi
+1F48D	nhẫn
+1F48E	đá quý
+1F507	tắt loa
+1F508	âm lượng loa thấp
+1F509	âm lượng loa trung bình
+1F50A	âm lượng loa cao
+1F4E2	loa phát thanh
+1F4E3	loa phóng thanh
+1F4EF	kèn bưu chính
+1F514	cái chuông
+1F515	chuông với dấu gạch chéo
+1F3BC	khuông nhạc
+1F3B5	nốt nhạc
+1F3B6	các nốt nhạc
+1F399	micrô phòng thu âm
+1F39A	thanh trượt mức
+1F39B	núm điều khiển
+1F3A4	micrô
+1F3A7	tai nghe
+1F4FB	radio
+1F3B7	kèn saxophone
+1F3BA	kèn trumpet
+1FA8A	kèn trombone
+1FA97	phong cầm
+1F3B8	đàn ghi-ta
+1F3B9	phím đàn
+1F3BB	đàn violin
+1FA95	đàn banjo
+1F941	trống
+1FA98	trống dài
+1FA87	maraca
+1FA88	sáo
+1FA89	đàn hạc
+1F4F1	điện thoại di động
+1F4F2	điện thoại di động có mũi tên
+260E	điện thoại bàn
+1F4DE	ống nghe điện thoại bàn
+1F4DF	máy nhắn tin
+1F4E0	máy fax
+1F50B	pin
+1FAAB	pin yếu
+1F50C	phích cắm điện
+1F4BB	máy tính xách tay
+1F5A5	máy tính để bàn
+1F5A8	máy in
+2328	bàn phím
+1F5B1	chuột máy tính
+1F5B2	bi xoay
+1F4BD	đĩa máy tính
+1F4BE	đĩa mềm
+1F4BF	đĩa quang
+1F4C0	dvd
+1F9EE	bàn tính
+1F3A5	máy quay phim
+1F39E	khung hình phim
+1F4FD	máy chiếu phim
+1F3AC	bảng clapper
+1F4FA	tivi
+1F4F7	máy ảnh
+1F4F8	máy ảnh có đèn flash
+1F4F9	máy quay video
+1F4FC	băng video
+1F50D	kính phóng đại nghiêng sang trái
+1F50E	kính lúp nghiêng sang phải
+1F56F	nến
+1F4A1	bóng đèn
+1F526	đèn pin
+1F3EE	đèn lồng giấy màu đỏ
+1FA94	đèn diya
+1F4D4	sổ ghi chép có bìa trang trí
+1F4D5	sách đóng
+1F4D6	sách đang mở
+1F4D7	sách màu lục
+1F4D8	sách màu lam
+1F4D9	sách màu cam
+1F4DA	sách
+1F4D3	sổ ghi chép
+1F4D2	sổ cái
+1F4C3	trang bị quăn
+1F4DC	cuộn sách
+1F4C4	trang hướng lên trên
+1F4F0	báo
+1F5DE	tờ báo được cuộn tròn
+1F4D1	tab dấu trang
+1F516	đánh dấu trang
+1F3F7	nhãn
+1FA99	đồng tiền
+1F4B0	túi tiền
+1FA8E	rương báu
+1F4B4	tiền giấy yên
+1F4B5	tiền giấy đô la
+1F4B6	tiền giấy euro
+1F4B7	tiền giấy bảng
+1F4B8	tiền có cánh
+1F4B3	thẻ tín dụng
+1F9FE	biên nhận
+1F4B9	biểu đồ đồng yên tăng
+2709	phong bì
+1F4E7	email
+1F4E8	phong bì thư đến
+1F4E9	phong bì với mũi tên
+1F4E4	khay thư đi
+1F4E5	khay thư đến
+1F4E6	gói
+1F4EB	hộp thư được đóng với lá cờ đứng
+1F4EA	hộp thư được đóng với lá cờ nằm ngang
+1F4EC	hộp thư được mở với lá cờ đứng
+1F4ED	hộp thư được mở với lá cờ nằm ngang
+1F4EE	hòm thư
+1F5F3	hòm phiếu với lá phiếu
+270F	bút chì
+2712	ngòi bút đen
+1F58B	bút máy
+1F58A	bút
+1F58C	cọ vẽ tranh
+1F58D	bút sáp màu
+1F4DD	sổ ghi nhớ
+1FA8C	cục tẩy
+1F4BC	cặp tài liệu
+1F4C1	thư mục tệp
+1F4C2	thư mục tệp mở
+1F5C2	dụng cụ chia chỉ mục thẻ
+1F4C5	lịch
+1F4C6	quyển lịch bloc
+1F5D2	sổ ghi chú gáy xoắn
+1F5D3	lịch gáy xoắn
+1F4C7	chỉ mục thẻ
+1F4C8	biểu đồ tăng
+1F4C9	biểu đồ giảm
+1F4CA	biểu đồ thanh
+1F4CB	bảng ghi nhớ
+1F4CC	đinh ghim
+1F4CD	đinh ghim hình tròn
+1F4CE	kẹp giấy
+1F587	kẹp giấy được nối
+1F4CF	thước thẳng
+1F4D0	thước tam giác
+2702	kéo
+1F5C3	hộp đựng hồ sơ
+1F5C4	tủ hồ sơ
+1F5D1	sọt rác
+1F512	khóa
+1F513	mở khóa
+1F50F	khóa với bút
+1F510	khóa với chìa
+1F511	chìa khóa
+1F5DD	chìa khóa cũ
+1FA8D	vợt bắt côn trùng
+1F528	búa
+1FA93	rìu
+26CF	búa chim
+2692	búa và búa chim
+1F6E0	búa và cờ lê
+1F5E1	dao găm
+2694	kiếm bắt chéo
+1F4A3	bom
+1FA83	bumơrang
+1F3F9	cung tên
+1F6E1	cái khiên
+1FA9A	cưa mộc
+1F527	cờ lê
+1FA9B	tua vít
+1F529	đai ốc và bu lông
+2699	bánh răng
+1F5DC	cái kẹp
+2696	cân thăng bằng
+1F9AF	gậy dò đường
+1F517	mắt xích
+26D3-200D-1F4A5	xích bị đứt
+26D3	dây xích
+1FA9D	móc
+1F9F0	hộp dụng cụ
+1F9F2	nam châm
+1FA9C	thang
+1FA8F	xẻng
+2697	bình chưng cất
+1F9EA	ống nghiệm
+1F9EB	đĩa petri
+1F9EC	adn
+1F52C	kính hiển vi
+1F52D	kính viễn vọng
+1F4E1	ăng-ten vệ tinh
+1F489	ống tiêm
+1FA78	giọt máu
+1F48A	viên thuốc
+1FA79	băng dính
+1FA7C	nạng
+1FA7A	ống nghe
+1FA7B	x-quang
+1F6AA	cửa
+1F6D7	thang máy
+1FA9E	gương
+1FA9F	cửa sổ
+1F6CF	giường
+1F6CB	ghế dài và đèn
+1FA91	ghế
+1F6BD	bồn cầu
+1FAA0	dụng cụ thông tắc
+1F6BF	vòi hoa sen
+1F6C1	bồn tắm
+1FAA4	bẫy chuột
+1FA92	dao cạo
+1F9F4	chai sữa dưỡng da
+1F9F7	ghim băng
+1F9F9	cây chổi
+1F9FA	cái giỏ
+1F9FB	cuộn giấy
+1FAA3	xô
+1F9FC	xà phòng
+1FAE7	bong bóng
+1FAA5	bàn chải răng
+1F9FD	bọt biển
+1F9EF	bình chữa cháy
+1F6D2	xe mua hàng
+1F6AC	thuốc lá
+26B0	quan tài
+1FAA6	bia mộ
+26B1	bình đựng tro cốt
+1F9FF	bùa may mắn nazar
+1FAAC	hamsa
+1F5FF	tượng moai
+1FAA7	bảng hiệu
+1FAAA	thẻ nhận dạng
+1F3E7	ký hiệu ATM
+1F6AE	ký hiệu bỏ rác vào thùng
+1F6B0	nước uống
+267F	biểu tượng xe lăn
+1F6B9	nhà vệ sinh nam
+1F6BA	nhà vệ sinh nữ
+1F6BB	nhà vệ sinh
+1F6BC	biểu tượng trẻ em
+1F6BE	WC
+1F6C2	kiểm soát hộ chiếu
+1F6C3	hải quan
+1F6C4	nơi nhận hành lý
+1F6C5	hành lý bỏ quên
+26A0	cảnh báo
+1F6B8	qua đường cho trẻ em
+26D4	cấm vào
+1F6AB	bị cấm
+1F6B3	cấm xe đạp
+1F6AD	cấm hút thuốc
+1F6AF	cấm xả rác
+1F6B1	nước không uống được
+1F6B7	cấm người đi bộ
+1F4F5	cấm điện thoại di động
+1F51E	cấm người dưới 18 tuổi
+2622	phóng xạ
+2623	nguy hiểm sinh học
+2B06	mũi tên lên
+2197	mũi tên lên bên phải
+27A1	mũi tên phải
+2198	mũi tên xuống bên phải
+2B07	mũi tên xuống
+2199	mũi tên xuống bên trái
+2B05	mũi tên trái
+2196	mũi tên lên bên trái
+2195	mũi tên lên xuống
+2194	mũi tên trái phải
+21AE	mũi tên trái phải có dấu gạch chéo
+21A9	mũi tên phải cong sang trái
+21AA	mũi tên trái cong sang phải
+2934	mũi tên phải cong lên
+2935	mũi tên phải cong xuống
+1F503	mũi tên thẳng đứng theo chiều kim đồng hồ
+1F504	nút mũi tên ngược chiều kim đồng hồ
+1F519	mũi tên BACK
+1F51A	mũi tên END
+1F51B	mũi tên ON!
+1F51C	mũi tên SOON
+1F51D	mũi tên TOP
+1F6D0	nơi thờ phụng
+269B	biểu tượng nguyên tử
+1F549	om
+2721	ngôi sao sáu cánh
+2638	pháp luân
+262F	âm dương
+271D	thánh giá la-tinh
+2626	thập giá chính thống giáo
+262A	sao và trăng lưỡi liềm
+262E	biểu tượng hòa bình
+1F54E	cây đèn menorah
+1F52F	ngôi sao sáu cánh có dấu chấm
+1FAAF	biểu tượng khanda
+2648	cung Bạch Dương
+2649	cung Kim Ngưu
+264A	cung Song Tử
+264B	cung Cự Giải
+264C	cung Sư Tử
+264D	cung Xử Nữ
+264E	cung Thiên Bình
+264F	cung Bọ Cạp
+2650	cung Nhân Mã
+2651	cung Ma Kết
+2652	cung Bảo Bình
+2653	cung Song Ngư
+26CE	cung Xà Phu
+1F500	nút xáo trộn bài
+1F501	nút lặp lại
+1F502	nút lặp lại một lần
+25B6	nút phát
+23E9	nút tua đi nhanh
+23ED	nút bài tiếp theo
+23EF	nút phát hoặc tạm dừng
+25C0	nút tua lại
+23EA	nút tua lại nhanh
+23EE	nút bài trước
+1F53C	nút đi lên
+23EB	nút lên nhanh
+1F53D	nút đi xuống
+23EC	nút xuống nhanh
+23F8	nút tạm dừng
+23F9	nút dừng
+23FA	nút ghi
+23CF	nút tháo
+1F3A6	rạp chiếu phim
+1F505	nút mờ
+1F506	nút sáng
+1F4F6	vạch ăng-ten
+1F6DC	không dây
+1F4F3	chế độ rung
+1F4F4	tắt điện thoại di động
+2640	ký hiệu nữ
+2642	ký hiệu nam
+26A7	biểu tượng chuyển giới
+2716	dấu nhân
+2795	cộng
+2796	trừ
+2797	dấu chia
+1F7F0	dấu bằng đậm
+267E	vô cực
+203C	hai dấu chấm than
+2049	dấu chấm than và dấu chấm hỏi
+2753	dấu chấm hỏi
+2754	dấu chấm hỏi màu trắng
+2755	dấu chấm than màu trắng
+2757	dấu chấm than đỏ
+3030	dấu gạch ngang lượn sóng
+1F4B1	đổi tiền
+1F4B2	ký hiệu đô la đậm
+2695	biểu tượng y tế
+267B	biểu tượng tái chế
+269C	hoa diên vĩ
+1F531	biểu tượng đinh ba
+1F4DB	thẻ tên
+1F530	ký hiệu của Nhật cho người mới bắt đầu
+2B55	vòng tròn lớn đậm
+2705	dấu chọn đậm màu trắng
+2611	hộp kiểm có dấu chọn
+2714	dấu chọn
+274C	dấu gạch chéo
+274E	nút dấu gạch chéo
+27B0	vòng lặp
+27BF	vòng lặp đôi
+303D	ký hiệu thay đổi luân phiên
+2733	dấu hoa thị tám cánh
+2734	ngôi sao tám cánh
+2747	lấp lánh
+00A9	bản quyền
+00AE	đã đăng ký
+2122	nhãn hiệu
+1FADF	bắn tung tóe
+1F520	nhập chữ hoa la tinh
+1F521	nhập chữ thường la tinh
+1F522	nhập số
+1F523	nhập biểu tượng
+1F524	nhập chữ cái la tinh
+1F170	nút A (nhóm máu)
+1F18E	nút AB (nhóm máu)
+1F171	nút B (nhóm máu)
+1F191	nút CL
+1F192	nút COOL
+1F193	nút FREE
+2139	thông tin
+1F194	nút ID
+24C2	chữ M trong vòng tròn
+1F195	nút NEW
+1F196	nút NG
+1F17E	nút O (nhóm máu)
+1F197	nút OK
+1F17F	nút P
+1F198	nút SOS
+1F199	nút UP!
+1F19A	nút VS
+1F201	nút Tiếng Nhật “tại đây”
+1F202	nút Tiếng Nhật “phí dịch vụ”
+1F237	nút Tiếng Nhật “số tiền hàng tháng”
+1F236	nút Tiếng Nhật “không miễn phí”
+1F22F	nút Tiếng Nhật “đặt trước”
+1F250	nút Tiếng Nhật “mặc cả”
+1F239	nút Tiếng Nhật “giảm giá”
+1F21A	nút Tiếng Nhật “miễn phí”
+1F232	nút Tiếng Nhật “bị cấm”
+1F251	nút Tiếng Nhật “có thể chấp nhận”
+1F238	nút Tiếng Nhật “đơn xin”
+1F234	nút Tiếng Nhật “vượt cấp”
+1F233	nút Tiếng Nhật “còn trống”
+3297	nút Tiếng Nhật “chúc mừng”
+3299	nút Tiếng Nhật “bí mật”
+1F23A	nút Tiếng Nhật “mở cửa kinh doanh”
+1F235	nút "hết phòng" bằng tiếng Nhật
+1F534	hình tròn màu đỏ
+1F7E0	hình tròn màu cam
+1F7E1	hình tròn màu vàng
+1F7E2	hình tròn màu xanh lá cây
+1F535	hình tròn màu lam
+1F7E3	hình tròn màu tím
+1F7E4	hình tròn màu nâu
+26AB	hình tròn màu đen
+26AA	hình tròn màu trắng
+1F7E5	hình vuông màu đỏ
+1F7E7	hình vuông màu cam
+1F7E8	hình vuông màu vàng
+1F7E9	hình vuông màu xanh lá cây
+1F7E6	hình vuông màu xanh da trời
+1F7EA	hình vuông màu tím
+1F7EB	hình vuông màu nâu
+2B1B	hình vuông lớn màu đen
+2B1C	hình vuông lớn màu trắng
+25FC	hình vuông trung bình màu đen
+25FB	hình vuông trung bình màu trắng
+25FE	hình vuông nhỏ vừa màu đen
+25FD	hình vuông nhỏ vừa màu trắng
+25AA	hình vuông nhỏ màu đen
+25AB	hình vuông nhỏ màu trắng
+1F536	hình thoi lớn màu cam
+1F537	hình thoi lớn màu lam
+1F538	hình thoi nhỏ màu cam
+1F539	hình thoi nhỏ màu lam
+1F53A	tam giác màu đỏ trỏ lên trên
+1F53B	tam giác màu đỏ trỏ xuống dưới
+1F4A0	hình thoi có dấu chấm
+1F518	nút radio
+1F533	nút hình vuông màu trắng
+1F532	nút hình vuông màu đen
+1F3C1	cờ ô vuông
+1F6A9	cờ tam giác
+1F38C	cờ bắt chéo
+1F3F4	cờ đen
+1F3F3	cờ trắng
+1F3F3-200D-1F308	cờ cầu vồng
+1F3F3-200D-26A7	cờ màu xanh, hồng và trắng
+1F3F4-200D-2620	cờ cướp biển
+00A2	xu
+0024	đô la
+00A3	bảng Anh
+00A5	Yên Nhật
+20A2	cruzeiro
+20A3	đồng franc Pháp
+20A4	lira
+20A5	mill
+20A9	won
+20AC	euro
+20B0	xu Đức
+20B1	peso
+20B3	austral
+20B6	đồng livre
+20B7	đồng spesmilo
+20B9	rupee Ấn Độ
+20BD	rúp
+20BF	bitcoin
+0030-20E3	mũ phím: 0
+0031-20E3	mũ phím: 1
+0032-20E3	mũ phím: 2
+0033-20E3	mũ phím: 3
+0034-20E3	mũ phím: 4
+0035-20E3	mũ phím: 5
+0036-20E3	mũ phím: 6
+0037-20E3	mũ phím: 7
+0038-20E3	mũ phím: 8
+0039-20E3	mũ phím: 9
+00B9	mũ một
+00B2	mũ hai
+00B3	mũ ba
+20A8	rupee
+00B5	ký hiệu micro
+FDFC	rial
+1F9D1-200D-1F9B0	người: tóc đỏ
+1F9D1-200D-1F9B1	người: tóc xoăn
+1F9D1-200D-1F9B3	người: tóc trắng
+1F9D1-200D-1F9B2	người: hói
+1F468-200D-1F9B0	đàn ông: tóc đỏ
+1F468-200D-1F9B1	đàn ông: tóc xoăn
+1F468-200D-1F9B3	đàn ông: tóc trắng
+1F468-200D-1F9B2	đàn ông: hói
+1F469-200D-1F9B0	phụ nữ: tóc đỏ
+1F469-200D-1F9B1	phụ nữ: tóc xoăn
+1F469-200D-1F9B3	phụ nữ: tóc trắng
+1F469-200D-1F9B2	phụ nữ: hói
+1F6B6-200D-27A1	người đi bộ: hướng sang phải
+1F6B6-200D-2640-200D-27A1	người phụ nữ đi bộ: hướng sang phải
+1F6B6-200D-2642-200D-27A1	người đàn ông đi bộ: hướng sang phải
+1F9CE-200D-27A1	người quỳ: hướng sang phải
+1F9CE-200D-2640-200D-27A1	người phụ nữ quỳ: hướng sang phải
+1F9CE-200D-2642-200D-27A1	người đàn ông quỳ: hướng sang phải
+1F9D1-200D-1F9AF-200D-27A1	người với gậy dò đường: hướng sang phải
+1F468-200D-1F9AF-200D-27A1	người đàn ông với gậy dò đường: hướng sang phải
+1F469-200D-1F9AF-200D-27A1	người phụ nữ với gậy dò đường: hướng sang phải
+1F9D1-200D-1F9BC-200D-27A1	người trên xe lăn điện: hướng sang phải
+1F468-200D-1F9BC-200D-27A1	người đàn ông trên xe lăn điện: hướng sang phải
+1F469-200D-1F9BC-200D-27A1	người phụ nữ trên xe lăn điện: hướng sang phải
+1F9D1-200D-1F9BD-200D-27A1	người trên xe lăn tay: hướng sang phải
+1F468-200D-1F9BD-200D-27A1	người đàn ông trên xe lăn tay: hướng sang phải
+1F469-200D-1F9BD-200D-27A1	người phụ nữ trên xe lăn tay: hướng sang phải
+1F3C3-200D-27A1	người chạy: hướng sang phải
+1F3C3-200D-2640-200D-27A1	người phụ nữ đang chạy: hướng sang phải
+1F3C3-200D-2642-200D-27A1	người đàn ông đang chạy: hướng sang phải
+1F469-200D-2764-200D-1F48B-200D-1F468	nụ hôn: phụ nữ, đàn ông
+1F468-200D-2764-200D-1F48B-200D-1F468	nụ hôn: đàn ông, đàn ông
+1F469-200D-2764-200D-1F48B-200D-1F469	nụ hôn: phụ nữ, phụ nữ
+1F469-200D-2764-200D-1F468	cặp đôi với trái tim: phụ nữ, đàn ông
+1F468-200D-2764-200D-1F468	cặp đôi với trái tim: đàn ông, đàn ông
+1F469-200D-2764-200D-1F469	cặp đôi với trái tim: phụ nữ, phụ nữ
+1F468-200D-1F469-200D-1F466	gia đình: đàn ông, phụ nữ, con trai
+1F468-200D-1F469-200D-1F467	gia đình: đàn ông, phụ nữ, con gái
+1F468-200D-1F469-200D-1F467-200D-1F466	gia đình: đàn ông, phụ nữ, con gái, con trai
+1F468-200D-1F469-200D-1F466-200D-1F466	gia đình: đàn ông, phụ nữ, con trai, con trai
+1F468-200D-1F469-200D-1F467-200D-1F467	gia đình: đàn ông, phụ nữ, con gái, con gái
+1F468-200D-1F468-200D-1F466	gia đình: đàn ông, đàn ông, con trai
+1F468-200D-1F468-200D-1F467	gia đình: đàn ông, đàn ông, con gái
+1F468-200D-1F468-200D-1F467-200D-1F466	gia đình: đàn ông, đàn ông, con gái, con trai
+1F468-200D-1F468-200D-1F466-200D-1F466	gia đình: đàn ông, đàn ông, con trai, con trai
+1F468-200D-1F468-200D-1F467-200D-1F467	gia đình: đàn ông, đàn ông, con gái, con gái
+1F469-200D-1F469-200D-1F466	gia đình: phụ nữ, phụ nữ, con trai
+1F469-200D-1F469-200D-1F467	gia đình: phụ nữ, phụ nữ, con gái
+1F469-200D-1F469-200D-1F467-200D-1F466	gia đình: phụ nữ, phụ nữ, con gái, con trai
+1F469-200D-1F469-200D-1F466-200D-1F466	gia đình: phụ nữ, phụ nữ, con trai, con trai
+1F469-200D-1F469-200D-1F467-200D-1F467	gia đình: phụ nữ, phụ nữ, con gái, con gái
+1F468-200D-1F466	gia đình: đàn ông, con trai
+1F468-200D-1F466-200D-1F466	gia đình: đàn ông, con trai, con trai
+1F468-200D-1F467	gia đình: đàn ông, con gái
+1F468-200D-1F467-200D-1F466	gia đình: đàn ông, con gái, con trai
+1F468-200D-1F467-200D-1F467	gia đình: đàn ông, con gái, con gái
+1F469-200D-1F466	gia đình: phụ nữ, con trai
+1F469-200D-1F466-200D-1F466	gia đình: phụ nữ, con trai, con trai
+1F469-200D-1F467	gia đình: phụ nữ, con gái
+1F469-200D-1F467-200D-1F466	gia đình: phụ nữ, con gái, con trai
+1F469-200D-1F467-200D-1F467	gia đình: phụ nữ, con gái, con gái
+0023-20E3	mũ phím: #
+002A-20E3	mũ phím: *
+1F51F	mũ phím: 10
+1F1E6-1F1E8	cờ: Đảo Ascension
+1F1E6-1F1E9	cờ: Andorra
+1F1E6-1F1EA	cờ: Các Tiểu Vương quốc Ả Rập Thống nhất
+1F1E6-1F1EB	cờ: Afghanistan
+1F1E6-1F1EC	cờ: Antigua và Barbuda
+1F1E6-1F1EE	cờ: Anguilla
+1F1E6-1F1F1	cờ: Albania
+1F1E6-1F1F2	cờ: Armenia
+1F1E6-1F1F4	cờ: Angola
+1F1E6-1F1F6	cờ: Nam Cực
+1F1E6-1F1F7	cờ: Argentina
+1F1E6-1F1F8	cờ: Samoa thuộc Mỹ
+1F1E6-1F1F9	cờ: Áo
+1F1E6-1F1FA	cờ: Úc
+1F1E6-1F1FC	cờ: Aruba
+1F1E6-1F1FD	cờ: Quần đảo Åland
+1F1E6-1F1FF	cờ: Azerbaijan
+1F1E7-1F1E6	cờ: Bosnia và Herzegovina
+1F1E7-1F1E7	cờ: Barbados
+1F1E7-1F1E9	cờ: Bangladesh
+1F1E7-1F1EA	cờ: Bỉ
+1F1E7-1F1EB	cờ: Burkina Faso
+1F1E7-1F1EC	cờ: Bulgaria
+1F1E7-1F1ED	cờ: Bahrain
+1F1E7-1F1EE	cờ: Burundi
+1F1E7-1F1EF	cờ: Benin
+1F1E7-1F1F1	cờ: St. Barthélemy
+1F1E7-1F1F2	cờ: Bermuda
+1F1E7-1F1F3	cờ: Brunei
+1F1E7-1F1F4	cờ: Bolivia
+1F1E7-1F1F6	cờ: Ca-ri-bê Hà Lan
+1F1E7-1F1F7	cờ: Brazil
+1F1E7-1F1F8	cờ: Bahamas
+1F1E7-1F1F9	cờ: Bhutan
+1F1E7-1F1FB	cờ: Đảo Bouvet
+1F1E7-1F1FC	cờ: Botswana
+1F1E7-1F1FE	cờ: Belarus
+1F1E7-1F1FF	cờ: Belize
+1F1E8-1F1E6	cờ: Canada
+1F1E8-1F1E8	cờ: Quần đảo Cocos (Keeling)
+1F1E8-1F1E9	cờ: Congo - Kinshasa
+1F1E8-1F1EB	cờ: Cộng hòa Trung Phi
+1F1E8-1F1EC	cờ: Congo - Brazzaville
+1F1E8-1F1ED	cờ: Thụy Sĩ
+1F1E8-1F1EE	cờ: Côte d’Ivoire
+1F1E8-1F1F0	cờ: Quần đảo Cook
+1F1E8-1F1F1	cờ: Chile
+1F1E8-1F1F2	cờ: Cameroon
+1F1E8-1F1F3	cờ: Trung Quốc
+1F1E8-1F1F4	cờ: Colombia
+1F1E8-1F1F5	cờ: Đảo Clipperton
+1F1E8-1F1F6	cờ: Sark
+1F1E8-1F1F7	cờ: Costa Rica
+1F1E8-1F1FA	cờ: Cuba
+1F1E8-1F1FB	cờ: Cape Verde
+1F1E8-1F1FC	cờ: Curaçao
+1F1E8-1F1FD	cờ: Đảo Giáng Sinh
+1F1E8-1F1FE	cờ: Síp
+1F1E8-1F1FF	cờ: Séc
+1F1E9-1F1EA	cờ: Đức
+1F1E9-1F1EC	cờ: Diego Garcia
+1F1E9-1F1EF	cờ: Djibouti
+1F1E9-1F1F0	cờ: Đan Mạch
+1F1E9-1F1F2	cờ: Dominica
+1F1E9-1F1F4	cờ: Cộng hòa Dominica
+1F1E9-1F1FF	cờ: Algeria
+1F1EA-1F1E6	cờ: Ceuta và Melilla
+1F1EA-1F1E8	cờ: Ecuador
+1F1EA-1F1EA	cờ: Estonia
+1F1EA-1F1EC	cờ: Ai Cập
+1F1EA-1F1ED	cờ: Tây Sahara
+1F1EA-1F1F7	cờ: Eritrea
+1F1EA-1F1F8	cờ: Tây Ban Nha
+1F1EA-1F1F9	cờ: Ethiopia
+1F1EA-1F1FA	cờ: Liên Minh Châu Âu
+1F1EB-1F1EE	cờ: Phần Lan
+1F1EB-1F1EF	cờ: Fiji
+1F1EB-1F1F0	cờ: Quần đảo Falkland
+1F1EB-1F1F2	cờ: Micronesia
+1F1EB-1F1F4	cờ: Quần đảo Faroe
+1F1EB-1F1F7	cờ: Pháp
+1F1EC-1F1E6	cờ: Gabon
+1F1EC-1F1E7	cờ: Vương quốc Anh
+1F1EC-1F1E9	cờ: Grenada
+1F1EC-1F1EA	cờ: Georgia
+1F1EC-1F1EB	cờ: Guiana thuộc Pháp
+1F1EC-1F1EC	cờ: Guernsey
+1F1EC-1F1ED	cờ: Ghana
+1F1EC-1F1EE	cờ: Gibraltar
+1F1EC-1F1F1	cờ: Greenland
+1F1EC-1F1F2	cờ: Gambia
+1F1EC-1F1F3	cờ: Guinea
+1F1EC-1F1F5	cờ: Guadeloupe
+1F1EC-1F1F6	cờ: Guinea Xích Đạo
+1F1EC-1F1F7	cờ: Hy Lạp
+1F1EC-1F1F8	cờ: Nam Georgia & Quần đảo Nam Sandwich
+1F1EC-1F1F9	cờ: Guatemala
+1F1EC-1F1FA	cờ: Guam
+1F1EC-1F1FC	cờ: Guinea-Bissau
+1F1EC-1F1FE	cờ: Guyana
+1F1ED-1F1F0	cờ: Đặc khu Hành chính Hồng Kông, Trung Quốc
+1F1ED-1F1F2	cờ: Quần đảo Heard và McDonald
+1F1ED-1F1F3	cờ: Honduras
+1F1ED-1F1F7	cờ: Croatia
+1F1ED-1F1F9	cờ: Haiti
+1F1ED-1F1FA	cờ: Hungary
+1F1EE-1F1E8	cờ: Quần đảo Canary
+1F1EE-1F1E9	cờ: Indonesia
+1F1EE-1F1EA	cờ: Ireland
+1F1EE-1F1F1	cờ: Israel
+1F1EE-1F1F2	cờ: Đảo Man
+1F1EE-1F1F3	cờ: Ấn Độ
+1F1EE-1F1F4	cờ: Lãnh thổ Ấn Độ Dương thuộc Anh
+1F1EE-1F1F6	cờ: Iraq
+1F1EE-1F1F7	cờ: Iran
+1F1EE-1F1F8	cờ: Iceland
+1F1EE-1F1F9	cờ: Italy
+1F1EF-1F1EA	cờ: Jersey
+1F1EF-1F1F2	cờ: Jamaica
+1F1EF-1F1F4	cờ: Jordan
+1F1EF-1F1F5	cờ: Nhật Bản
+1F1F0-1F1EA	cờ: Kenya
+1F1F0-1F1EC	cờ: Kyrgyzstan
+1F1F0-1F1ED	cờ: Campuchia
+1F1F0-1F1EE	cờ: Kiribati
+1F1F0-1F1F2	cờ: Comoros
+1F1F0-1F1F3	cờ: St. Kitts và Nevis
+1F1F0-1F1F5	cờ: Triều Tiên
+1F1F0-1F1F7	cờ: Hàn Quốc
+1F1F0-1F1FC	cờ: Kuwait
+1F1F0-1F1FE	cờ: Quần đảo Cayman
+1F1F0-1F1FF	cờ: Kazakhstan
+1F1F1-1F1E6	cờ: Lào
+1F1F1-1F1E7	cờ: Li-băng
+1F1F1-1F1E8	cờ: St. Lucia
+1F1F1-1F1EE	cờ: Liechtenstein
+1F1F1-1F1F0	cờ: Sri Lanka
+1F1F1-1F1F7	cờ: Liberia
+1F1F1-1F1F8	cờ: Lesotho
+1F1F1-1F1F9	cờ: Litva
+1F1F1-1F1FA	cờ: Luxembourg
+1F1F1-1F1FB	cờ: Latvia
+1F1F1-1F1FE	cờ: Libya
+1F1F2-1F1E6	cờ: Ma-rốc
+1F1F2-1F1E8	cờ: Monaco
+1F1F2-1F1E9	cờ: Moldova
+1F1F2-1F1EA	cờ: Montenegro
+1F1F2-1F1EB	cờ: St. Martin
+1F1F2-1F1EC	cờ: Madagascar
+1F1F2-1F1ED	cờ: Quần đảo Marshall
+1F1F2-1F1F0	cờ: Bắc Macedonia
+1F1F2-1F1F1	cờ: Mali
+1F1F2-1F1F2	cờ: Myanmar (Miến Điện)
+1F1F2-1F1F3	cờ: Mông Cổ
+1F1F2-1F1F4	cờ: Đặc khu Hành chính Macao, Trung Quốc
+1F1F2-1F1F5	cờ: Quần đảo Bắc Mariana
+1F1F2-1F1F6	cờ: Martinique
+1F1F2-1F1F7	cờ: Mauritania
+1F1F2-1F1F8	cờ: Montserrat
+1F1F2-1F1F9	cờ: Malta
+1F1F2-1F1FA	cờ: Mauritius
+1F1F2-1F1FB	cờ: Maldives
+1F1F2-1F1FC	cờ: Malawi
+1F1F2-1F1FD	cờ: Mexico
+1F1F2-1F1FE	cờ: Malaysia
+1F1F2-1F1FF	cờ: Mozambique
+1F1F3-1F1E6	cờ: Namibia
+1F1F3-1F1E8	cờ: New Caledonia
+1F1F3-1F1EA	cờ: Niger
+1F1F3-1F1EB	cờ: Đảo Norfolk
+1F1F3-1F1EC	cờ: Nigeria
+1F1F3-1F1EE	cờ: Nicaragua
+1F1F3-1F1F1	cờ: Hà Lan
+1F1F3-1F1F4	cờ: Na Uy
+1F1F3-1F1F5	cờ: Nepal
+1F1F3-1F1F7	cờ: Nauru
+1F1F3-1F1FA	cờ: Niue
+1F1F3-1F1FF	cờ: New Zealand
+1F1F4-1F1F2	cờ: Oman
+1F1F5-1F1E6	cờ: Panama
+1F1F5-1F1EA	cờ: Peru
+1F1F5-1F1EB	cờ: Polynesia thuộc Pháp
+1F1F5-1F1EC	cờ: Papua New Guinea
+1F1F5-1F1ED	cờ: Philippines
+1F1F5-1F1F0	cờ: Pakistan
+1F1F5-1F1F1	cờ: Ba Lan
+1F1F5-1F1F2	cờ: Saint Pierre và Miquelon
+1F1F5-1F1F3	cờ: Quần đảo Pitcairn
+1F1F5-1F1F7	cờ: Puerto Rico
+1F1F5-1F1F8	cờ: Lãnh thổ Palestine
+1F1F5-1F1F9	cờ: Bồ Đào Nha
+1F1F5-1F1FC	cờ: Palau
+1F1F5-1F1FE	cờ: Paraguay
+1F1F6-1F1E6	cờ: Qatar
+1F1F7-1F1EA	cờ: Réunion
+1F1F7-1F1F4	cờ: Romania
+1F1F7-1F1F8	cờ: Serbia
+1F1F7-1F1FA	cờ: Nga
+1F1F7-1F1FC	cờ: Rwanda
+1F1F8-1F1E6	cờ: Ả Rập Xê-út
+1F1F8-1F1E7	cờ: Quần đảo Solomon
+1F1F8-1F1E8	cờ: Seychelles
+1F1F8-1F1E9	cờ: Sudan
+1F1F8-1F1EA	cờ: Thụy Điển
+1F1F8-1F1EC	cờ: Singapore
+1F1F8-1F1ED	cờ: St. Helena
+1F1F8-1F1EE	cờ: Slovenia
+1F1F8-1F1EF	cờ: Svalbard và Jan Mayen
+1F1F8-1F1F0	cờ: Slovakia
+1F1F8-1F1F1	cờ: Sierra Leone
+1F1F8-1F1F2	cờ: San Marino
+1F1F8-1F1F3	cờ: Senegal
+1F1F8-1F1F4	cờ: Somalia
+1F1F8-1F1F7	cờ: Suriname
+1F1F8-1F1F8	cờ: Nam Sudan
+1F1F8-1F1F9	cờ: São Tomé và Príncipe
+1F1F8-1F1FB	cờ: El Salvador
+1F1F8-1F1FD	cờ: Sint Maarten
+1F1F8-1F1FE	cờ: Syria
+1F1F8-1F1FF	cờ: Eswatini
+1F1F9-1F1E6	cờ: Tristan da Cunha
+1F1F9-1F1E8	cờ: Quần đảo Turks và Caicos
+1F1F9-1F1E9	cờ: Chad
+1F1F9-1F1EB	cờ: Lãnh thổ phía Nam Thuộc Pháp
+1F1F9-1F1EC	cờ: Togo
+1F1F9-1F1ED	cờ: Thái Lan
+1F1F9-1F1EF	cờ: Tajikistan
+1F1F9-1F1F0	cờ: Tokelau
+1F1F9-1F1F1	cờ: Timor-Leste
+1F1F9-1F1F2	cờ: Turkmenistan
+1F1F9-1F1F3	cờ: Tunisia
+1F1F9-1F1F4	cờ: Tonga
+1F1F9-1F1F7	cờ: Thổ Nhĩ Kỳ
+1F1F9-1F1F9	cờ: Trinidad và Tobago
+1F1F9-1F1FB	cờ: Tuvalu
+1F1F9-1F1FC	cờ: Đài Loan
+1F1F9-1F1FF	cờ: Tanzania
+1F1FA-1F1E6	cờ: Ukraina
+1F1FA-1F1EC	cờ: Uganda
+1F1FA-1F1F2	cờ: Các tiểu đảo xa của Hoa Kỳ
+1F1FA-1F1F3	cờ: Liên hợp quốc
+1F1FA-1F1F8	cờ: Hoa Kỳ
+1F1FA-1F1FE	cờ: Uruguay
+1F1FA-1F1FF	cờ: Uzbekistan
+1F1FB-1F1E6	cờ: Thành Vatican
+1F1FB-1F1E8	cờ: St. Vincent và Grenadines
+1F1FB-1F1EA	cờ: Venezuela
+1F1FB-1F1EC	cờ: Quần đảo Virgin thuộc Anh
+1F1FB-1F1EE	cờ: Quần đảo Virgin thuộc Hoa Kỳ
+1F1FB-1F1F3	cờ: Việt Nam
+1F1FB-1F1FA	cờ: Vanuatu
+1F1FC-1F1EB	cờ: Wallis và Futuna
+1F1FC-1F1F8	cờ: Samoa
+1F1FD-1F1F0	cờ: Kosovo
+1F1FE-1F1EA	cờ: Yemen
+1F1FE-1F1F9	cờ: Mayotte
+1F1FF-1F1E6	cờ: Nam Phi
+1F1FF-1F1F2	cờ: Zambia
+1F1FF-1F1FC	cờ: Zimbabwe
+1F3F4-E0067-E0062-E0065-E006E-E0067-E007F	cờ: Anh Quốc
+1F3F4-E0067-E0062-E0073-E0063-E0074-E007F	cờ: Scotland
+1F3F4-E0067-E0062-E0077-E006C-E0073-E007F	cờ: Xứ Wales
+00A4	Tiền tệ chưa biết
+058F	Dram Armenia
+060B	Afghani Afghanistan
+09F3	Taka Bangladesh
+0E3F	Bạt Thái Lan
+17DB	Riel Campuchia
+20A1	Colón Costa Rica
+20A6	Naira Nigeria
+20AA	Sheqel Israel mới
+20AB	Đồng Việt Nam
+20AD	Kip Lào
+20AE	Tugrik Mông Cổ
+20B2	Guarani Paraguay
+20B4	Hryvnia Ukraina
+20B5	Cedi Ghana
+20B8	Tenge Kazakhstan
+20BA	Lia Thổ Nhĩ Kỳ
+20BC	Manat Azerbaijan
+20BE	Lari Georgia
+20A7	Đồng Peseta Tây Ban Nha

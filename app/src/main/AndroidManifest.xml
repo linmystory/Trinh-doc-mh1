@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      Mạng: mặc định ứng dụng KHÔNG gửi gì ra ngoài. INTERNET chỉ để một tính năng tùy chọn, TẮT mặc định: người dùng tự dán khóa API của chính mình rồi bấm
+      "mô tả bằng AI đám mây" để gửi một ảnh vừa chụp tới nhà cung cấp họ chọn (camera/CloudClient.kt, camera/CloudFlow.kt). Ảnh chỉ rời máy sau khi người dùng
+      đã bật tính năng và đồng ý ở chính lần gửi đó. Mạng bị giới hạn bằng res/xml/network_security_config.xml: chỉ ba máy chủ AI (và dl.google.com để tải
+      gói ngôn ngữ dịch), mọi máy chủ khác (kể cả mã của thư viện ML Kit) bị từ chối ở bước xác minh chứng chỉ. ACCESS_NETWORK_STATE vẫn bị gỡ: ứng dụng không cần
+      biết mạng bật hay tắt.
+      Dịch (v2.36.0): văn bản cần dịch chỉ rời máy khi người dùng CHỌN engine đám mây VÀ đồng ý riêng cho việc dịch; dịch bằng ML Kit chạy hoàn toàn trên máy, mạng
+      chỉ dùng để tải gói ngôn ngữ một lần khi người dùng bật dịch hoặc bấm tải gói.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Rung phản hồi khi chuyển phần tử (quyền loại thường, không cần hỏi người dùng). -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!--
+      Nhận tin "khởi động xong, máy còn khóa" (LOCKED_BOOT_COMPLETED) để nối lại giọng đọc ngay khi engine TTS chạy được (service/BootSignalReceiver.kt).
+      Quyền loại thường: không hỏi người dùng, không cho đọc dữ liệu nào.
+    -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Mỗi nhóm dưới đây thuộc một tính năng TẮT mặc định, chỉ được xin khi người dùng bật tính năng đó (xem PermissionFeatures). -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+
+    <!-- Máy không có camera vẫn cài được: ứng dụng là trình đọc màn hình trước hết, camera chỉ là tính năng thêm. -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <!-- Cần để TextToSpeech tìm thấy engine TTS trên Android 11+ (package visibility). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <!-- Chỉ để tra tên hiển thị của ứng dụng khi đọc thông báo (không dùng QUERY_ALL_PACKAGES). -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".VnApplication"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:enableOnBackInvokedCallback="true"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.VnScreenReader">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".LabelEditorActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:label="@string/label_editor_title" />
+
+        <activity
+            android:name=".ScreenSearchActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:label="@string/search_title" />
+
+        <!-- Camera nhận diện (đọc chữ, vật thể, màu). Mở từ trình đơn Công cụ của trình đọc (GestureAction.CAMERA_OPEN). Khóa dọc: người dùng cầm điện thoại thẳng. -->
+        <activity
+            android:name=".camera.CameraActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:label="@string/cam_title"
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity,DiscouragedApi" />
+
+        <activity
+            android:name=".camera.CloudSettingsActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:label="@string/cam_btn_ai_settings" />
+
+        <!-- Nhận ảnh chia sẻ từ ứng dụng khác (exported vì ứng dụng khác phải gọi được). Chỉ nhận content://, xem ShareReceiverActivity. -->
+        <activity
+            android:name=".camera.ShareReceiverActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:label="@string/rx_title">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- Cấp ảnh chụp tạm cho ứng dụng người dùng chọn ở hộp chọn "Chia sẻ". Authority phải khớp ImageShare.AUTHORITY_SUFFIX. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.camerashare"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!--
+            directBootAware: hệ thống chỉ gắn dịch vụ trợ năng khi máy vừa khởi động và CHƯA mở khóa (màn hình nhập mã) nếu dịch vụ khai
+            báo cờ này; thiếu cờ thì trình đọc im cho tới khi người dùng mở khóa, tức là người khiếm thị không tự nhập được mã. Vì vậy
+            dịch vụ chỉ được dùng bộ nhớ bảo vệ theo thiết bị lúc khởi động (core/DeviceStorage.kt); các hoạt động (Activity) không cần cờ.
+        -->
+        <service
+            android:name=".service.ScreenReaderService"
+            android:directBootAware="true"
+            android:exported="true"
+            android:label="@string/service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!--
+            directBootAware: thiếu cờ này hệ thống không gửi LOCKED_BOOT_COMPLETED cho bộ nhận (tin chỉ gửi một lần, lúc máy còn khóa). Bộ nhận không đụng tới bộ nhớ nào
+            (chỉ ghi nhớ tin trong bộ nhớ tiến trình). exported=false: tin của hệ thống vẫn tới, ứng dụng khác không gửi giả được.
+        -->
+        <receiver
+            android:name=".service.BootSignalReceiver"
+            android:directBootAware="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

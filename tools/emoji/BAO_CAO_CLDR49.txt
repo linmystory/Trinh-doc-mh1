@@ -1,0 +1,183 @@
+BÁO CÁO ĐỐI CHIẾU GÓI EMOJI VỚI UNICODE CLDR 49.0.0 VÀ EMOJI 18.0
+Phiên bản ứng dụng 2.36.1. Tệp này lập từ dữ liệu đã chép vào tools/emoji; kiểm lại bằng: python3 tools/emoji/build_emoji.py --check
+và bài kiểm thử EmojiPackSyncTest. Danh sách từng mục nằm ở tệp CLDR49_THAY_DOI.txt cùng thư mục.
+
+1. NGUỒN DỮ LIỆU
+ CLDR: 49.0.0
+  Kho:      https://github.com/unicode-org/cldr-json
+  Commit đã đọc:   7d2b9cb11cec08f4d333ad73209deb3df0711c3b
+  Ngày của commit: 2026-10-26T18:43:53+01:00
+  Tiêu đề commit:  49.0.0 release (#108)
+  Trang phát hành: https://cldr.unicode.org/downloads/cldr-49 (CLDR 49.0.0 phát hành 2026-10-22, cập nhật cho Unicode 18, có tên emoji mới)
+ emoji-test.txt và emoji-data.txt: Emoji 18.0
+  Kho:      https://github.com/unicode-org/unicodetools
+  Commit đã đọc:   2e3bb5013860aca6f16e24e29a46bcdd46327d28
+  Ngày của commit: 2026-12-17T17:09:48+01:00 (ngày của kho, không phải ngày của emoji-test)
+  Đường dẫn: unicodetools/data/emoji/18.0/emoji-test.txt (tệp ghi Date: 2026-04-30, 22:40:18 GMT)
+             unicodetools/data/ucd/18.0.0/emoji/emoji-data.txt
+  (unicode.org không truy cập được từ máy dựng; đây là bản cùng đường dẫn nguồn của Unicode trên GitHub.)
+ Tệp trong tools/emoji (SHA-256 của tệp NGUỒN đọc vào, rồi của tệp đã ghi):
+  cldr/names_vi.tsv: 2321 mục (bỏ 2040 mục có màu da)
+    nguồn cldr-json/cldr-annotations-full/annotations/vi/annotations.json 76881dfc7dce10be23076ce502f5303ca07c4b146804206301152dae52c6ae19
+    nguồn cldr-json/cldr-annotations-derived-full/annotationsDerived/vi/annotations.json d28796666cdd7e977b2b9dca44337589ec9945538a811da3e415564b7c291e96
+    đã ghi 7e4b5f5c0a6aa4fa0c5daf669dfb2e08a1c51c24972bc524c7f879c66344256e
+  cldr/names_en.tsv: 2321 mục (bỏ 2040 mục có màu da)
+    nguồn cldr-json/cldr-annotations-full/annotations/en/annotations.json 6b6b6e0e5f211bc31cf3fa39f385d80dea6cd19ee19bbc6db9071fce3ae5d360
+    nguồn cldr-json/cldr-annotations-derived-full/annotationsDerived/en/annotations.json 7aad034f689cb6553f8d7366bfee8c4ea2818c7776907bc5118aab575223dea3
+    đã ghi 9210e5840e8083c071b40b7c67f52f2a76ddc0b4d3184b728aa703297402121f
+  emoji-test.txt: 8f3735cda1f92a779d78af67cf86066bb1f07143dc22f2ac29394d9bc57ab21a (bản sao nguyên vẹn của unicodetools/data/emoji/18.0/emoji-test.txt)
+  emoji-data.txt: 80d00f8e616a0ef27fd6b8de3b758c06383b5d917e2977709578e68baf733bf1 (bản sao nguyên vẹn của unicodetools/data/ucd/18.0.0/emoji/emoji-data.txt)
+  Chưa xác minh: tệp emoji-test.txt lấy từ kho unicodetools trên GitHub; chưa so được từng byte với bản trên unicode.org vì máy dựng
+  không truy cập được unicode.org. Trang chính thức đã đọc: https://cldr.unicode.org và https://cldr.unicode.org/downloads/cldr-49
+  (CLDR 49.0.0 phát hành 2026-10-22, cập nhật cho Unicode 18, có tên cho emoji mới).
+
+2. NGÔN NGỮ HIỆN CÓ TRONG ỨNG DỤNG (giữ nguyên thứ tự trong mã nguồn)
+
+2.1 Ngôn ngữ giao diện (thư mục app/src/main/res; AGP tự tạo locales_config.xml). Thứ tự của tools/i18n/gen.py:
+  1. en-US (mặc định, resources.properties: unqualifiedResLocale=en-US); thư mục values, 966 chuỗi; CLDR en: có tên emoji (annotations)
+  2. vi; thư mục values-vi, 966 chuỗi; CLDR vi: có tên emoji (annotations)
+  3. fr; thư mục values-fr, 966 chuỗi; CLDR fr: có tên emoji (annotations)
+  4. es; thư mục values-es, 966 chuỗi; CLDR es: có tên emoji (annotations)
+  5. ru; thư mục values-ru, 966 chuỗi; CLDR ru: có tên emoji (annotations)
+  6. ar; thư mục values-ar, 966 chuỗi; CLDR ar: có tên emoji (annotations)
+  7. zh (chữ Giản thể); thư mục values-zh, 966 chuỗi; CLDR zh: có tên emoji (annotations)
+  8. en-GB (chỉ 11 chuỗi ghi đè chính tả Anh-Anh); thư mục values-en-rGB, 11 chuỗi; CLDR en-GB: có tên emoji (annotations), thiếu annotationsDerived
+  9. zh-Hant (chữ Phồn thể); thư mục values-b+zh+Hant, 966 chuỗi; CLDR zh-Hant: có tên emoji (annotations)
+
+2.2 Gói tên emoji (core/EmojiNames.kt, chọn bởi Dictionaries.forLanguage): chỉ có 2 ngôn ngữ.
+  1. vi: 1711 mục (VietnameseDictionary).
+  2. en: 1711 mục (EnglishDictionary); đồng thời là ngôn ngữ dự phòng cho MỌI ngôn ngữ khác (fr, es, ru, ar, zh, zh-Hant, en-GB).
+
+2.3 Ngôn ngữ dịch tự động (core/TranslationLanguages.kt, 59 mã ML Kit, thứ tự bảng của Google) và tình trạng của từng mã trong CLDR:
+  1. af (Afrikaans): có tên emoji (annotations)
+  2. ar (Arabic): có tên emoji (annotations)
+  3. be (Belarusian): có tên emoji (annotations)
+  4. bg (Bulgarian): có tên emoji (annotations)
+  5. bn (Bengali): có tên emoji (annotations)
+  6. ca (Catalan): có tên emoji (annotations)
+  7. cs (Czech): có tên emoji (annotations)
+  8. cy (Welsh): có tên emoji (annotations)
+  9. da (Danish): có tên emoji (annotations)
+  10. de (German): có tên emoji (annotations)
+  11. el (Greek): có tên emoji (annotations)
+  12. en (English): có tên emoji (annotations)
+  13. eo (Esperanto): là ngôn ngữ CLDR nhưng KHÔNG có dữ liệu tên emoji
+  14. es (Spanish): có tên emoji (annotations)
+  15. et (Estonian): có tên emoji (annotations)
+  16. fa (Persian): có tên emoji (annotations)
+  17. fi (Finnish): có tên emoji (annotations)
+  18. fr (French): có tên emoji (annotations)
+  19. ga (Irish): có tên emoji (annotations)
+  20. gl (Galician): có tên emoji (annotations)
+  21. gu (Gujarati): có tên emoji (annotations)
+  22. he (Hebrew): có tên emoji (annotations)
+  23. hi (Hindi): có tên emoji (annotations)
+  24. hr (Croatian): có tên emoji (annotations)
+  25. ht (Haitian Creole): KHÔNG phải ngôn ngữ trong CLDR
+  26. hu (Hungarian): có tên emoji (annotations)
+  27. id (Indonesian): có tên emoji (annotations)
+  28. is (Icelandic): có tên emoji (annotations)
+  29. it (Italian): có tên emoji (annotations)
+  30. ja (Japanese): có tên emoji (annotations)
+  31. ka (Georgian): có tên emoji (annotations)
+  32. kn (Kannada): có tên emoji (annotations)
+  33. ko (Korean): có tên emoji (annotations)
+  34. lt (Lithuanian): có tên emoji (annotations)
+  35. lv (Latvian): có tên emoji (annotations)
+  36. mk (Macedonian): có tên emoji (annotations)
+  37. mr (Marathi): có tên emoji (annotations)
+  38. ms (Malay): có tên emoji (annotations)
+  39. mt (Maltese): có tên emoji (annotations)
+  40. nl (Dutch): có tên emoji (annotations)
+  41. no (Norwegian): có tên emoji (annotations)
+  42. pl (Polish): có tên emoji (annotations)
+  43. pt (Portuguese): có tên emoji (annotations)
+  44. ro (Romanian): có tên emoji (annotations)
+  45. ru (Russian): có tên emoji (annotations)
+  46. sk (Slovak): có tên emoji (annotations)
+  47. sl (Slovenian): có tên emoji (annotations)
+  48. sq (Albanian): có tên emoji (annotations)
+  49. sv (Swedish): có tên emoji (annotations)
+  50. sw (Swahili): có tên emoji (annotations)
+  51. ta (Tamil): có tên emoji (annotations)
+  52. te (Telugu): có tên emoji (annotations)
+  53. th (Thai): có tên emoji (annotations)
+  54. tl (Tagalog): KHÔNG có thư mục riêng; CLDR đổi mã tl thành fil (legacy), thư mục fil có tên emoji
+  55. tr (Turkish): có tên emoji (annotations)
+  56. uk (Ukrainian): có tên emoji (annotations)
+  57. ur (Urdu): có tên emoji (annotations)
+  58. vi (Vietnamese): có tên emoji (annotations)
+  59. zh (Chinese): có tên emoji (annotations)
+
+3. NGÔN NGỮ THIẾU HOẶC LỆCH MÃ
+
+3.1 Có trong giao diện nhưng KHÔNG có gói tên emoji riêng (đọc tên tiếng Anh với khung câu tiếng Anh): fr, es, ru, ar, zh, zh-Hant, en-GB.
+  CLDR 49 có đủ dữ liệu tên emoji cho cả bảy ngôn ngữ này (en-GB chỉ là bản ghi đè nhỏ, thừa kế en và en-001; không có annotationsDerived).
+  Chưa thêm: mỗi ngôn ngữ còn cần khung câu riêng ("cờ ...", "và N biểu tượng khác", "N lần", hậu tố giới tính) mà CLDR không cung cấp,
+  tôi không tự viết để tránh bịa. Yêu cầu hiện tại giới hạn ở các ngôn ngữ đang được hỗ trợ của gói: vi và en.
+
+3.2 Lệch mã ngôn ngữ giữa ứng dụng và CLDR:
+  - tl (Tagalog): CLDR đổi mã thành fil (lý do legacy), dữ liệu emoji nằm ở thư mục fil; ứng dụng dùng tl (mã của ML Kit) và gộp fil về tl trong fromDetected.
+  - ht (Haitian Creole): không phải ngôn ngữ trong CLDR; không có tên emoji.
+  - eo (Esperanto): CLDR có ngôn ngữ nhưng không có dữ liệu tên emoji.
+  - no (Norwegian): thư mục tên emoji của CLDR là no (và nn); nb là mã CLDR chuẩn của tiếng Na Uy Bokmål. fromDetected gộp nb và nn về no.
+  - he, id: mã cũ iw và in là bí danh đã lỗi thời trong CLDR (iw thành he, in thành id); fromDetected đã đổi về he và id.
+  - zh: ML Kit dùng một mã zh; CLDR tách zh (Giản thể) và zh-Hant (Phồn thể). Giao diện đã có cả hai thư mục.
+  - en-US: ứng dụng khai báo ngôn ngữ mặc định là en-US; CLDR có en, en-001, en-GB; en-US dùng en.
+
+3.3 Ngôn ngữ CLDR có dữ liệu tên emoji nhưng ứng dụng chưa có trong danh sách nào (giao diện, dịch, gói emoji): 107 mã.
+  Gồm cả biến thể vùng (en-AU, es-MX, pt-PT, zh-Hant-HK...) và mã und (bản gốc root của CLDR, không phải một ngôn ngữ):
+  ak, am, ar-SA, as, ast, az, ba, blo, br, bs, ca-ES-valencia, ccp, ceb, chr, ckb, cop, cv, de-CH, doi, dsb, en-001, en-AU, en-CA, en-IN, es-419, es-MX, es-US, eu, ff, ff-Adlm, fo, fr-CA, gd, ha, ha-NE, hi-Latn, hsb, hy, ia, ig, jv, kab, kk, kk-Arab, kl, km, kok, ku, ky, lb, lij, lo, mai, mi, ml, mn, mni, my, ne, nn, nso, oc, om, or, pa, pa-Arab, pcm, ps, pt-PT, qu, quc, rm, rw, sa, sat, sc, sd, shn, si, so, sr, sr-Cyrl, sr-Cyrl-BA, sr-Latn, sr-Latn-BA, su, sv-FI, sw-KE, syr, tg, ti, tk, tn, to, tt, ug, und, uz, vec, wo, xh, yo, yo-BJ, yue, yue-Hans, zh-Hant-HK, zu.
+  Tổng thư mục tên emoji của CLDR 49.0.0: 166 (annotations), 164 (annotationsDerived).
+
+4. GÓI EMOJI TIẾNG VIỆT VÀ TIẾNG ANH: KẾT QUẢ CẬP NHẬT
+  Trước: 1538 mục mỗi ngôn ngữ (gồm 3 cờ vùng dạng thẻ). Sau: 1711 mục mỗi ngôn ngữ.
+  Thứ tự: các khóa cũ giữ nguyên thứ tự tương đối: đúng; khóa mới chèn đúng vị trí theo mã (cùng quy tắc sắp xếp cũ).
+  Mục mới (có trong emoji-test nhưng gói cũ thiếu): 173 mục, cả hai ngôn ngữ. Theo phiên bản Emoji:
+    Emoji 0.6: 2 mục
+    Emoji 2.0: 6 mục
+    Emoji 4.0: 72 mục
+    Emoji 5.0: 20 mục
+    Emoji 11.0: 12 mục
+    Emoji 12.0: 6 mục
+    Emoji 12.1: 4 mục
+    Emoji 13.0: 8 mục
+    Emoji 13.1: 2 mục
+    Emoji 15.1: 24 mục
+    Emoji 17.0: 8 mục
+    Emoji 18.0: 9 mục
+  7 emoji của Emoji 16.0 (đàn hạc, xẻng, cây trụi lá, dấu vân tay, rau củ, bắn tung tóe, mặt có túi mắt) từng được thêm tay ở bản 2.36.0:
+  nay lấy từ emoji-data 18.0 và CLDR; tên Việt đổi ở 4 mục (xẻng, rau củ, bắn tung tóe, mặt có túi mắt), tên Anh không đổi.
+  Tên đã đổi sang đúng tên CLDR: tiếng Việt 994 mục, tiếng Anh 299 mục (đều đã gồm 3 cờ vùng Anh, Scotland, Wales).
+  Giữ nguyên: tiếng Việt 544 mục, tiếng Anh 1239 mục (tên cũ đã trùng tên CLDR hoặc CLDR không có).
+  Tên tay còn dùng (CLDR không có khóa này): 40 mục: 11 ký hiệu (★ ☆ ☐ ☒ ✓ ✗ ✘ ✦ ✧ ➜ ➤), 26 chữ cái chỉ báo vùng, 2 cờ quốc gia
+  cũ (Mỹ, Việt Nam; thực tế cờ quốc gia luôn dựng từ tên vùng của hệ điều hành nên hai mục này không được dùng) và 1 chuỗi cặp đôi (🧑‍❤️‍🧑).
+  Các tên tay này do tôi viết ở các bản trước, chưa được người bản ngữ duyệt (chưa xác minh).
+  Ký hiệu có tên CLDR nhưng không thuộc emoji-test (đã có trong gói cũ, nay mang tên CLDR): 10 mục (hình học ■ □ ▲ △ ▼ ▽ ◆ ◇ ○ ●).
+  Tên CLDR không đưa vào gói: 379 mục không phải emoji trong emoji-test (dấu câu, chữ, ký hiệu toán...): EmojiText không đọc chúng như emoji.
+
+5. MỤC CHƯA ĐIỀN ĐƯỢC TRONG GÓI (vì sao)
+  - 259 cờ quốc gia (hai ký tự chỉ báo vùng) và 12 khung phím trong emoji-test: không nằm trong bảng, EmojiText dựng tên từ tên vùng của hệ điều hành (theo ngôn ngữ) và từ ký tự.
+  - 12 chuỗi chỉ tồn tại kèm NHIỀU màu da khác nhau (bắt tay hai màu da, người đeo tai thỏ, đấu vật, nắm tay, hôn, cặp đôi):
+    CLDR không có tên không màu da cho chúng, EmojiText bỏ màu da khi tra nên chúng đọc bằng tên các thành phần. Không tự đặt tên.
+      1FAF1-200D-1FAF2 🫱‍🫲 (Emoji 14.0, tên Unicode: handshake: light skin tone, medium-light skin tone); gói cũ không có
+      1F9D1-200D-1F430-200D-1F9D1 🧑‍🐰‍🧑 (Emoji 17.0, tên Unicode: people with bunny ears: light skin tone, medium-light skin tone); gói cũ không có
+      1F468-200D-1F430-200D-1F468 👨‍🐰‍👨 (Emoji 17.0, tên Unicode: men with bunny ears: light skin tone, medium-light skin tone); gói cũ không có
+      1F469-200D-1F430-200D-1F469 👩‍🐰‍👩 (Emoji 17.0, tên Unicode: women with bunny ears: light skin tone, medium-light skin tone); gói cũ không có
+      1F9D1-200D-1FAEF-200D-1F9D1 🧑‍🫯‍🧑 (Emoji 17.0, tên Unicode: people wrestling: light skin tone, medium-light skin tone); gói cũ không có
+      1F468-200D-1FAEF-200D-1F468 👨‍🫯‍👨 (Emoji 17.0, tên Unicode: men wrestling: light skin tone, medium-light skin tone); gói cũ không có
+      1F469-200D-1FAEF-200D-1F469 👩‍🫯‍👩 (Emoji 17.0, tên Unicode: women wrestling: light skin tone, medium-light skin tone); gói cũ không có
+      1F469-200D-1F91D-200D-1F469 👩‍🤝‍👩 (Emoji 12.1, tên Unicode: women holding hands: light skin tone, medium-light skin tone); gói cũ không có
+      1F469-200D-1F91D-200D-1F468 👩‍🤝‍👨 (Emoji 12.0, tên Unicode: woman and man holding hands: light skin tone, medium-light skin tone); gói cũ không có
+      1F468-200D-1F91D-200D-1F468 👨‍🤝‍👨 (Emoji 12.1, tên Unicode: men holding hands: light skin tone, medium-light skin tone); gói cũ không có
+      1F9D1-200D-2764-200D-1F48B-200D-1F9D1 🧑‍❤‍💋‍🧑 (Emoji 13.1, tên Unicode: kiss: person, person, light skin tone, medium-light skin tone); gói cũ không có
+      1F9D1-200D-2764-200D-1F9D1 🧑‍❤‍🧑 (Emoji 13.1, tên Unicode: couple with heart: person, person, light skin tone, medium-light skin tone); gói cũ đã có tên tay, giữ nguyên
+  - Màu da: EmojiText luôn bỏ màu da (và U+FE0F) trước khi tra, nên 2040 tên có màu da của CLDR không được thêm; đọc theo tên emoji gốc.
+
+6. THAY ĐỔI CHẠY KHI ĐỌC (EmojiText)
+  Gộp "tên, N lần" nay dựa vào CHÍNH emoji, không dựa vào tên: CLDR tiếng Anh gọi cả ✓ (U+2713) và ✔ (U+2714) là "check mark".
+  Emoji chưa có tên vẫn gộp với nhau như trước (người nghe không phân biệt được).
+
+7. KIỂM CHỨNG ĐÃ CHẠY
+  - build_emoji.py --check: mọi emoji không màu da trong emoji-test (trừ cờ quốc gia, khung phím) có tên Việt và Anh; mọi ký tự có thuộc tính Emoji trên U+00FF có tên.
+  - EmojiPackSyncTest: gói khớp từng mục với cldr/names_vi.tsv và names_en.tsv; mọi dòng emoji-test có tên; 9 emoji mới của Emoji 18.0 được nhận diện và đọc đúng.

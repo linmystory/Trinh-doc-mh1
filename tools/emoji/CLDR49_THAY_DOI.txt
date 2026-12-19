@@ -1,0 +1,1281 @@
+DANH SÁCH THAY ĐỔI GÓI EMOJI: gói cũ (bản 2.36.0) sang gói mới (2.36.1), theo Unicode CLDR 49.0.0 và Emoji 18.0
+Mỗi dòng một mục: mã Unicode (hex nối bằng dấu gạch ngang; T:gbeng là cờ vùng dạng thẻ), ký tự, rồi tên Việt và tên Anh (cũ sang mới).
+Tên mới chép nguyên văn từ CLDR; không rút gọn, không viết lại.
+
+A. MỤC MỚI: 173 mục, theo thứ tự trong emoji-test (thứ tự gốc của Unicode); kèm phiên bản Emoji
+1FAEB 🫫; Emoji 18.0; vi: mặt rạn nứt; en: cracking face
+1FAEA 🫪; Emoji 17.0; vi: mặt méo; en: distorted face
+1FAEF 🫯; Emoji 17.0; vi: đám mây chiến đấu; en: fight cloud
+1FAF9 🫹; Emoji 18.0; vi: biểu tượng ngón tay cái chỉ sang trái; en: leftwards thumb sign
+1FAFA 🫺; Emoji 18.0; vi: biểu tượng ngón tay cái chỉ sang phải; en: rightwards thumb sign
+1F9D4-200D-2642 🧔‍♂; Emoji 13.1; vi: người đàn ông có râu; en: man: beard
+1F9D4-200D-2640 🧔‍♀; Emoji 13.1; vi: người phụ nữ có râu; en: woman: beard
+1F468-200D-1F9B0 👨‍🦰; Emoji 11.0; vi: đàn ông: tóc đỏ; en: man: red hair
+1F468-200D-1F9B1 👨‍🦱; Emoji 11.0; vi: đàn ông: tóc xoăn; en: man: curly hair
+1F468-200D-1F9B3 👨‍🦳; Emoji 11.0; vi: đàn ông: tóc trắng; en: man: white hair
+1F468-200D-1F9B2 👨‍🦲; Emoji 11.0; vi: đàn ông: hói; en: man: bald
+1F469-200D-1F9B0 👩‍🦰; Emoji 11.0; vi: phụ nữ: tóc đỏ; en: woman: red hair
+1F9D1-200D-1F9B0 🧑‍🦰; Emoji 12.1; vi: người: tóc đỏ; en: person: red hair
+1F469-200D-1F9B1 👩‍🦱; Emoji 11.0; vi: phụ nữ: tóc xoăn; en: woman: curly hair
+1F9D1-200D-1F9B1 🧑‍🦱; Emoji 12.1; vi: người: tóc xoăn; en: person: curly hair
+1F469-200D-1F9B3 👩‍🦳; Emoji 11.0; vi: phụ nữ: tóc trắng; en: woman: white hair
+1F9D1-200D-1F9B3 🧑‍🦳; Emoji 12.1; vi: người: tóc trắng; en: person: white hair
+1F469-200D-1F9B2 👩‍🦲; Emoji 11.0; vi: phụ nữ: hói; en: woman: bald
+1F9D1-200D-1F9B2 🧑‍🦲; Emoji 12.1; vi: người: hói; en: person: bald
+1F471-200D-2640 👱‍♀; Emoji 4.0; vi: người phụ nữ tóc vàng hoe; en: woman: blond hair
+1F471-200D-2642 👱‍♂; Emoji 4.0; vi: người đàn ông tóc vàng hoe; en: man: blond hair
+1F64D-200D-2642 🙍‍♂; Emoji 4.0; vi: người đàn ông cau mày; en: man frowning
+1F64D-200D-2640 🙍‍♀; Emoji 4.0; vi: người phụ nữ cau mày; en: woman frowning
+1F64E-200D-2642 🙎‍♂; Emoji 4.0; vi: người đàn ông bĩu môi; en: man pouting
+1F64E-200D-2640 🙎‍♀; Emoji 4.0; vi: người phụ nữ bĩu môi; en: woman pouting
+1F645-200D-2642 🙅‍♂; Emoji 4.0; vi: người đàn ông ra hiệu phản đối; en: man gesturing NO
+1F645-200D-2640 🙅‍♀; Emoji 4.0; vi: người phụ nữ ra hiệu phản đối; en: woman gesturing NO
+1F646-200D-2642 🙆‍♂; Emoji 4.0; vi: người đàn ông ra hiệu đồng ý; en: man gesturing OK
+1F646-200D-2640 🙆‍♀; Emoji 4.0; vi: người phụ nữ ra hiệu đồng ý; en: woman gesturing OK
+1F481-200D-2642 💁‍♂; Emoji 4.0; vi: người đàn ông ra hiệu trợ giúp; en: man tipping hand
+1F481-200D-2640 💁‍♀; Emoji 4.0; vi: người phụ nữ ra hiệu trợ giúp; en: woman tipping hand
+1F64B-200D-2642 🙋‍♂; Emoji 4.0; vi: người đàn ông giơ cao tay; en: man raising hand
+1F64B-200D-2640 🙋‍♀; Emoji 4.0; vi: người phụ nữ giơ cao tay; en: woman raising hand
+1F9CF-200D-2642 🧏‍♂; Emoji 12.0; vi: người đàn ông khiếm thính; en: deaf man
+1F9CF-200D-2640 🧏‍♀; Emoji 12.0; vi: người phụ nữ khiếm thính; en: deaf woman
+1F647-200D-2642 🙇‍♂; Emoji 4.0; vi: người đàn ông cúi đầu; en: man bowing
+1F647-200D-2640 🙇‍♀; Emoji 4.0; vi: người phụ nữ cúi đầu; en: woman bowing
+1F926-200D-2642 🤦‍♂; Emoji 4.0; vi: người đàn ông lấy tay che mặt; en: man facepalming
+1F926-200D-2640 🤦‍♀; Emoji 4.0; vi: người phụ nữ lấy tay che mặt; en: woman facepalming
+1F937-200D-2642 🤷‍♂; Emoji 4.0; vi: người đàn ông nhún vai; en: man shrugging
+1F937-200D-2640 🤷‍♀; Emoji 4.0; vi: người phụ nữ nhún vai; en: woman shrugging
+1F46E-200D-2642 👮‍♂; Emoji 4.0; vi: cảnh sát nam; en: man police officer
+1F46E-200D-2640 👮‍♀; Emoji 4.0; vi: cảnh sát nữ; en: woman police officer
+1F575-200D-2642 🕵‍♂; Emoji 4.0; vi: thám tử nam; en: man detective
+1F575-200D-2640 🕵‍♀; Emoji 4.0; vi: thám tử nữ; en: woman detective
+1F482-200D-2642 💂‍♂; Emoji 4.0; vi: bảo vệ nam; en: man guard
+1F482-200D-2640 💂‍♀; Emoji 4.0; vi: bảo vệ nữ; en: woman guard
+1F477-200D-2642 👷‍♂; Emoji 4.0; vi: công nhân xây dựng nam; en: man construction worker
+1F477-200D-2640 👷‍♀; Emoji 4.0; vi: công nhân xây dựng nữ; en: woman construction worker
+1F473-200D-2642 👳‍♂; Emoji 4.0; vi: người đàn ông đội khăn xếp; en: man wearing turban
+1F473-200D-2640 👳‍♀; Emoji 4.0; vi: người phụ nữ đội khăn xếp; en: woman wearing turban
+1F935-200D-2642 🤵‍♂; Emoji 13.0; vi: người đàn ông mặc bộ vest; en: man in tuxedo
+1F935-200D-2640 🤵‍♀; Emoji 13.0; vi: người phụ nữ mặc bộ vest; en: woman in tuxedo
+1F470-200D-2642 👰‍♂; Emoji 13.0; vi: người đàn ông đội khăn voan; en: man with veil
+1F470-200D-2640 👰‍♀; Emoji 13.0; vi: người phụ nữ đội khăn voan; en: woman with veil
+1F469-200D-1F37C 👩‍🍼; Emoji 13.0; vi: người phụ nữ cho con bú; en: woman feeding baby
+1F468-200D-1F37C 👨‍🍼; Emoji 13.0; vi: người cho con bú; en: man feeding baby
+1F9D1-200D-1F37C 🧑‍🍼; Emoji 13.0; vi: người cho em bé bú; en: person feeding baby
+1F9D1-200D-1F384 🧑‍🎄; Emoji 13.0; vi: bà già Noel; en: Mx Claus
+1F9B8-200D-2642 🦸‍♂; Emoji 11.0; vi: nam siêu anh hùng; en: man superhero
+1F9B8-200D-2640 🦸‍♀; Emoji 11.0; vi: nữ siêu anh hùng; en: woman superhero
+1F9B9-200D-2642 🦹‍♂; Emoji 11.0; vi: nam siêu phản diện; en: man supervillain
+1F9B9-200D-2640 🦹‍♀; Emoji 11.0; vi: nữ siêu phản diện; en: woman supervillain
+1F9D9-200D-2642 🧙‍♂; Emoji 5.0; vi: pháp sư nam; en: man mage
+1F9D9-200D-2640 🧙‍♀; Emoji 5.0; vi: pháp sư nữ; en: woman mage
+1F9DA-200D-2642 🧚‍♂; Emoji 5.0; vi: ông tiên; en: man fairy
+1F9DA-200D-2640 🧚‍♀; Emoji 5.0; vi: bà tiên; en: woman fairy
+1F9DB-200D-2642 🧛‍♂; Emoji 5.0; vi: ma cà rồng nam; en: man vampire
+1F9DB-200D-2640 🧛‍♀; Emoji 5.0; vi: ma cà rồng nữ; en: woman vampire
+1F9DC-200D-2642 🧜‍♂; Emoji 5.0; vi: chàng tiên cá; en: merman
+1F9DC-200D-2640 🧜‍♀; Emoji 5.0; vi: nàng tiên cá; en: mermaid
+1F9DD-200D-2642 🧝‍♂; Emoji 5.0; vi: nam quỷ; en: man elf
+1F9DD-200D-2640 🧝‍♀; Emoji 5.0; vi: nữ quỷ; en: woman elf
+1F9DE-200D-2642 🧞‍♂; Emoji 5.0; vi: nam thần; en: man genie
+1F9DE-200D-2640 🧞‍♀; Emoji 5.0; vi: nữ thần; en: woman genie
+1F9DF-200D-2642 🧟‍♂; Emoji 5.0; vi: xác chết nam sống lại; en: man zombie
+1F9DF-200D-2640 🧟‍♀; Emoji 5.0; vi: xác chết nữ sống lại; en: woman zombie
+1FAC8 🫈; Emoji 17.0; vi: sinh vật nhiều lông; en: hairy creature
+1F486-200D-2642 💆‍♂; Emoji 4.0; vi: người đàn ông được xoa bóp mặt; en: man getting massage
+1F486-200D-2640 💆‍♀; Emoji 4.0; vi: người phụ nữ được xoa bóp mặt; en: woman getting massage
+1F487-200D-2642 💇‍♂; Emoji 4.0; vi: người đàn ông được cắt tóc; en: man getting haircut
+1F487-200D-2640 💇‍♀; Emoji 4.0; vi: người phụ nữ được cắt tóc; en: woman getting haircut
+1F6B6-200D-2642 🚶‍♂; Emoji 4.0; vi: người đàn ông đi bộ; en: man walking
+1F6B6-200D-2640 🚶‍♀; Emoji 4.0; vi: người phụ nữ đi bộ; en: woman walking
+1F6B6-200D-27A1 🚶‍➡; Emoji 15.1; vi: người đi bộ: hướng sang phải; en: person walking: facing right
+1F6B6-200D-2640-200D-27A1 🚶‍♀‍➡; Emoji 15.1; vi: người phụ nữ đi bộ: hướng sang phải; en: woman walking: facing right
+1F6B6-200D-2642-200D-27A1 🚶‍♂‍➡; Emoji 15.1; vi: người đàn ông đi bộ: hướng sang phải; en: man walking: facing right
+1F9CD-200D-2642 🧍‍♂; Emoji 12.0; vi: người đàn ông đứng; en: man standing
+1F9CD-200D-2640 🧍‍♀; Emoji 12.0; vi: người phụ nữ đứng; en: woman standing
+1F9CE-200D-2642 🧎‍♂; Emoji 12.0; vi: người đàn ông quỳ; en: man kneeling
+1F9CE-200D-2640 🧎‍♀; Emoji 12.0; vi: người phụ nữ quỳ; en: woman kneeling
+1F9CE-200D-27A1 🧎‍➡; Emoji 15.1; vi: người quỳ: hướng sang phải; en: person kneeling: facing right
+1F9CE-200D-2640-200D-27A1 🧎‍♀‍➡; Emoji 15.1; vi: người phụ nữ quỳ: hướng sang phải; en: woman kneeling: facing right
+1F9CE-200D-2642-200D-27A1 🧎‍♂‍➡; Emoji 15.1; vi: người đàn ông quỳ: hướng sang phải; en: man kneeling: facing right
+1F9D1-200D-1F9AF-200D-27A1 🧑‍🦯‍➡; Emoji 15.1; vi: người với gậy dò đường: hướng sang phải; en: person with white cane: facing right
+1F468-200D-1F9AF-200D-27A1 👨‍🦯‍➡; Emoji 15.1; vi: người đàn ông với gậy dò đường: hướng sang phải; en: man with white cane: facing right
+1F469-200D-1F9AF-200D-27A1 👩‍🦯‍➡; Emoji 15.1; vi: người phụ nữ với gậy dò đường: hướng sang phải; en: woman with white cane: facing right
+1F9D1-200D-1F9BC-200D-27A1 🧑‍🦼‍➡; Emoji 15.1; vi: người trên xe lăn điện: hướng sang phải; en: person in motorized wheelchair: facing right
+1F468-200D-1F9BC-200D-27A1 👨‍🦼‍➡; Emoji 15.1; vi: người đàn ông trên xe lăn điện: hướng sang phải; en: man in motorized wheelchair: facing right
+1F469-200D-1F9BC-200D-27A1 👩‍🦼‍➡; Emoji 15.1; vi: người phụ nữ trên xe lăn điện: hướng sang phải; en: woman in motorized wheelchair: facing right
+1F9D1-200D-1F9BD-200D-27A1 🧑‍🦽‍➡; Emoji 15.1; vi: người trên xe lăn tay: hướng sang phải; en: person in manual wheelchair: facing right
+1F468-200D-1F9BD-200D-27A1 👨‍🦽‍➡; Emoji 15.1; vi: người đàn ông trên xe lăn tay: hướng sang phải; en: man in manual wheelchair: facing right
+1F469-200D-1F9BD-200D-27A1 👩‍🦽‍➡; Emoji 15.1; vi: người phụ nữ trên xe lăn tay: hướng sang phải; en: woman in manual wheelchair: facing right
+1F3C3-200D-2642 🏃‍♂; Emoji 4.0; vi: người đàn ông đang chạy; en: man running
+1F3C3-200D-2640 🏃‍♀; Emoji 4.0; vi: người phụ nữ đang chạy; en: woman running
+1F3C3-200D-27A1 🏃‍➡; Emoji 15.1; vi: người chạy: hướng sang phải; en: person running: facing right
+1F3C3-200D-2640-200D-27A1 🏃‍♀‍➡; Emoji 15.1; vi: người phụ nữ đang chạy: hướng sang phải; en: woman running: facing right
+1F3C3-200D-2642-200D-27A1 🏃‍♂‍➡; Emoji 15.1; vi: người đàn ông đang chạy: hướng sang phải; en: man running: facing right
+1F9D1-200D-1FA70 🧑‍🩰; Emoji 17.0; vi: vũ công ba lê; en: ballet dancer
+1F46F-200D-2642 👯‍♂; Emoji 4.0; vi: những người đàn ông đeo tai thỏ; en: men with bunny ears
+1F46F-200D-2640 👯‍♀; Emoji 4.0; vi: những người phụ nữ đeo tai thỏ; en: women with bunny ears
+1F9D6-200D-2642 🧖‍♂; Emoji 5.0; vi: người đàn ông ở trong phòng xông hơi; en: man in steamy room
+1F9D6-200D-2640 🧖‍♀; Emoji 5.0; vi: người phụ nữ ở trong phòng xông hơi; en: woman in steamy room
+1F9D7-200D-2642 🧗‍♂; Emoji 5.0; vi: người đàn ông đang leo núi; en: man climbing
+1F9D7-200D-2640 🧗‍♀; Emoji 5.0; vi: người phụ nữ đang leo núi; en: woman climbing
+1F3CC-200D-2642 🏌‍♂; Emoji 4.0; vi: người đàn ông chơi gôn; en: man golfing
+1F3CC-200D-2640 🏌‍♀; Emoji 4.0; vi: người phụ nữ chơi gôn; en: woman golfing
+1F3C4-200D-2642 🏄‍♂; Emoji 4.0; vi: người đàn ông lướt sóng; en: man surfing
+1F3C4-200D-2640 🏄‍♀; Emoji 4.0; vi: người phụ nữ lướt sóng; en: woman surfing
+1F6A3-200D-2642 🚣‍♂; Emoji 4.0; vi: người đàn ông chèo thuyền; en: man rowing boat
+1F6A3-200D-2640 🚣‍♀; Emoji 4.0; vi: người phụ nữ chèo thuyền; en: woman rowing boat
+1F3CA-200D-2642 🏊‍♂; Emoji 4.0; vi: người đàn ông đang bơi; en: man swimming
+1F3CA-200D-2640 🏊‍♀; Emoji 4.0; vi: người phụ nữ đang bơi; en: woman swimming
+26F9-200D-2642 ⛹‍♂; Emoji 4.0; vi: người đàn ông chơi bóng; en: man bouncing ball
+26F9-200D-2640 ⛹‍♀; Emoji 4.0; vi: người phụ nữ chơi bóng; en: woman bouncing ball
+1F3CB-200D-2642 🏋‍♂; Emoji 4.0; vi: người đàn ông cử tạ; en: man lifting weights
+1F3CB-200D-2640 🏋‍♀; Emoji 4.0; vi: người phụ nữ cử tạ; en: woman lifting weights
+1F6B4-200D-2642 🚴‍♂; Emoji 4.0; vi: người đàn ông đi xe đạp; en: man biking
+1F6B4-200D-2640 🚴‍♀; Emoji 4.0; vi: người phụ nữ đi xe đạp; en: woman biking
+1F6B5-200D-2642 🚵‍♂; Emoji 4.0; vi: người đàn ông đi xe đạp leo núi; en: man mountain biking
+1F6B5-200D-2640 🚵‍♀; Emoji 4.0; vi: người phụ nữ đi xe đạp leo núi; en: woman mountain biking
+1F938-200D-2642 🤸‍♂; Emoji 4.0; vi: người đàn ông nhào lộn; en: man cartwheeling
+1F938-200D-2640 🤸‍♀; Emoji 4.0; vi: người phụ nữ nhào lộn; en: woman cartwheeling
+1F93C-200D-2642 🤼‍♂; Emoji 4.0; vi: những người đàn ông chơi vật; en: men wrestling
+1F93C-200D-2640 🤼‍♀; Emoji 4.0; vi: những người phụ nữ chơi vật; en: women wrestling
+1F93D-200D-2642 🤽‍♂; Emoji 4.0; vi: người đàn ông chơi bóng nước; en: man playing water polo
+1F93D-200D-2640 🤽‍♀; Emoji 4.0; vi: người phụ nữ chơi bóng nước; en: woman playing water polo
+1F93E-200D-2642 🤾‍♂; Emoji 4.0; vi: người đàn ông chơi bóng ném; en: man playing handball
+1F93E-200D-2640 🤾‍♀; Emoji 4.0; vi: người phụ nữ chơi bóng ném; en: woman playing handball
+1F939-200D-2642 🤹‍♂; Emoji 4.0; vi: người đàn ông tung hứng; en: man juggling
+1F939-200D-2640 🤹‍♀; Emoji 4.0; vi: người phụ nữ tung hứng; en: woman juggling
+1F9D8-200D-2642 🧘‍♂; Emoji 5.0; vi: người đàn ông ngồi kiết già; en: man in lotus position
+1F9D8-200D-2640 🧘‍♀; Emoji 5.0; vi: người phụ nữ ngồi kiết già; en: woman in lotus position
+1F468-200D-1F468-200D-1F467-200D-1F466 👨‍👨‍👧‍👦; Emoji 2.0; vi: gia đình: đàn ông, đàn ông, con gái, con trai; en: family: man, man, girl, boy
+1F468-200D-1F468-200D-1F466-200D-1F466 👨‍👨‍👦‍👦; Emoji 2.0; vi: gia đình: đàn ông, đàn ông, con trai, con trai; en: family: man, man, boy, boy
+1F468-200D-1F468-200D-1F467-200D-1F467 👨‍👨‍👧‍👧; Emoji 2.0; vi: gia đình: đàn ông, đàn ông, con gái, con gái; en: family: man, man, girl, girl
+1F469-200D-1F469-200D-1F467-200D-1F466 👩‍👩‍👧‍👦; Emoji 2.0; vi: gia đình: phụ nữ, phụ nữ, con gái, con trai; en: family: woman, woman, girl, boy
+1F469-200D-1F469-200D-1F466-200D-1F466 👩‍👩‍👦‍👦; Emoji 2.0; vi: gia đình: phụ nữ, phụ nữ, con trai, con trai; en: family: woman, woman, boy, boy
+1F469-200D-1F469-200D-1F467-200D-1F467 👩‍👩‍👧‍👧; Emoji 2.0; vi: gia đình: phụ nữ, phụ nữ, con gái, con gái; en: family: woman, woman, girl, girl
+1F468-200D-1F466-200D-1F466 👨‍👦‍👦; Emoji 4.0; vi: gia đình: đàn ông, con trai, con trai; en: family: man, boy, boy
+1F468-200D-1F467-200D-1F466 👨‍👧‍👦; Emoji 4.0; vi: gia đình: đàn ông, con gái, con trai; en: family: man, girl, boy
+1F468-200D-1F467-200D-1F467 👨‍👧‍👧; Emoji 4.0; vi: gia đình: đàn ông, con gái, con gái; en: family: man, girl, girl
+1F469-200D-1F466-200D-1F466 👩‍👦‍👦; Emoji 4.0; vi: gia đình: phụ nữ, con trai, con trai; en: family: woman, boy, boy
+1F469-200D-1F467-200D-1F466 👩‍👧‍👦; Emoji 4.0; vi: gia đình: phụ nữ, con gái, con trai; en: family: woman, girl, boy
+1F469-200D-1F467-200D-1F467 👩‍👧‍👧; Emoji 4.0; vi: gia đình: phụ nữ, con gái, con gái; en: family: woman, girl, girl
+1F9D1-200D-1F9D1-200D-1F9D2 🧑‍🧑‍🧒; Emoji 15.1; vi: gia đình: người lớn, người lớn, trẻ em; en: family: adult, adult, child
+1F9D1-200D-1F9D1-200D-1F9D2-200D-1F9D2 🧑‍🧑‍🧒‍🧒; Emoji 15.1; vi: gia đình: người lớn, người lớn, trẻ em, trẻ em; en: family: adult, adult, child, child
+1F9D1-200D-1F9D2 🧑‍🧒; Emoji 15.1; vi: gia đình: người lớn, trẻ em; en: family: adult, child
+1F9D1-200D-1F9D2-200D-1F9D2 🧑‍🧒‍🧒; Emoji 15.1; vi: gia đình: người lớn, trẻ em, trẻ em; en: family: adult, child, child
+1FACD 🫍; Emoji 17.0; vi: cá voi sát thủ; en: orca
+1FACC 🫌; Emoji 18.0; vi: bướm chúa; en: monarch butterfly
+1FADD 🫝; Emoji 18.0; vi: dưa muối; en: pickle
+1F344-200D-1F7EB 🍄‍🟫; Emoji 15.1; vi: nấm màu nâu; en: brown mushroom
+1F6D8 🛘; Emoji 17.0; vi: lở đất; en: landslide
+1F6D9 🛙; Emoji 18.0; vi: hải đăng; en: lighthouse
+1FA8B 🪋; Emoji 18.0; vi: thiên thạch; en: meteor
+1FA8A 🪊; Emoji 17.0; vi: kèn trombone; en: trombone
+1FA8E 🪎; Emoji 17.0; vi: rương báu; en: treasure chest
+1FA8C 🪌; Emoji 18.0; vi: cục tẩy; en: eraser
+1FA8D 🪍; Emoji 18.0; vi: vợt bắt côn trùng; en: net with handle
+26D3-200D-1F4A5 ⛓‍💥; Emoji 15.1; vi: xích bị đứt; en: broken chain
+00A9 ©; Emoji 0.6; vi: bản quyền; en: copyright
+00AE ®; Emoji 0.6; vi: đã đăng ký; en: registered
+
+B. TÊN ĐÃ ĐỔI: 1045 mục (vi 994, en 299), theo thứ tự của gói
+2049 ⁉; vi: dấu chấm than hỏi -> dấu chấm than và dấu chấm hỏi; en: giữ nguyên
+2122 ™; vi: dấu thương hiệu -> nhãn hiệu; en: trade mark sign -> trade mark
+2139 ℹ; vi: giữ nguyên; en: information source -> information
+2196 ↖; vi: mũi tên chéo lên trái -> mũi tên lên bên trái; en: giữ nguyên
+2197 ↗; vi: mũi tên chéo lên phải -> mũi tên lên bên phải; en: giữ nguyên
+2198 ↘; vi: mũi tên chéo xuống phải -> mũi tên xuống bên phải; en: giữ nguyên
+2199 ↙; vi: mũi tên chéo xuống trái -> mũi tên xuống bên trái; en: giữ nguyên
+21A9 ↩; vi: mũi tên quay lại bên trái -> mũi tên phải cong sang trái; en: giữ nguyên
+21AA ↪; vi: mũi tên quay lại bên phải -> mũi tên trái cong sang phải; en: giữ nguyên
+231B ⌛; vi: đồng hồ cát -> đồng hồ cát đã chảy hết; en: giữ nguyên
+23CF ⏏; vi: nút đẩy ra -> nút tháo; en: eject symbol -> eject button
+23E9 ⏩; vi: nút tua nhanh tới -> nút tua đi nhanh; en: giữ nguyên
+23EA ⏪; vi: nút tua nhanh lùi -> nút tua lại nhanh; en: giữ nguyên
+23ED ⏭; vi: nút bài kế tiếp -> nút bài tiếp theo; en: giữ nguyên
+23F3 ⏳; vi: đồng hồ cát đang chạy -> đồng hồ cát đang chảy; en: giữ nguyên
+23F8 ⏸; vi: tạm dừng -> nút tạm dừng; en: giữ nguyên
+23F9 ⏹; vi: dừng -> nút dừng; en: giữ nguyên
+23FA ⏺; vi: nút ghi âm -> nút ghi; en: giữ nguyên
+25A0 ■; vi: giữ nguyên; en: black square -> filled square
+25A1 □; vi: giữ nguyên; en: white square -> hollow square
+25AA ▪; vi: hình vuông đen nhỏ -> hình vuông nhỏ màu đen; en: giữ nguyên
+25AB ▫; vi: hình vuông trắng nhỏ -> hình vuông nhỏ màu trắng; en: giữ nguyên
+25B2 ▲; vi: tam giác đặc hướng lên -> tam giác hướng lên; en: black up-pointing triangle -> filled up-pointing triangle
+25B3 △; vi: tam giác rỗng hướng lên -> hình tam giác rỗng hướng lên; en: white up-pointing triangle -> hollow up-pointing triangle
+25B6 ▶; vi: phát -> nút phát; en: giữ nguyên
+25BC ▼; vi: tam giác đặc hướng xuống -> tam giác hướng xuống; en: black down-pointing triangle -> filled down-pointing triangle
+25BD ▽; vi: tam giác rỗng hướng xuống -> hình tam giác rỗng hướng xuống; en: white down-pointing triangle -> hollow down-pointing triangle
+25C0 ◀; vi: nút phát ngược -> nút tua lại; en: giữ nguyên
+25C6 ◆; vi: hình thoi đặc -> hình kim cương đặc; en: black diamond -> filled diamond
+25C7 ◇; vi: hình thoi rỗng -> hình kim cương rỗng; en: white diamond -> hollow diamond
+25CB ○; vi: vòng tròn rỗng -> chấm rỗng; en: white circle -> hollow circle
+25CF ●; vi: chấm tròn đen -> chấm tròn; en: black circle -> filled circle
+25FB ◻; vi: hình vuông trắng vừa -> hình vuông trung bình màu trắng; en: giữ nguyên
+25FC ◼; vi: hình vuông đen vừa -> hình vuông trung bình màu đen; en: giữ nguyên
+25FD ◽; vi: hình vuông trắng vừa nhỏ -> hình vuông nhỏ vừa màu trắng; en: white medium small square -> white medium-small square
+25FE ◾; vi: hình vuông đen vừa nhỏ -> hình vuông nhỏ vừa màu đen; en: black medium small square -> black medium-small square
+2603 ☃; vi: người tuyết có tuyết -> người tuyết; en: giữ nguyên
+2611 ☑; vi: ô vuông đã đánh dấu -> hộp kiểm có dấu chọn; en: ballot box with check -> check box with check
+2614 ☔; vi: ô và mưa -> cái ô với những giọt nước mưa; en: giữ nguyên
+2615 ☕; vi: cà phê -> đồ uống nóng; en: giữ nguyên
+261D ☝; vi: chỉ ngón trỏ lên -> ngón trỏ chỉ lên trên; en: giữ nguyên
+2622 ☢; vi: ký hiệu phóng xạ -> phóng xạ; en: radioactive sign -> radioactive
+2623 ☣; vi: ký hiệu nguy hại sinh học -> nguy hiểm sinh học; en: biohazard sign -> biohazard
+2626 ☦; vi: thánh giá chính thống giáo -> thập giá chính thống giáo; en: giữ nguyên
+262A ☪; vi: ngôi sao và trăng lưỡi liềm -> sao và trăng lưỡi liềm; en: giữ nguyên
+2638 ☸; vi: bánh xe pháp luân -> pháp luân; en: giữ nguyên
+263A ☺; vi: mặt cười đường nét -> mặt cười; en: white smiling face -> smiling face
+2640 ♀; vi: giới tính nữ -> ký hiệu nữ; en: giữ nguyên
+2642 ♂; vi: giới tính nam -> ký hiệu nam; en: giữ nguyên
+2648 ♈; vi: chòm sao Bạch Dương -> cung Bạch Dương; en: giữ nguyên
+2649 ♉; vi: chòm sao Kim Ngưu -> cung Kim Ngưu; en: giữ nguyên
+264A ♊; vi: chòm sao Song Tử -> cung Song Tử; en: giữ nguyên
+264B ♋; vi: chòm sao Cự Giải -> cung Cự Giải; en: giữ nguyên
+264C ♌; vi: chòm sao Sư Tử -> cung Sư Tử; en: giữ nguyên
+264D ♍; vi: chòm sao Xử Nữ -> cung Xử Nữ; en: giữ nguyên
+264E ♎; vi: chòm sao Thiên Bình -> cung Thiên Bình; en: giữ nguyên
+264F ♏; vi: chòm sao Bọ Cạp -> cung Bọ Cạp; en: giữ nguyên
+2650 ♐; vi: chòm sao Nhân Mã -> cung Nhân Mã; en: giữ nguyên
+2651 ♑; vi: chòm sao Ma Kết -> cung Ma Kết; en: giữ nguyên
+2652 ♒; vi: chòm sao Bảo Bình -> cung Bảo Bình; en: giữ nguyên
+2653 ♓; vi: chòm sao Song Ngư -> cung Song Ngư; en: giữ nguyên
+265F ♟; vi: quân tốt cờ vua -> quân tốt; en: black chess pawn -> chess pawn
+2660 ♠; vi: quân bích -> bộ bích; en: black spade suit -> spade suit
+2663 ♣; vi: quân chuồn -> bộ nhép; en: black club suit -> club suit
+2665 ♥; vi: quân cơ -> bộ cơ; en: black heart suit -> heart suit
+2666 ♦; vi: quân rô -> bộ rô; en: black diamond suit -> diamond suit
+267B ♻; vi: tái chế -> biểu tượng tái chế; en: giữ nguyên
+267E ♾; vi: biểu tượng vô cực -> vô cực; en: permanent paper sign -> infinity
+2692 ⚒; vi: búa và cuốc chim -> búa và búa chim; en: giữ nguyên
+2694 ⚔; vi: hai thanh kiếm bắt chéo -> kiếm bắt chéo; en: giữ nguyên
+2695 ⚕; vi: gậy y tế -> biểu tượng y tế; en: staff of aesculapius -> medical symbol
+2696 ⚖; vi: giữ nguyên; en: scales -> balance scale
+269B ⚛; vi: ký hiệu nguyên tử -> biểu tượng nguyên tử; en: giữ nguyên
+269C ⚜; vi: hoa huệ cách điệu -> hoa diên vĩ; en: giữ nguyên
+26A1 ⚡; vi: tia sét -> điện cao thế; en: giữ nguyên
+26A7 ⚧; vi: giữ nguyên; en: male with stroke and male and female sign -> transgender symbol
+26AA ⚪; vi: vòng tròn trắng vừa -> hình tròn màu trắng; en: medium white circle -> white circle
+26AB ⚫; vi: vòng tròn đen vừa -> hình tròn màu đen; en: medium black circle -> black circle
+26B1 ⚱; vi: bình tro cốt -> bình đựng tro cốt; en: giữ nguyên
+26C4 ⛄; vi: người tuyết không tuyết -> người tuyết không có tuyết; en: giữ nguyên
+26C5 ⛅; vi: mặt trời sau mây -> mặt trời sau đám mây; en: giữ nguyên
+26C8 ⛈; vi: mây giông có mưa -> đám mây kèm chớp và mưa; en: thunder cloud and rain -> cloud with lightning and rain
+26CE ⛎; vi: chòm sao Xà Phu -> cung Xà Phu; en: ophiuchus -> Ophiuchus
+26CF ⛏; vi: cái cuốc chim -> búa chim; en: giữ nguyên
+26D1 ⛑; vi: mũ bảo hộ chữ thập trắng -> mũ bảo hiểm của lính cứu hộ; en: helmet with white cross -> rescue worker’s helmet
+26E9 ⛩; vi: đền thờ Thần đạo -> đền thờ Nhật Bản; en: giữ nguyên
+26F0 ⛰; vi: ngọn núi -> núi; en: giữ nguyên
+26F1 ⛱; vi: ô cắm trên đất -> cái ô trên mặt đất; en: giữ nguyên
+26F3 ⛳; vi: cờ trên lỗ golf -> cờ trong lỗ; en: giữ nguyên
+26F9 ⛹; vi: người đập bóng -> người chơi bóng; en: giữ nguyên
+26FD ⛽; vi: trạm xăng -> bơm nhiên liệu; en: giữ nguyên
+2702 ✂; vi: cái kéo -> kéo; en: black scissors -> scissors
+2705 ✅; vi: dấu tích xanh -> dấu chọn đậm màu trắng; en: giữ nguyên
+270A ✊; vi: giơ nắm đấm -> nắm đấm giơ lên; en: giữ nguyên
+270B ✋; vi: giơ tay -> bàn tay giơ lên; en: giữ nguyên
+270C ✌; vi: chữ V chiến thắng -> tay chiến thắng; en: giữ nguyên
+270D ✍; vi: đang viết -> bàn tay đang viết; en: giữ nguyên
+2714 ✔; vi: dấu tích đậm -> dấu chọn; en: heavy check mark -> check mark
+2716 ✖; vi: dấu nhân đậm -> dấu nhân; en: heavy multiplication x -> multiply
+271D ✝; vi: thánh giá Latinh -> thánh giá la-tinh; en: giữ nguyên
+2721 ✡; vi: ngôi sao David -> ngôi sao sáu cánh; en: star of david -> star of David
+2728 ✨; vi: lấp lánh -> ánh lấp lánh; en: giữ nguyên
+2733 ✳; vi: dấu sao tám cánh -> dấu hoa thị tám cánh; en: eight spoked asterisk -> eight-spoked asterisk
+2734 ✴; vi: ngôi sao đen tám cánh -> ngôi sao tám cánh; en: eight pointed black star -> eight-pointed star
+2747 ❇; vi: tia lấp lánh -> lấp lánh; en: giữ nguyên
+274C ❌; vi: dấu x -> dấu gạch chéo; en: giữ nguyên
+274E ❎; vi: nút x -> nút dấu gạch chéo; en: giữ nguyên
+2753 ❓; vi: dấu hỏi -> dấu chấm hỏi; en: question mark -> red question mark
+2754 ❔; vi: dấu hỏi trắng -> dấu chấm hỏi màu trắng; en: white question mark ornament -> white question mark
+2755 ❕; vi: dấu chấm than trắng -> dấu chấm than màu trắng; en: white exclamation mark ornament -> white exclamation mark
+2757 ❗; vi: dấu chấm than -> dấu chấm than đỏ; en: exclamation mark -> red exclamation mark
+2763 ❣; vi: dấu chấm than hình tim -> dấu chấm than hình trái tim đậm; en: heavy heart exclamation mark ornament -> heart exclamation
+2764 ❤; vi: trái tim đỏ -> trái tim màu đỏ; en: giữ nguyên
+2764-200D-1F525 ❤‍🔥; vi: trái tim rực lửa -> trái tim bốc lửa; en: giữ nguyên
+2764-200D-1FA79 ❤‍🩹; vi: trái tim được băng bó -> trái tim đang lành; en: giữ nguyên
+2795 ➕; vi: dấu cộng -> cộng; en: giữ nguyên
+2796 ➖; vi: dấu trừ -> trừ; en: giữ nguyên
+2797 ➗; vi: dấu chia đậm -> dấu chia; en: heavy division sign -> divide
+27B0 ➰; vi: vòng xoắn -> vòng lặp; en: giữ nguyên
+27BF ➿; vi: hai vòng xoắn -> vòng lặp đôi; en: giữ nguyên
+2934 ⤴; vi: mũi tên quẹo lên -> mũi tên phải cong lên; en: giữ nguyên
+2935 ⤵; vi: mũi tên quẹo xuống -> mũi tên phải cong xuống; en: giữ nguyên
+2B1B ⬛; vi: hình vuông đen lớn -> hình vuông lớn màu đen; en: giữ nguyên
+2B1C ⬜; vi: hình vuông trắng lớn -> hình vuông lớn màu trắng; en: giữ nguyên
+2B50 ⭐; vi: ngôi sao vàng -> ngôi sao; en: yellow star -> star
+2B55 ⭕; vi: vòng tròn đỏ -> vòng tròn lớn đậm; en: giữ nguyên
+3030 〰; vi: dấu gạch lượn sóng -> dấu gạch ngang lượn sóng; en: giữ nguyên
+303D 〽; vi: ký hiệu luân phiên -> ký hiệu thay đổi luân phiên; en: giữ nguyên
+3297 ㊗; vi: chữ Hán chúc mừng trong vòng tròn -> nút Tiếng Nhật “chúc mừng”; en: giữ nguyên
+3299 ㊙; vi: chữ Hán bí mật trong vòng tròn -> nút Tiếng Nhật “bí mật”; en: giữ nguyên
+1F004 🀄; vi: quân mạt chược rồng đỏ -> mạt chược rồng đỏ; en: mahjong tile red dragon -> mahjong red dragon
+1F0CF 🃏; vi: lá bài joker đen -> quân phăng teo; en: playing card black joker -> joker
+1F170 🅰; vi: chữ A đỏ khung vuông -> nút A (nhóm máu); en: giữ nguyên
+1F171 🅱; vi: chữ B đỏ khung vuông -> nút B (nhóm máu); en: giữ nguyên
+1F17E 🅾; vi: chữ O đỏ khung vuông -> nút O (nhóm máu); en: giữ nguyên
+1F17F 🅿; vi: chữ P đỏ khung vuông -> nút P; en: giữ nguyên
+1F18E 🆎; vi: nhóm máu AB -> nút AB (nhóm máu); en: giữ nguyên
+1F195 🆕; vi: mới -> nút NEW; en: new button -> NEW button
+1F199 🆙; vi: nút UP chấm than -> nút UP!; en: giữ nguyên
+1F201 🈁; vi: chữ katakana koko -> nút Tiếng Nhật “tại đây”; en: giữ nguyên
+1F202 🈂; vi: chữ katakana sa -> nút Tiếng Nhật “phí dịch vụ”; en: giữ nguyên
+1F21A 🈚; vi: chữ Hán không có -> nút Tiếng Nhật “miễn phí”; en: giữ nguyên
+1F22F 🈯; vi: chữ Hán chỉ định -> nút Tiếng Nhật “đặt trước”; en: giữ nguyên
+1F232 🈲; vi: chữ Hán cấm -> nút Tiếng Nhật “bị cấm”; en: giữ nguyên
+1F233 🈳; vi: chữ Hán còn trống -> nút Tiếng Nhật “còn trống”; en: giữ nguyên
+1F234 🈴; vi: chữ Hán đạt -> nút Tiếng Nhật “vượt cấp”; en: giữ nguyên
+1F235 🈵; vi: chữ Hán hết chỗ -> nút "hết phòng" bằng tiếng Nhật; en: giữ nguyên
+1F236 🈶; vi: chữ Hán có -> nút Tiếng Nhật “không miễn phí”; en: giữ nguyên
+1F237 🈷; vi: chữ Hán theo tháng -> nút Tiếng Nhật “số tiền hàng tháng”; en: giữ nguyên
+1F238 🈸; vi: chữ Hán đăng ký -> nút Tiếng Nhật “đơn xin”; en: giữ nguyên
+1F239 🈹; vi: chữ Hán giảm giá -> nút Tiếng Nhật “giảm giá”; en: giữ nguyên
+1F23A 🈺; vi: chữ Hán đang mở cửa -> nút Tiếng Nhật “mở cửa kinh doanh”; en: giữ nguyên
+1F250 🉐; vi: chữ Hán lợi thế -> nút Tiếng Nhật “mặc cả”; en: giữ nguyên
+1F251 🉑; vi: chữ Hán chấp nhận -> nút Tiếng Nhật “có thể chấp nhận”; en: giữ nguyên
+1F300 🌀; vi: cơn lốc xoáy -> hình lốc xoáy; en: giữ nguyên
+1F301 🌁; vi: sương mù -> có sương; en: giữ nguyên
+1F302 🌂; vi: ô đã gấp -> ô đã đóng; en: giữ nguyên
+1F303 🌃; vi: đêm đầy sao -> đêm có sao; en: giữ nguyên
+1F306 🌆; vi: thành phố lúc chạng vạng -> khung cảnh thành phố lúc chạng vạng; en: giữ nguyên
+1F307 🌇; vi: hoàng hôn trên các tòa nhà -> hoàng hôn; en: sunset over buildings -> sunset
+1F309 🌉; vi: cầu về đêm -> cây cầu về đêm; en: giữ nguyên
+1F30A 🌊; vi: sóng biển -> sóng nước; en: giữ nguyên
+1F30D 🌍; vi: địa cầu châu Âu châu Phi -> địa cầu thể hiện Châu Âu-Châu Phi; en: earth globe europe-africa -> globe showing Europe-Africa
+1F30E 🌎; vi: địa cầu châu Mỹ -> địa cầu thể hiện Châu Mỹ; en: earth globe americas -> globe showing Americas
+1F30F 🌏; vi: địa cầu châu Á châu Úc -> địa cầu thể hiện Châu Á-Châu Úc; en: earth globe asia-australia -> globe showing Asia-Australia
+1F310 🌐; vi: địa cầu có kinh tuyến -> địa cầu có đường kinh tuyến; en: giữ nguyên
+1F311 🌑; vi: giữ nguyên; en: new moon symbol -> new moon
+1F312 🌒; vi: giữ nguyên; en: waxing crescent moon symbol -> waxing crescent moon
+1F313 🌓; vi: trăng bán nguyệt đầu tháng -> trăng thượng huyền; en: first quarter moon symbol -> first quarter moon
+1F314 🌔; vi: trăng khuyết đầu tháng -> trăng khuyết; en: waxing gibbous moon symbol -> waxing gibbous moon
+1F315 🌕; vi: giữ nguyên; en: full moon symbol -> full moon
+1F316 🌖; vi: giữ nguyên; en: waning gibbous moon symbol -> waning gibbous moon
+1F317 🌗; vi: trăng bán nguyệt cuối tháng -> trăng hạ huyền; en: last quarter moon symbol -> last quarter moon
+1F318 🌘; vi: giữ nguyên; en: waning crescent moon symbol -> waning crescent moon
+1F31A 🌚; vi: mặt trăng non có mặt -> mặt trăng non; en: new moon with face -> new moon face
+1F31B 🌛; vi: trăng bán nguyệt đầu tháng có mặt -> trăng thượng huyền hình mặt người; en: first quarter moon with face -> first quarter moon face
+1F31C 🌜; vi: trăng bán nguyệt cuối tháng có mặt -> trăng hạ huyền hình mặt người; en: last quarter moon with face -> last quarter moon face
+1F31D 🌝; vi: mặt trăng tròn có mặt -> khuôn mặt trăng tròn; en: full moon with face -> full moon face
+1F31E 🌞; vi: mặt trời có mặt -> mặt trời có hình mặt người; en: giữ nguyên
+1F31F 🌟; vi: ngôi sao sáng -> ngôi sao lấp lánh; en: giữ nguyên
+1F324 🌤; vi: mặt trời sau mây nhỏ -> mặt trời sau đám mây nhỏ; en: white sun with small cloud -> sun behind small cloud
+1F325 🌥; vi: mặt trời sau mây lớn -> mặt trời sau đám mây lớn; en: white sun behind cloud -> sun behind large cloud
+1F326 🌦; vi: mặt trời sau mây có mưa -> mặt trời sau đám mây mưa; en: white sun behind cloud with rain -> sun behind rain cloud
+1F327 🌧; vi: mây mưa -> mây và mưa; en: giữ nguyên
+1F328 🌨; vi: mây có tuyết -> đám mây với tuyết; en: giữ nguyên
+1F329 🌩; vi: mây có sấm sét -> đám mây với tia chớp; en: giữ nguyên
+1F32A 🌪; vi: mây lốc xoáy -> lốc xoáy; en: cloud with tornado -> tornado
+1F32B 🌫; vi: sương mù dày -> sương mù; en: giữ nguyên
+1F32C 🌬; vi: mặt thổi gió -> khuôn mặt gió; en: wind blowing face -> wind face
+1F332 🌲; vi: cây thông -> cây thường xanh; en: giữ nguyên
+1F334 🌴; vi: cây dừa -> cây cọ; en: giữ nguyên
+1F335 🌵; vi: xương rồng -> cây xương rồng; en: giữ nguyên
+1F336 🌶; vi: ớt cay -> quả ớt; en: giữ nguyên
+1F33C 🌼; vi: hoa nở -> hoa; en: giữ nguyên
+1F33D 🌽; vi: giữ nguyên; en: ear of maize -> ear of corn
+1F33E 🌾; vi: bông lúa -> bó lúa; en: ear of rice -> sheaf of rice
+1F343 🍃; vi: lá bay -> lá rung rinh trong gió; en: giữ nguyên
+1F348 🍈; vi: dưa lê -> dưa; en: giữ nguyên
+1F34A 🍊; vi: quả cam -> quýt; en: giữ nguyên
+1F34B 🍋; vi: quả chanh -> chanh tây; en: giữ nguyên
+1F34B-200D-1F7E9 🍋‍🟩; vi: quả chanh xanh -> chanh ta; en: giữ nguyên
+1F34C 🍌; vi: quả chuối -> chuối; en: giữ nguyên
+1F34D 🍍; vi: quả dứa -> dứa; en: giữ nguyên
+1F34E 🍎; vi: quả táo đỏ -> táo đỏ; en: giữ nguyên
+1F350 🍐; vi: quả lê -> lê; en: giữ nguyên
+1F351 🍑; vi: quả đào -> đào; en: giữ nguyên
+1F352 🍒; vi: quả anh đào -> anh đào; en: giữ nguyên
+1F356 🍖; vi: thịt có xương -> thịt bám xương; en: giữ nguyên
+1F357 🍗; vi: đùi gà -> đùi gia cầm; en: giữ nguyên
+1F358 🍘; vi: bánh gạo giòn -> bánh gạo; en: giữ nguyên
+1F35A 🍚; vi: bát cơm -> cơm; en: giữ nguyên
+1F35B 🍛; vi: giữ nguyên; en: curry and rice -> curry rice
+1F35D 🍝; vi: mì spaghetti -> spaghetti; en: giữ nguyên
+1F361 🍡; vi: bánh dango -> bánh trôi Nhật Bản; en: giữ nguyên
+1F365 🍥; vi: chả cá xoáy -> bánh cá có hình xoắn; en: fish cake with swirl design -> fish cake with swirl
+1F366 🍦; vi: kem ốc quế -> kem mềm; en: giữ nguyên
+1F369 🍩; vi: bánh donut -> bánh rán vòng; en: giữ nguyên
+1F36C 🍬; vi: viên kẹo -> kẹo; en: giữ nguyên
+1F36E 🍮; vi: bánh flan -> bánh trứng; en: giữ nguyên
+1F373 🍳; vi: chiên trứng -> nấu ăn; en: giữ nguyên
+1F374 🍴; vi: dao và nĩa -> dĩa và dao; en: giữ nguyên
+1F375 🍵; vi: trà -> tách trà không có quai; en: giữ nguyên
+1F376 🍶; vi: bình rượu sake -> rượu sake; en: sake bottle and cup -> sake
+1F37B 🍻; vi: cụng ly bia -> chạm cốc bia; en: giữ nguyên
+1F37C 🍼; vi: bình sữa em bé -> bình sữa trẻ em; en: giữ nguyên
+1F37D 🍽; vi: dao nĩa và đĩa -> dĩa và dao với đĩa; en: giữ nguyên
+1F37E 🍾; vi: chai sâm panh nổ nút -> chai rượu với nút gỗ bật ra; en: giữ nguyên
+1F37F 🍿; vi: bắp rang bơ -> bỏng ngô; en: giữ nguyên
+1F380 🎀; vi: nơ ruy băng -> ruy băng; en: giữ nguyên
+1F381 🎁; vi: hộp quà -> gói quà; en: giữ nguyên
+1F383 🎃; vi: đèn bí ngô -> đèn lồng bí ngô; en: giữ nguyên
+1F384 🎄; vi: cây thông Noel -> cây thông noel; en: christmas tree -> Christmas tree
+1F385 🎅; vi: ông già Noel -> Ông già Noel; en: giữ nguyên
+1F387 🎇; vi: pháo hoa cầm tay -> pháo bông; en: firework sparkler -> sparkler
+1F389 🎉; vi: pháo giấy mừng -> pháo giấy buổi tiệc; en: giữ nguyên
+1F38A 🎊; vi: bóng giấy -> bóng hoa giấy; en: giữ nguyên
+1F38B 🎋; vi: cây Tanabata -> cây tanabata; en: giữ nguyên
+1F38C 🎌; vi: cờ chéo -> cờ bắt chéo; en: giữ nguyên
+1F38E 🎎; vi: búp bê Nhật -> búp bê Nhật Bản; en: japanese dolls -> Japanese dolls
+1F392 🎒; vi: cặp sách -> ba lô đi học; en: school satchel -> backpack
+1F399 🎙; vi: micro phòng thu -> micrô phòng thu âm; en: giữ nguyên
+1F39A 🎚; vi: thanh trượt mức âm -> thanh trượt mức; en: giữ nguyên
+1F39E 🎞; vi: khung phim -> khung hình phim; en: giữ nguyên
+1F3A0 🎠; vi: ngựa vòng quay -> ngựa đu quay; en: giữ nguyên
+1F3A1 🎡; vi: vòng quay đu quay -> vòng đu quay; en: giữ nguyên
+1F3A3 🎣; vi: cần câu và cá -> cần câu cá; en: fishing pole and fish -> fishing pole
+1F3A4 🎤; vi: micro -> micrô; en: giữ nguyên
+1F3A8 🎨; vi: bảng màu họa sĩ -> bảng màu; en: giữ nguyên
+1F3AA 🎪; vi: lều xiếc -> lều rạp xiếc; en: giữ nguyên
+1F3AB 🎫; vi: tấm vé -> vé; en: giữ nguyên
+1F3AE 🎮; vi: tay cầm game -> trò chơi điện tử; en: giữ nguyên
+1F3AF 🎯; vi: trúng hồng tâm -> trúng đích; en: direct hit -> bullseye
+1F3B0 🎰; vi: máy đánh bạc -> máy giật xèng; en: giữ nguyên
+1F3B1 🎱; vi: bi-a -> bi-a 8 bóng; en: billiards -> pool 8 ball
+1F3B2 🎲; vi: con xúc xắc -> trò xúc xắc; en: giữ nguyên
+1F3B4 🎴; vi: bài hoa Nhật -> quân bài hình hoa; en: giữ nguyên
+1F3B6 🎶; vi: nhiều nốt nhạc -> các nốt nhạc; en: giữ nguyên
+1F3B8 🎸; vi: đàn guitar -> đàn ghi-ta; en: giữ nguyên
+1F3B9 🎹; vi: đàn phím -> phím đàn; en: giữ nguyên
+1F3BC 🎼; vi: bản nhạc -> khuông nhạc; en: giữ nguyên
+1F3BD 🎽; vi: áo chạy bộ có dải -> áo chạy bộ; en: running shirt with sash -> running shirt
+1F3BE 🎾; vi: vợt và bóng tennis -> quần vợt; en: tennis racquet and ball -> tennis
+1F3BF 🎿; vi: ván trượt tuyết và giày trượt -> ván trượt tuyết; en: ski and ski boot -> skis
+1F3C1 🏁; vi: cờ ca rô -> cờ ô vuông; en: giữ nguyên
+1F3C3 🏃; vi: người chạy bộ -> người chạy; en: runner -> person running
+1F3C4 🏄; vi: giữ nguyên; en: surfer -> person surfing
+1F3CA 🏊; vi: giữ nguyên; en: swimmer -> person swimming
+1F3CB 🏋; vi: giữ nguyên; en: weight lifter -> person lifting weights
+1F3CC 🏌; vi: người đánh golf -> người chơi gôn; en: golfer -> person golfing
+1F3CF 🏏; vi: gậy và bóng cricket -> trò chơi cricket; en: cricket bat and ball -> cricket game
+1F3D1 🏑; vi: gậy và bóng khúc côn cầu trên cỏ -> khúc côn cầu trên cỏ; en: field hockey stick and ball -> field hockey
+1F3D2 🏒; vi: gậy và bóng khúc côn cầu trên băng -> khúc côn cầu trên băng; en: ice hockey stick and puck -> ice hockey
+1F3D3 🏓; vi: vợt và bóng bóng bàn -> bóng bàn; en: table tennis paddle and ball -> ping pong
+1F3D4 🏔; vi: núi phủ tuyết -> đỉnh núi phủ tuyết; en: snow capped mountain -> snow-capped mountain
+1F3D6 🏖; vi: bãi biển có ô -> bãi biển với chiếc ô; en: giữ nguyên
+1F3D7 🏗; vi: công trình đang xây -> công trường xây dựng; en: giữ nguyên
+1F3D8 🏘; vi: dãy nhà -> những ngôi nhà; en: house buildings -> houses
+1F3D9 🏙; vi: toàn cảnh thành phố -> khung cảnh thành phố; en: giữ nguyên
+1F3DA 🏚; vi: ngôi nhà hoang -> ngôi nhà bỏ hoang; en: derelict house building -> derelict house
+1F3E2 🏢; vi: tòa nhà -> tòa nhà văn phòng; en: giữ nguyên
+1F3E3 🏣; vi: bưu điện Nhật -> bưu điện Nhật Bản; en: japanese post office -> Japanese post office
+1F3E4 🏤; vi: bưu điện châu Âu -> bưu điện; en: european post office -> post office
+1F3E7 🏧; vi: cây ATM -> ký hiệu ATM; en: automated teller machine -> ATM sign
+1F3EE 🏮; vi: đèn lồng quán nhậu -> đèn lồng giấy màu đỏ; en: izakaya lantern -> red paper lantern
+1F3EF 🏯; vi: lâu đài Nhật -> lâu đài Nhật Bản; en: japanese castle -> Japanese castle
+1F3F0 🏰; vi: lâu đài châu Âu -> lâu đài; en: european castle -> castle
+1F3F3 🏳; vi: cờ trắng vẫy -> cờ trắng; en: giữ nguyên
+1F3F3-200D-26A7 🏳‍⚧; vi: cờ chuyển giới -> cờ màu xanh, hồng và trắng; en: giữ nguyên
+1F3F4 🏴; vi: cờ đen vẫy -> cờ đen; en: giữ nguyên
+1F3F5 🏵; vi: hoa hồng trang trí -> nơ hoa hồng; en: giữ nguyên
+1F3F8 🏸; vi: vợt và quả cầu cầu lông -> cầu lông; en: badminton racquet and shuttlecock -> badminton
+1F3FA 🏺; vi: bình cổ hai quai -> vò hai quai; en: giữ nguyên
+1F3FB 🏻; vi: màu da rất sáng -> màu da sáng; en: giữ nguyên
+1F3FC 🏼; vi: màu da sáng -> màu da sáng trung bình; en: giữ nguyên
+1F3FE 🏾; vi: màu da sẫm -> màu da tối trung bình; en: giữ nguyên
+1F3FF 🏿; vi: màu da rất sẫm -> màu da tối; en: giữ nguyên
+1F400 🐀; vi: con chuột cống -> chuột cống; en: giữ nguyên
+1F401 🐁; vi: con chuột -> chuột; en: giữ nguyên
+1F402 🐂; vi: con bò đực -> bò đực; en: giữ nguyên
+1F403 🐃; vi: con trâu -> trâu nước; en: giữ nguyên
+1F404 🐄; vi: con bò sữa -> bò cái; en: giữ nguyên
+1F405 🐅; vi: con hổ -> hổ; en: giữ nguyên
+1F406 🐆; vi: con báo -> báo hoa mai; en: giữ nguyên
+1F407 🐇; vi: con thỏ -> thỏ; en: giữ nguyên
+1F408 🐈; vi: con mèo -> mèo; en: giữ nguyên
+1F409 🐉; vi: con rồng -> rồng; en: giữ nguyên
+1F40A 🐊; vi: con cá sấu -> cá sấu; en: giữ nguyên
+1F40B 🐋; vi: con cá voi -> cá voi; en: giữ nguyên
+1F40C 🐌; vi: con ốc sên -> ốc sên; en: giữ nguyên
+1F40E 🐎; vi: con ngựa -> ngựa; en: giữ nguyên
+1F40F 🐏; vi: con cừu đực -> cừu đực; en: giữ nguyên
+1F410 🐐; vi: con dê -> dê; en: giữ nguyên
+1F411 🐑; vi: con cừu -> cừu cái; en: sheep -> ewe
+1F412 🐒; vi: con khỉ -> khỉ; en: giữ nguyên
+1F413 🐓; vi: con gà trống -> gà trống; en: giữ nguyên
+1F415 🐕; vi: con chó -> chó; en: giữ nguyên
+1F415-200D-1F9BA 🐕‍🦺; vi: chó dịch vụ -> chó hỗ trợ; en: giữ nguyên
+1F416 🐖; vi: con lợn -> lợn; en: giữ nguyên
+1F417 🐗; vi: con lợn rừng -> lợn rừng; en: giữ nguyên
+1F418 🐘; vi: con voi -> voi; en: giữ nguyên
+1F419 🐙; vi: con bạch tuộc -> bạch tuộc; en: giữ nguyên
+1F41A 🐚; vi: vỏ ốc xoắn -> vỏ xoắn ốc; en: giữ nguyên
+1F41B 🐛; vi: con sâu bọ -> con bọ; en: giữ nguyên
+1F41C 🐜; vi: con kiến -> kiến; en: giữ nguyên
+1F41D 🐝; vi: con ong -> ong mật; en: giữ nguyên
+1F41E 🐞; vi: con bọ rùa -> bọ rùa; en: giữ nguyên
+1F423 🐣; vi: gà con đang nở -> gà mới nở; en: giữ nguyên
+1F425 🐥; vi: gà con nhìn thẳng -> mặt trước gà con; en: giữ nguyên
+1F426-200D-2B1B 🐦‍⬛; vi: chim đen -> chim hoét đen; en: giữ nguyên
+1F426-200D-1F525 🐦‍🔥; vi: chim phượng hoàng -> phượng hoàng; en: giữ nguyên
+1F428 🐨; vi: gấu koala -> gấu túi; en: giữ nguyên
+1F429 🐩; vi: chó poodle -> chó xù; en: giữ nguyên
+1F42A 🐪; vi: lạc đà một bướu -> lạc đà; en: dromedary camel -> camel
+1F42B 🐫; vi: giữ nguyên; en: bactrian camel -> two-hump camel
+1F433 🐳; vi: cá voi -> cá voi đang phun nước; en: giữ nguyên
+1F436 🐶; vi: mặt chó -> mặt cún; en: giữ nguyên
+1F437 🐷; vi: mặt heo -> mặt lợn; en: giữ nguyên
+1F438 🐸; vi: mặt ếch -> ếch; en: frog face -> frog
+1F439 🐹; vi: mặt chuột hamster -> mặt hamster; en: hamster face -> hamster
+1F43A 🐺; vi: mặt sói -> chó sói; en: wolf face -> wolf
+1F43B 🐻; vi: mặt gấu -> gấu; en: giữ nguyên
+1F43B-200D-2744 🐻‍❄; vi: gấu Bắc cực -> Gấu trắng Bắc Cực; en: giữ nguyên
+1F43C 🐼; vi: gấu trúc -> mặt gấu trúc; en: giữ nguyên
+1F43E 🐾; vi: dấu chân thú -> dấu chân móng vuốt; en: giữ nguyên
+1F43F 🐿; vi: con sóc chuột -> sóc chuột; en: giữ nguyên
+1F441 👁; vi: con mắt -> mắt; en: giữ nguyên
+1F441-200D-1F5E8 👁‍🗨; vi: mắt trong bong bóng thoại -> mắt trong bong bóng lời nói; en: giữ nguyên
+1F446 👆; vi: chỉ lên -> ngón trỏ trái chỉ lên; en: giữ nguyên
+1F447 👇; vi: chỉ xuống -> ngón trỏ trái chỉ xuống; en: giữ nguyên
+1F448 👈; vi: chỉ sang trái -> ngón trỏ trái chỉ sang trái; en: giữ nguyên
+1F449 👉; vi: chỉ sang phải -> ngón trỏ trái chỉ sang phải; en: giữ nguyên
+1F44C 👌; vi: đồng ý -> bàn tay làm dấu OK; en: giữ nguyên
+1F44D 👍; vi: ngón tay cái giơ lên -> dấu ra hiệu đồng ý; en: giữ nguyên
+1F44E 👎; vi: ngón tay cái chỉ xuống -> dấu ra hiệu từ chối; en: giữ nguyên
+1F450 👐; vi: hai bàn tay mở -> hai bàn tay đang xòe; en: open hands sign -> open hands
+1F452 👒; vi: giữ nguyên; en: womans hat -> woman’s hat
+1F453 👓; vi: giữ nguyên; en: eyeglasses -> glasses
+1F455 👕; vi: áo thun -> áo phông; en: giữ nguyên
+1F456 👖; vi: quần jean -> quần bò; en: giữ nguyên
+1F458 👘; vi: áo kimono -> kimono; en: giữ nguyên
+1F459 👙; vi: bộ bikini -> áo tắm hai mảnh; en: giữ nguyên
+1F45A 👚; vi: quần áo phụ nữ -> quần áo nữ; en: womans clothes -> woman’s clothes
+1F45B 👛; vi: ví cầm tay -> ví; en: giữ nguyên
+1F45D 👝; vi: túi rút -> túi cắp nách; en: pouch -> clutch bag
+1F45E 👞; vi: giữ nguyên; en: mans shoe -> man’s shoe
+1F45F 👟; vi: giày thể thao -> giày chạy; en: athletic shoe -> running shoe
+1F461 👡; vi: dép xăng đan nữ -> xăng đan nữ; en: womans sandal -> woman’s sandal
+1F462 👢; vi: ủng nữ -> giày bốt nữ; en: womans boots -> woman’s boot
+1F463 👣; vi: dấu chân người -> dấu chân; en: giữ nguyên
+1F464 👤; vi: bóng người -> bóng tượng bán thân; en: giữ nguyên
+1F465 👥; vi: hai bóng người -> các bóng tượng bán thân; en: giữ nguyên
+1F466 👦; vi: bé trai -> con trai; en: giữ nguyên
+1F467 👧; vi: bé gái -> con gái; en: giữ nguyên
+1F468 👨; vi: người đàn ông -> đàn ông; en: giữ nguyên
+1F468-200D-2764-200D-1F468 👨‍❤‍👨; vi: cặp đôi hai nam với trái tim -> cặp đôi với trái tim: đàn ông, đàn ông; en: giữ nguyên
+1F468-200D-2764-200D-1F48B-200D-1F468 👨‍❤‍💋‍👨; vi: nụ hôn hai nam -> nụ hôn: đàn ông, đàn ông; en: giữ nguyên
+1F468-200D-1F3A4 👨‍🎤; vi: ca sĩ nam -> nam ca sĩ; en: giữ nguyên
+1F468-200D-1F466 👨‍👦; vi: bố và con trai -> gia đình: đàn ông, con trai; en: giữ nguyên
+1F468-200D-1F467 👨‍👧; vi: bố và con gái -> gia đình: đàn ông, con gái; en: giữ nguyên
+1F468-200D-1F468-200D-1F466 👨‍👨‍👦; vi: gia đình hai bố và con trai -> gia đình: đàn ông, đàn ông, con trai; en: giữ nguyên
+1F468-200D-1F468-200D-1F467 👨‍👨‍👧; vi: gia đình hai bố và con gái -> gia đình: đàn ông, đàn ông, con gái; en: giữ nguyên
+1F468-200D-1F469-200D-1F466 👨‍👩‍👦; vi: gia đình bố mẹ và con trai -> gia đình: đàn ông, phụ nữ, con trai; en: giữ nguyên
+1F468-200D-1F469-200D-1F466-200D-1F466 👨‍👩‍👦‍👦; vi: gia đình bố mẹ và hai con trai -> gia đình: đàn ông, phụ nữ, con trai, con trai; en: giữ nguyên
+1F468-200D-1F469-200D-1F467 👨‍👩‍👧; vi: gia đình bố mẹ và con gái -> gia đình: đàn ông, phụ nữ, con gái; en: giữ nguyên
+1F468-200D-1F469-200D-1F467-200D-1F466 👨‍👩‍👧‍👦; vi: gia đình bố mẹ, con gái và con trai -> gia đình: đàn ông, phụ nữ, con gái, con trai; en: giữ nguyên
+1F468-200D-1F469-200D-1F467-200D-1F467 👨‍👩‍👧‍👧; vi: gia đình bố mẹ và hai con gái -> gia đình: đàn ông, phụ nữ, con gái, con gái; en: giữ nguyên
+1F468-200D-1F4BB 👨‍💻; vi: lập trình viên nam -> kỹ sư công nghệ nam; en: giữ nguyên
+1F468-200D-1F527 👨‍🔧; vi: thợ sửa máy nam -> thợ máy nam; en: giữ nguyên
+1F468-200D-1F9AF 👨‍🦯; vi: người cầm gậy dò đường nam -> người đàn ông với gậy dò đường; en: giữ nguyên
+1F468-200D-1F9BC 👨‍🦼; vi: người dùng xe lăn điện nam -> người đàn ông trên xe lăn điện; en: giữ nguyên
+1F468-200D-1F9BD 👨‍🦽; vi: người dùng xe lăn tay nam -> người đàn ông trên xe lăn tay; en: giữ nguyên
+1F469 👩; vi: người phụ nữ -> phụ nữ; en: giữ nguyên
+1F469-200D-2764-200D-1F468 👩‍❤‍👨; vi: cặp đôi nam nữ với trái tim -> cặp đôi với trái tim: phụ nữ, đàn ông; en: giữ nguyên
+1F469-200D-2764-200D-1F469 👩‍❤‍👩; vi: cặp đôi hai nữ với trái tim -> cặp đôi với trái tim: phụ nữ, phụ nữ; en: giữ nguyên
+1F469-200D-2764-200D-1F48B-200D-1F468 👩‍❤‍💋‍👨; vi: nụ hôn nam nữ -> nụ hôn: phụ nữ, đàn ông; en: giữ nguyên
+1F469-200D-2764-200D-1F48B-200D-1F469 👩‍❤‍💋‍👩; vi: nụ hôn hai nữ -> nụ hôn: phụ nữ, phụ nữ; en: giữ nguyên
+1F469-200D-1F3A4 👩‍🎤; vi: ca sĩ nữ -> nữ ca sĩ; en: giữ nguyên
+1F469-200D-1F466 👩‍👦; vi: mẹ và con trai -> gia đình: phụ nữ, con trai; en: giữ nguyên
+1F469-200D-1F467 👩‍👧; vi: mẹ và con gái -> gia đình: phụ nữ, con gái; en: giữ nguyên
+1F469-200D-1F469-200D-1F466 👩‍👩‍👦; vi: gia đình hai mẹ và con trai -> gia đình: phụ nữ, phụ nữ, con trai; en: giữ nguyên
+1F469-200D-1F469-200D-1F467 👩‍👩‍👧; vi: gia đình hai mẹ và con gái -> gia đình: phụ nữ, phụ nữ, con gái; en: giữ nguyên
+1F469-200D-1F4BB 👩‍💻; vi: lập trình viên nữ -> kỹ sư công nghệ nữ; en: giữ nguyên
+1F469-200D-1F527 👩‍🔧; vi: thợ sửa máy nữ -> thợ máy nữ; en: giữ nguyên
+1F469-200D-1F9AF 👩‍🦯; vi: người cầm gậy dò đường nữ -> người phụ nữ với gậy dò đường; en: giữ nguyên
+1F469-200D-1F9BC 👩‍🦼; vi: người dùng xe lăn điện nữ -> người phụ nữ trên xe lăn điện; en: giữ nguyên
+1F469-200D-1F9BD 👩‍🦽; vi: người dùng xe lăn tay nữ -> người phụ nữ trên xe lăn tay; en: giữ nguyên
+1F46B 👫; vi: nam nữ nắm tay -> người đàn ông và phụ nữ nắm tay; en: man and woman holding hands -> woman and man holding hands
+1F46C 👬; vi: hai người nam nắm tay -> hai người đàn ông nắm tay; en: two men holding hands -> men holding hands
+1F46D 👭; vi: hai người nữ nắm tay -> hai người phụ nữ nắm tay; en: two women holding hands -> women holding hands
+1F46F 👯; vi: cô gái tai thỏ -> những người đeo tai thỏ; en: giữ nguyên
+1F470 👰; vi: cô dâu đội voan -> người đội khăn voan; en: bride with veil -> person with veil
+1F471 👱; vi: người tóc vàng -> người tóc vàng hoe; en: person with blond hair -> person: blond hair
+1F472 👲; vi: người đội mũ Trung Hoa -> người đàn ông đội mũ Trung Quốc; en: man with gua pi mao -> person with skullcap
+1F473 👳; vi: giữ nguyên; en: man with turban -> person wearing turban
+1F474 👴; vi: ông già -> cụ ông; en: giữ nguyên
+1F475 👵; vi: bà già -> cụ bà; en: giữ nguyên
+1F476 👶; vi: em bé -> trẻ con; en: giữ nguyên
+1F479 👹; vi: yêu quái Nhật -> mặt quỷ; en: giữ nguyên
+1F47A 👺; vi: thiên cẩu Nhật -> yêu tinh; en: giữ nguyên
+1F47C 👼; vi: em bé thiên thần -> thiên thần nhỏ; en: giữ nguyên
+1F47F 👿; vi: quỷ giận -> mặt giận giữ có sừng; en: giữ nguyên
+1F481 💁; vi: nhân viên quầy hướng dẫn -> người ra hiệu trợ giúp; en: information desk person -> person tipping hand
+1F482 💂; vi: lính gác -> bảo vệ; en: guardsman -> guard
+1F483 💃; vi: người nhảy múa -> người phụ nữ đang khiêu vũ; en: giữ nguyên
+1F486 💆; vi: mát xa mặt -> người được xoa bóp mặt; en: face massage -> person getting massage
+1F487 💇; vi: cắt tóc -> người được cắt tóc; en: haircut -> person getting haircut
+1F488 💈; vi: cột đèn tiệm cắt tóc -> biển hiệu của thợ cắt tóc; en: giữ nguyên
+1F48B 💋; vi: dấu môi hôn -> dấu nụ hôn; en: giữ nguyên
+1F48D 💍; vi: chiếc nhẫn -> nhẫn; en: giữ nguyên
+1F48E 💎; vi: viên đá quý -> đá quý; en: giữ nguyên
+1F497 💗; vi: trái tim đập -> trái tim lớn dần; en: giữ nguyên
+1F498 💘; vi: trái tim bị tên bắn -> trái tim với mũi tên; en: giữ nguyên
+1F499 💙; vi: trái tim xanh dương -> trái tim màu lam; en: giữ nguyên
+1F49A 💚; vi: trái tim xanh lá -> trái tim màu lục; en: giữ nguyên
+1F49B 💛; vi: trái tim vàng -> trái tim màu vàng; en: giữ nguyên
+1F49C 💜; vi: trái tim tím -> trái tim màu tím; en: giữ nguyên
+1F49D 💝; vi: trái tim thắt nơ -> trái tim với ruy băng; en: giữ nguyên
+1F49E 💞; vi: trái tim xoay -> trái tim xoay vòng; en: giữ nguyên
+1F49F 💟; vi: trang trí hình tim -> hình trang trí trái tim; en: giữ nguyên
+1F4A0 💠; vi: hình thoi có chấm -> hình thoi có dấu chấm; en: diamond shape with a dot inside -> diamond with a dot
+1F4A2 💢; vi: dấu giận -> biểu tượng giận giữ; en: giữ nguyên
+1F4A3 💣; vi: quả bom -> bom; en: giữ nguyên
+1F4A4 💤; vi: ngủ -> buồn ngủ; en: zzz -> ZZZ
+1F4A8 💨; vi: vệt gió -> lao đi; en: dash symbol -> dashing away
+1F4A9 💩; vi: phân -> đống phân; en: giữ nguyên
+1F4AA 💪; vi: cơ bắp -> bắp tay gập lại; en: giữ nguyên
+1F4AB 💫; vi: chóng mặt -> choáng váng; en: giữ nguyên
+1F4AC 💬; vi: bong bóng thoại -> bong bóng lời nói; en: giữ nguyên
+1F4AF 💯; vi: một trăm điểm -> 100 điểm; en: giữ nguyên
+1F4B4 💴; vi: tờ tiền yên -> tiền giấy yên; en: banknote with yen sign -> yen banknote
+1F4B5 💵; vi: tiền đô -> tiền giấy đô la; en: giữ nguyên
+1F4B6 💶; vi: tờ tiền euro -> tiền giấy euro; en: banknote with euro sign -> euro banknote
+1F4B7 💷; vi: tờ tiền bảng Anh -> tiền giấy bảng; en: banknote with pound sign -> pound banknote
+1F4B9 💹; vi: biểu đồ tăng và ký hiệu yên -> biểu đồ đồng yên tăng; en: chart with upwards trend and yen sign -> chart increasing with yen
+1F4BA 💺; vi: ghế ngồi -> cái ghế; en: giữ nguyên
+1F4BD 💽; vi: đĩa mini -> đĩa máy tính; en: minidisc -> computer disk
+1F4BF 💿; vi: giữ nguyên; en: optical disc -> optical disk
+1F4C0 📀; vi: đĩa DVD -> dvd; en: giữ nguyên
+1F4C1 📁; vi: thư mục -> thư mục tệp; en: giữ nguyên
+1F4C2 📂; vi: thư mục đang mở -> thư mục tệp mở; en: giữ nguyên
+1F4C3 📃; vi: trang giấy cuộn -> trang bị quăn; en: giữ nguyên
+1F4C4 📄; vi: trang giấy ngửa -> trang hướng lên trên; en: giữ nguyên
+1F4C6 📆; vi: tờ lịch xé -> quyển lịch bloc; en: giữ nguyên
+1F4C7 📇; vi: thẻ chỉ mục -> chỉ mục thẻ; en: giữ nguyên
+1F4C8 📈; vi: giữ nguyên; en: chart with upwards trend -> chart increasing
+1F4C9 📉; vi: giữ nguyên; en: chart with downwards trend -> chart decreasing
+1F4CA 📊; vi: biểu đồ cột -> biểu đồ thanh; en: giữ nguyên
+1F4CB 📋; vi: bìa kẹp giấy -> bảng ghi nhớ; en: giữ nguyên
+1F4CC 📌; vi: ghim -> đinh ghim; en: giữ nguyên
+1F4CD 📍; vi: đinh ghim tròn -> đinh ghim hình tròn; en: giữ nguyên
+1F4D1 📑; vi: các tab đánh dấu -> tab dấu trang; en: giữ nguyên
+1F4D3 📓; vi: quyển vở -> sổ ghi chép; en: giữ nguyên
+1F4D4 📔; vi: sổ bìa trang trí -> sổ ghi chép có bìa trang trí; en: giữ nguyên
+1F4D5 📕; vi: sách bìa đỏ -> sách đóng; en: giữ nguyên
+1F4D6 📖; vi: sách mở -> sách đang mở; en: giữ nguyên
+1F4D7 📗; vi: sách xanh lá -> sách màu lục; en: giữ nguyên
+1F4D8 📘; vi: sách xanh dương -> sách màu lam; en: giữ nguyên
+1F4D9 📙; vi: sách cam -> sách màu cam; en: giữ nguyên
+1F4DA 📚; vi: chồng sách -> sách; en: giữ nguyên
+1F4DB 📛; vi: bảng tên -> thẻ tên; en: giữ nguyên
+1F4DC 📜; vi: cuộn giấy -> cuộn sách; en: giữ nguyên
+1F4DD 📝; vi: ghi chú -> sổ ghi nhớ; en: giữ nguyên
+1F4DE 📞; vi: ống nghe điện thoại -> ống nghe điện thoại bàn; en: giữ nguyên
+1F4E1 📡; vi: ăng ten vệ tinh -> ăng-ten vệ tinh; en: giữ nguyên
+1F4E2 📢; vi: loa -> loa phát thanh; en: giữ nguyên
+1F4E3 📣; vi: loa cổ vũ -> loa phóng thanh; en: cheering megaphone -> megaphone
+1F4E6 📦; vi: gói hàng -> gói; en: giữ nguyên
+1F4E7 📧; vi: ký hiệu thư điện tử -> email; en: e-mail symbol -> e-mail
+1F4E8 📨; vi: thư đang đến -> phong bì thư đến; en: giữ nguyên
+1F4E9 📩; vi: phong bì có mũi tên xuống -> phong bì với mũi tên; en: envelope with downwards arrow above -> envelope with arrow
+1F4EA 📪; vi: hộp thư đóng cờ hạ -> hộp thư được đóng với lá cờ nằm ngang; en: giữ nguyên
+1F4EB 📫; vi: hộp thư đóng cờ giương -> hộp thư được đóng với lá cờ đứng; en: giữ nguyên
+1F4EC 📬; vi: hộp thư mở cờ giương -> hộp thư được mở với lá cờ đứng; en: giữ nguyên
+1F4ED 📭; vi: hộp thư mở cờ hạ -> hộp thư được mở với lá cờ nằm ngang; en: giữ nguyên
+1F4EF 📯; vi: kèn bưu điện -> kèn bưu chính; en: giữ nguyên
+1F4F0 📰; vi: tờ báo -> báo; en: giữ nguyên
+1F4F1 📱; vi: điện thoại -> điện thoại di động; en: giữ nguyên
+1F4F2 📲; vi: điện thoại có mũi tên -> điện thoại di động có mũi tên; en: giữ nguyên
+1F4F4 📴; vi: điện thoại tắt -> tắt điện thoại di động; en: giữ nguyên
+1F4F5 📵; vi: cấm điện thoại -> cấm điện thoại di động; en: giữ nguyên
+1F4F6 📶; vi: thanh sóng -> vạch ăng-ten; en: antenna with bars -> antenna bars
+1F4F9 📹; vi: máy quay -> máy quay video; en: giữ nguyên
+1F4FA 📺; vi: ti vi -> tivi; en: giữ nguyên
+1F4FB 📻; vi: đài radio -> radio; en: giữ nguyên
+1F4FF 📿; vi: chuỗi tràng hạt -> tràng hạt; en: giữ nguyên
+1F500 🔀; vi: mũi tên xáo trộn -> nút xáo trộn bài; en: twisted rightwards arrows -> shuffle tracks button
+1F501 🔁; vi: mũi tên lặp lại -> nút lặp lại; en: clockwise rightwards and leftwards open circle arrows -> repeat button
+1F502 🔂; vi: mũi tên lặp lại một bài -> nút lặp lại một lần; en: clockwise rightwards and leftwards open circle arrows with circled one overlay -> repeat single button
+1F503 🔃; vi: mũi tên xoay xuống lên theo chiều kim đồng hồ -> mũi tên thẳng đứng theo chiều kim đồng hồ; en: clockwise downwards and upwards open circle arrows -> clockwise vertical arrows
+1F504 🔄; vi: mũi tên xoay ngược chiều kim đồng hồ -> nút mũi tên ngược chiều kim đồng hồ; en: anticlockwise downwards and upwards open circle arrows -> counterclockwise arrows button
+1F505 🔅; vi: độ sáng thấp -> nút mờ; en: low brightness symbol -> dim button
+1F506 🔆; vi: độ sáng cao -> nút sáng; en: high brightness symbol -> bright button
+1F507 🔇; vi: tắt tiếng -> tắt loa; en: giữ nguyên
+1F508 🔈; vi: loa âm lượng nhỏ -> âm lượng loa thấp; en: giữ nguyên
+1F509 🔉; vi: loa âm lượng vừa -> âm lượng loa trung bình; en: giữ nguyên
+1F50A 🔊; vi: loa to -> âm lượng loa cao; en: giữ nguyên
+1F50D 🔍; vi: kính lúp -> kính phóng đại nghiêng sang trái; en: magnifying glass -> magnifying glass tilted left
+1F50E 🔎; vi: kính lúp nghiêng phải -> kính lúp nghiêng sang phải; en: right-pointing magnifying glass -> magnifying glass tilted right
+1F50F 🔏; vi: ổ khóa với bút mực -> khóa với bút; en: lock with ink pen -> locked with pen
+1F510 🔐; vi: ổ khóa đóng có chìa -> khóa với chìa; en: closed lock with key -> locked with key
+1F514 🔔; vi: chuông -> cái chuông; en: giữ nguyên
+1F515 🔕; vi: tắt chuông -> chuông với dấu gạch chéo; en: giữ nguyên
+1F516 🔖; vi: dấu trang -> đánh dấu trang; en: giữ nguyên
+1F517 🔗; vi: biểu tượng liên kết -> mắt xích; en: link symbol -> link
+1F518 🔘; vi: nút chọn tròn -> nút radio; en: giữ nguyên
+1F519 🔙; vi: mũi tên quay lại -> mũi tên BACK; en: back arrow -> BACK arrow
+1F51A 🔚; vi: nút END -> mũi tên END; en: end arrow -> END arrow
+1F51B 🔛; vi: nút ON -> mũi tên ON!; en: on arrow -> ON! arrow
+1F51C 🔜; vi: nút SOON -> mũi tên SOON; en: soon arrow -> SOON arrow
+1F51D 🔝; vi: nút TOP -> mũi tên TOP; en: top arrow -> TOP arrow
+1F51E 🔞; vi: cấm dưới mười tám tuổi -> cấm người dưới 18 tuổi; en: no one under eighteen symbol -> no one under eighteen
+1F51F 🔟; vi: phím số mười -> mũ phím: 10; en: keycap 10 -> keycap: 10
+1F520 🔠; vi: chữ Latinh hoa -> nhập chữ hoa la tinh; en: giữ nguyên
+1F521 🔡; vi: chữ Latinh thường -> nhập chữ thường la tinh; en: giữ nguyên
+1F522 🔢; vi: các con số -> nhập số; en: giữ nguyên
+1F523 🔣; vi: các ký hiệu -> nhập biểu tượng; en: giữ nguyên
+1F524 🔤; vi: các chữ cái Latinh -> nhập chữ cái la tinh; en: giữ nguyên
+1F526 🔦; vi: giữ nguyên; en: electric torch -> flashlight
+1F528 🔨; vi: cái búa -> búa; en: giữ nguyên
+1F529 🔩; vi: ốc vít -> đai ốc và bu lông; en: giữ nguyên
+1F52A 🔪; vi: dao bếp -> dao làm bếp; en: giữ nguyên
+1F52B 🔫; vi: súng lục -> súng nước; en: pistol -> water pistol
+1F52D 🔭; vi: kính thiên văn -> kính viễn vọng; en: giữ nguyên
+1F52F 🔯; vi: ngôi sao sáu cánh có chấm giữa -> ngôi sao sáu cánh có dấu chấm; en: giữ nguyên
+1F530 🔰; vi: biểu tượng người mới Nhật -> ký hiệu của Nhật cho người mới bắt đầu; en: japanese symbol for beginner -> Japanese symbol for beginner
+1F531 🔱; vi: cây đinh ba -> biểu tượng đinh ba; en: giữ nguyên
+1F532 🔲; vi: nút vuông đen -> nút hình vuông màu đen; en: giữ nguyên
+1F533 🔳; vi: nút vuông trắng -> nút hình vuông màu trắng; en: giữ nguyên
+1F534 🔴; vi: chấm tròn đỏ -> hình tròn màu đỏ; en: giữ nguyên
+1F535 🔵; vi: chấm tròn xanh dương -> hình tròn màu lam; en: giữ nguyên
+1F536 🔶; vi: hình thoi cam lớn -> hình thoi lớn màu cam; en: giữ nguyên
+1F537 🔷; vi: hình thoi xanh lớn -> hình thoi lớn màu lam; en: giữ nguyên
+1F538 🔸; vi: hình thoi cam nhỏ -> hình thoi nhỏ màu cam; en: giữ nguyên
+1F539 🔹; vi: hình thoi xanh nhỏ -> hình thoi nhỏ màu lam; en: giữ nguyên
+1F53A 🔺; vi: tam giác đỏ hướng lên -> tam giác màu đỏ trỏ lên trên; en: up-pointing red triangle -> red triangle pointed up
+1F53B 🔻; vi: tam giác đỏ hướng xuống -> tam giác màu đỏ trỏ xuống dưới; en: down-pointing red triangle -> red triangle pointed down
+1F53C 🔼; vi: tam giác đỏ nhỏ hướng lên -> nút đi lên; en: up-pointing small red triangle -> upwards button
+1F53D 🔽; vi: tam giác đỏ nhỏ hướng xuống -> nút đi xuống; en: down-pointing small red triangle -> downwards button
+1F549 🕉; vi: ký hiệu Om -> om; en: om symbol -> om
+1F54A 🕊; vi: chim bồ câu hòa bình -> bồ câu; en: dove of peace -> dove
+1F54B 🕋; vi: đền Kaaba -> kaaba; en: giữ nguyên
+1F54C 🕌; vi: nhà thờ Hồi giáo -> nhà thờ hồi giáo; en: giữ nguyên
+1F54D 🕍; vi: giáo đường Do Thái -> giáo đường Do thái; en: giữ nguyên
+1F54E 🕎; vi: chân đèn chín nhánh -> cây đèn menorah; en: menorah with nine branches -> menorah
+1F550 🕐; vi: đồng hồ 1 giờ -> một giờ; en: giữ nguyên
+1F551 🕑; vi: đồng hồ 2 giờ -> hai giờ; en: giữ nguyên
+1F552 🕒; vi: đồng hồ 3 giờ -> ba giờ; en: giữ nguyên
+1F553 🕓; vi: đồng hồ 4 giờ -> bốn giờ; en: giữ nguyên
+1F554 🕔; vi: đồng hồ 5 giờ -> năm giờ; en: giữ nguyên
+1F555 🕕; vi: đồng hồ 6 giờ -> sáu giờ; en: giữ nguyên
+1F556 🕖; vi: đồng hồ 7 giờ -> bảy giờ; en: giữ nguyên
+1F557 🕗; vi: đồng hồ 8 giờ -> tám giờ; en: giữ nguyên
+1F558 🕘; vi: đồng hồ 9 giờ -> chín giờ; en: giữ nguyên
+1F559 🕙; vi: đồng hồ 10 giờ -> mười giờ; en: giữ nguyên
+1F55A 🕚; vi: đồng hồ 11 giờ -> mười một giờ; en: giữ nguyên
+1F55B 🕛; vi: đồng hồ 12 giờ -> mười hai giờ; en: giữ nguyên
+1F55C 🕜; vi: đồng hồ 1 giờ rưỡi -> một giờ ba mươi phút; en: giữ nguyên
+1F55D 🕝; vi: đồng hồ 2 giờ rưỡi -> hai giờ ba mươi phút; en: giữ nguyên
+1F55E 🕞; vi: đồng hồ 3 giờ rưỡi -> ba giờ ba mươi phút; en: giữ nguyên
+1F55F 🕟; vi: đồng hồ 4 giờ rưỡi -> bốn giờ ba mươi phút; en: giữ nguyên
+1F560 🕠; vi: đồng hồ 5 giờ rưỡi -> năm giờ ba mươi phút; en: giữ nguyên
+1F561 🕡; vi: đồng hồ 6 giờ rưỡi -> sáu giờ ba mươi phút; en: giữ nguyên
+1F562 🕢; vi: đồng hồ 7 giờ rưỡi -> bảy giờ ba mươi phút; en: giữ nguyên
+1F563 🕣; vi: đồng hồ 8 giờ rưỡi -> tám giờ ba mươi phút; en: giữ nguyên
+1F564 🕤; vi: đồng hồ 9 giờ rưỡi -> chín giờ ba mươi phút; en: giữ nguyên
+1F565 🕥; vi: đồng hồ 10 giờ rưỡi -> mười giờ ba mươi phút; en: giữ nguyên
+1F566 🕦; vi: đồng hồ 11 giờ rưỡi -> mười một giờ ba mươi phút; en: giữ nguyên
+1F567 🕧; vi: đồng hồ 12 giờ rưỡi -> mười hai giờ ba mươi phút; en: giữ nguyên
+1F56F 🕯; vi: ngọn nến -> nến; en: giữ nguyên
+1F570 🕰; vi: đồng hồ để lò sưởi -> đồng hồ để bàn; en: giữ nguyên
+1F573 🕳; vi: cái lỗ -> lỗ; en: giữ nguyên
+1F574 🕴; vi: người mặc vest lơ lửng -> người đàn ông mặc vest đang bay lên; en: giữ nguyên
+1F576 🕶; vi: giữ nguyên; en: dark sunglasses -> sunglasses
+1F577 🕷; vi: con nhện -> nhện; en: giữ nguyên
+1F579 🕹; vi: cần điều khiển trò chơi -> cần điều khiển; en: giữ nguyên
+1F57A 🕺; vi: người đàn ông nhảy múa -> người đàn ông đang khiêu vũ; en: giữ nguyên
+1F587 🖇; vi: hai chiếc kẹp giấy nối nhau -> kẹp giấy được nối; en: giữ nguyên
+1F58A 🖊; vi: bút bi -> bút; en: lower left ballpoint pen -> pen
+1F58B 🖋; vi: giữ nguyên; en: lower left fountain pen -> fountain pen
+1F58C 🖌; vi: cọ vẽ -> cọ vẽ tranh; en: lower left paintbrush -> paintbrush
+1F58D 🖍; vi: giữ nguyên; en: lower left crayon -> crayon
+1F590 🖐; vi: bàn tay xòe -> tay xòe ngón giơ lên; en: giữ nguyên
+1F595 🖕; vi: giữ nguyên; en: reversed hand with middle finger extended -> middle finger
+1F596 🖖; vi: chào kiểu Vulcan -> tay thần lửa; en: raised hand with part between middle and ring fingers -> vulcan salute
+1F5A4 🖤; vi: trái tim đen -> trái tim màu đen; en: giữ nguyên
+1F5B1 🖱; vi: con chuột máy tính -> chuột máy tính; en: three button mouse -> computer mouse
+1F5BC 🖼; vi: khung tranh -> tranh trong khung; en: frame with picture -> framed picture
+1F5C2 🗂; vi: ngăn chia thẻ -> dụng cụ chia chỉ mục thẻ; en: giữ nguyên
+1F5C3 🗃; vi: hộp phiếu hồ sơ -> hộp đựng hồ sơ; en: giữ nguyên
+1F5D1 🗑; vi: thùng rác -> sọt rác; en: giữ nguyên
+1F5D2 🗒; vi: sổ lò xo -> sổ ghi chú gáy xoắn; en: spiral note pad -> spiral notepad
+1F5D3 🗓; vi: lịch lò xo -> lịch gáy xoắn; en: spiral calendar pad -> spiral calendar
+1F5DC 🗜; vi: kẹp nén -> cái kẹp; en: compression -> clamp
+1F5DD 🗝; vi: chìa khóa cổ -> chìa khóa cũ; en: giữ nguyên
+1F5DE 🗞; vi: tờ báo cuộn -> tờ báo được cuộn tròn; en: giữ nguyên
+1F5E1 🗡; vi: con dao găm -> dao găm; en: dagger knife -> dagger
+1F5E3 🗣; vi: giữ nguyên; en: speaking head in silhouette -> speaking head
+1F5E8 🗨; vi: bong bóng thoại bên trái -> bong bóng lời nói trái; en: giữ nguyên
+1F5EF 🗯; vi: bong bóng giận dữ bên phải -> bong bóng góc phải; en: giữ nguyên
+1F5F3 🗳; vi: hòm phiếu bầu -> hòm phiếu với lá phiếu; en: giữ nguyên
+1F5FC 🗼; vi: giữ nguyên; en: tokyo tower -> Tokyo tower
+1F5FD 🗽; vi: tượng Nữ thần Tự do -> Tượng Nữ thần Tự do; en: statue of liberty -> Statue of Liberty
+1F5FE 🗾; vi: hình bản đồ Nhật Bản -> bản đồ Nhật Bản; en: silhouette of japan -> map of Japan
+1F5FF 🗿; vi: tượng đá moai -> tượng moai; en: moyai -> moai
+1F600 😀; vi: mặt cười -> mặt cười toe toét; en: giữ nguyên
+1F601 😁; vi: mặt cười nhe răng -> mặt cười nhe răng và mắt cười; en: beaming face -> beaming face with smiling eyes
+1F602 😂; vi: cười ra nước mắt -> mặt cười với nước mắt vui sướng; en: giữ nguyên
+1F603 😃; vi: mặt cười há miệng -> mặt cười miệng há với mắt to; en: smiling face with open mouth -> grinning face with big eyes
+1F604 😄; vi: mặt cười tươi -> mặt cười miệng há mắt cười; en: giữ nguyên
+1F606 😆; vi: mặt cười nheo mắt -> mặt cười miệng há mắt nhắm chặt; en: laughing face -> grinning squinting face
+1F607 😇; vi: mặt thiên thần -> mặt cười có hào quang; en: giữ nguyên
+1F608 😈; vi: quỷ cười -> mặt cười có sừng; en: giữ nguyên
+1F609 😉; vi: nháy mắt -> mặt nháy mắt; en: giữ nguyên
+1F60A 😊; vi: mặt cười ửng hồng -> mặt cười híp mắt; en: giữ nguyên
+1F60B 😋; vi: ngon miệng -> mặt thưởng thức món ngon; en: giữ nguyên
+1F60C 😌; vi: nhẹ nhõm -> mặt nhẹ nhõm; en: giữ nguyên
+1F60D 😍; vi: mắt trái tim -> mặt cười mắt hình trái tim; en: heart-eyes -> smiling face with heart-eyes
+1F60E 😎; vi: mặt đeo kính râm -> mặt cười đeo kính; en: giữ nguyên
+1F60F 😏; vi: cười nhếch mép -> mặt cười khẩy; en: giữ nguyên
+1F610 😐; vi: mặt không cảm xúc -> mặt trung lập; en: giữ nguyên
+1F612 😒; vi: mặt chán -> mặt buồn; en: giữ nguyên
+1F613 😓; vi: mồ hôi lạnh -> mặt chán nản với mồ hôi; en: giữ nguyên
+1F614 😔; vi: mặt buồn -> mặt trầm ngâm; en: giữ nguyên
+1F615 😕; vi: bối rối -> mặt bối rối; en: giữ nguyên
+1F616 😖; vi: mặt khó chịu -> mặt xấu hổ; en: giữ nguyên
+1F618 😘; vi: hôn gió -> mặt đang hôn gió; en: giữ nguyên
+1F61A 😚; vi: hôn nhắm mắt -> mặt hôn mắt nhắm; en: giữ nguyên
+1F61B 😛; vi: lè lưỡi -> mặt lè lưỡi; en: giữ nguyên
+1F61C 😜; vi: nháy mắt lè lưỡi -> mặt lè lưỡi nháy mắt; en: giữ nguyên
+1F61D 😝; vi: mặt lè lưỡi nhắm chặt mắt -> mặt thè lưỡi mắt nhắm chặt; en: face with stuck-out tongue and tightly-closed eyes -> squinting face with tongue
+1F61E 😞; vi: thất vọng -> mặt thất vọng; en: giữ nguyên
+1F61F 😟; vi: lo lắng -> mặt lo lắng; en: giữ nguyên
+1F620 😠; vi: tức giận -> mặt giận giữ; en: giữ nguyên
+1F621 😡; vi: giận dữ -> mặt hờn dỗi; en: giữ nguyên
+1F622 😢; vi: khóc -> mặt khóc; en: giữ nguyên
+1F623 😣; vi: mặt cố chịu đựng -> mặt kiên nhẫn; en: giữ nguyên
+1F624 😤; vi: hậm hực -> mặt có mũi đang phì hơi; en: giữ nguyên
+1F625 😥; vi: giữ nguyên; en: disappointed but relieved face -> sad but relieved face
+1F626 😦; vi: mặt cau mày há miệng -> mặt cau miệng há; en: giữ nguyên
+1F629 😩; vi: mệt mỏi -> mặt kiệt sức; en: giữ nguyên
+1F62A 😪; vi: buồn ngủ -> mặt buồn ngủ; en: giữ nguyên
+1F62B 😫; vi: kiệt sức -> mặt mệt mỏi; en: giữ nguyên
+1F62C 😬; vi: nhăn mặt -> mặt nhăn nhó; en: giữ nguyên
+1F62D 😭; vi: khóc nức nở -> mặt khóc to; en: giữ nguyên
+1F62E 😮; vi: ngạc nhiên -> mặt có miệng há; en: giữ nguyên
+1F62E-200D-1F4A8 😮‍💨; vi: mặt thở phào -> mặt thở ra; en: giữ nguyên
+1F62F 😯; vi: sửng sốt -> mặt làm thinh; en: giữ nguyên
+1F630 😰; vi: mặt há miệng toát mồ hôi lạnh -> mặt lo lắng và toát mồ hôi; en: face with open mouth and cold sweat -> anxious face with sweat
+1F631 😱; vi: hét lên sợ hãi -> mặt la hét kinh hãi; en: giữ nguyên
+1F632 😲; vi: kinh ngạc -> mặt kinh ngạc; en: giữ nguyên
+1F633 😳; vi: đỏ mặt -> mặt đỏ ửng; en: giữ nguyên
+1F634 😴; vi: đang ngủ -> mặt đang ngủ; en: giữ nguyên
+1F635 😵; vi: choáng váng -> mặt chóng mặt; en: dizzy face -> face with crossed-out eyes
+1F635-200D-1F4AB 😵‍💫; vi: mặt chóng mặt xoay tròn -> mặt có đôi mắt xoắn ốc; en: giữ nguyên
+1F636 😶; vi: không nói gì -> mặt không có miệng; en: giữ nguyên
+1F636-200D-1F32B 😶‍🌫; vi: mặt trong sương mù -> mặt trong đám mây; en: giữ nguyên
+1F637 😷; vi: đeo khẩu trang -> mặt đeo khẩu trang y tế; en: giữ nguyên
+1F638 😸; vi: mặt mèo cười tươi -> mặt mèo cười tươi với hai mắt híp lại; en: grinning cat face with smiling eyes -> grinning cat with smiling eyes
+1F639 😹; vi: mặt mèo cười ra nước mắt -> mặt mèo có nước mắt vui sướng; en: cat face with tears of joy -> cat with tears of joy
+1F63A 😺; vi: mặt mèo cười há miệng -> mặt mèo cười tươi; en: smiling cat face with open mouth -> grinning cat
+1F63B 😻; vi: mặt mèo mắt trái tim -> mặt mèo cười mắt hình trái tim; en: smiling cat face with heart-shaped eyes -> smiling cat with heart-eyes
+1F63C 😼; vi: mặt mèo cười khẩy -> mặt mèo cười gượng; en: cat face with wry smile -> cat with wry smile
+1F63D 😽; vi: mặt mèo hôn -> mặt mèo hôn mắt nhắm; en: kissing cat face with closed eyes -> kissing cat
+1F63E 😾; vi: mặt mèo bĩu môi -> mặt mèo hờn dỗi; en: pouting cat face -> pouting cat
+1F63F 😿; vi: mặt mèo khóc -> mặt mèo đang khóc; en: crying cat face -> crying cat
+1F640 🙀; vi: mặt mèo mệt mỏi -> mặt mèo mệt lử; en: weary cat face -> weary cat
+1F641 🙁; vi: hơi buồn -> mặt hơi cau mày; en: giữ nguyên
+1F642 🙂; vi: mặt cười nhẹ -> mặt cười mỉm; en: giữ nguyên
+1F642-200D-2194 🙂‍↔; vi: mặt lắc đầu -> lắc đầu; en: giữ nguyên
+1F642-200D-2195 🙂‍↕; vi: mặt gật đầu -> gật đầu; en: giữ nguyên
+1F643 🙃; vi: mặt cười lộn ngược -> mặt lộn ngược; en: giữ nguyên
+1F644 🙄; vi: đảo mắt -> mặt có mắt đu đưa; en: giữ nguyên
+1F645 🙅; vi: người ra dấu không -> người ra hiệu phản đối; en: face with no good gesture -> person gesturing NO
+1F646 🙆; vi: người ra dấu đồng ý -> người ra hiệu đồng ý; en: face with ok gesture -> person gesturing OK
+1F647 🙇; vi: người cúi chào -> người đang cúi đầu; en: person bowing deeply -> person bowing
+1F648 🙈; vi: khỉ che mắt -> khỉ không nhìn điều xấu; en: giữ nguyên
+1F649 🙉; vi: khỉ bịt tai -> khỉ không nghe điều xấu; en: giữ nguyên
+1F64A 🙊; vi: khỉ bịt miệng -> khỉ không nói điều xấu; en: giữ nguyên
+1F64B 🙋; vi: người giơ tay -> người giơ cao tay; en: happy person raising one hand -> person raising hand
+1F64C 🙌; vi: giơ hai tay -> hai bàn tay giơ lên; en: giữ nguyên
+1F64D 🙍; vi: người cau mày -> người đang cau mày; en: giữ nguyên
+1F64E 🙎; vi: người bĩu môi -> người đang bĩu môi; en: person with pouting face -> person pouting
+1F682 🚂; vi: đầu máy hơi nước -> đầu máy xe lửa; en: steam locomotive -> locomotive
+1F685 🚅; vi: tàu cao tốc đầu đạn -> tàu viên đạn; en: high-speed train with bullet nose -> bullet train
+1F689 🚉; vi: nhà ga -> ga tàu; en: giữ nguyên
+1F68A 🚊; vi: tàu điện mặt đất -> xe điện; en: giữ nguyên
+1F68B 🚋; vi: toa tàu điện -> tàu điện; en: giữ nguyên
+1F68E 🚎; vi: xe buýt điện -> ô tô điện; en: giữ nguyên
+1F68F 🚏; vi: trạm xe buýt -> điểm dừng xe buýt; en: giữ nguyên
+1F696 🚖; vi: xe taxi đang tới -> taxi đang tới; en: giữ nguyên
+1F699 🚙; vi: xe du lịch -> xe thể thao đa dụng; en: recreational vehicle -> sport utility vehicle
+1F69B 🚛; vi: xe đầu kéo -> đầu kéo rơ-moóc; en: giữ nguyên
+1F69D 🚝; vi: tàu một ray -> đường một ray; en: giữ nguyên
+1F69E 🚞; vi: đường sắt leo núi -> đường ray leo núi; en: giữ nguyên
+1F69F 🚟; vi: đường sắt treo -> đường sắt trên cao; en: giữ nguyên
+1F6A0 🚠; vi: cáp treo lên núi -> cáp treo trên núi; en: giữ nguyên
+1F6A2 🚢; vi: con tàu -> tàu thủy; en: giữ nguyên
+1F6A3 🚣; vi: thuyền chèo -> người chèo thuyền; en: rowboat -> person rowing boat
+1F6A4 🚤; vi: xuồng máy -> xuồng cao tốc; en: giữ nguyên
+1F6A7 🚧; vi: biển báo công trình -> công trường; en: construction sign -> construction
+1F6A8 🚨; vi: đèn xoay xe cảnh sát -> đèn xe cảnh sát; en: police cars revolving light -> police car light
+1F6A9 🚩; vi: cờ tam giác trên cột -> cờ tam giác; en: triangular flag on post -> triangular flag
+1F6AA 🚪; vi: cánh cửa -> cửa; en: giữ nguyên
+1F6AB 🚫; vi: cấm -> bị cấm; en: giữ nguyên
+1F6AC 🚬; vi: điếu thuốc -> thuốc lá; en: smoking symbol -> cigarette
+1F6AD 🚭; vi: giữ nguyên; en: no smoking symbol -> no smoking
+1F6AE 🚮; vi: bỏ rác đúng chỗ -> ký hiệu bỏ rác vào thùng; en: put litter in its place symbol -> litter in bin sign
+1F6AF 🚯; vi: giữ nguyên; en: do not litter symbol -> no littering
+1F6B0 🚰; vi: nước uống được -> nước uống; en: potable water symbol -> potable water
+1F6B1 🚱; vi: giữ nguyên; en: non-potable water symbol -> non-potable water
+1F6B4 🚴; vi: giữ nguyên; en: bicyclist -> person biking
+1F6B5 🚵; vi: người đạp xe leo núi -> người đi xe đạp leo núi; en: mountain bicyclist -> person mountain biking
+1F6B6 🚶; vi: giữ nguyên; en: pedestrian -> person walking
+1F6B8 🚸; vi: trẻ em qua đường -> qua đường cho trẻ em; en: giữ nguyên
+1F6B9 🚹; vi: ký hiệu nhà vệ sinh nam -> nhà vệ sinh nam; en: mens symbol -> men’s room
+1F6BA 🚺; vi: ký hiệu nhà vệ sinh nữ -> nhà vệ sinh nữ; en: womens symbol -> women’s room
+1F6BC 🚼; vi: ký hiệu em bé -> biểu tượng trẻ em; en: giữ nguyên
+1F6BE 🚾; vi: phòng vệ sinh -> WC; en: giữ nguyên
+1F6BF 🚿; vi: vòi sen -> vòi hoa sen; en: giữ nguyên
+1F6C0 🛀; vi: người tắm -> người đang tắm bồn; en: bath -> person taking bath
+1F6C4 🛄; vi: nhận hành lý -> nơi nhận hành lý; en: giữ nguyên
+1F6C5 🛅; vi: gửi hành lý -> hành lý bỏ quên; en: giữ nguyên
+1F6CB 🛋; vi: ghế sofa và đèn -> ghế dài và đèn; en: giữ nguyên
+1F6CC 🛌; vi: người đang nằm ngủ -> người trên giường; en: sleeping accommodation -> person in bed
+1F6CE 🛎; vi: chuông khách sạn -> chuông gọi phục vụ; en: giữ nguyên
+1F6CF 🛏; vi: cái giường -> giường; en: giữ nguyên
+1F6D0 🛐; vi: nơi thờ cúng -> nơi thờ phụng; en: giữ nguyên
+1F6D1 🛑; vi: biển báo dừng -> ký hiệu dừng; en: octagonal sign -> stop sign
+1F6D2 🛒; vi: xe đẩy mua sắm -> xe mua hàng; en: shopping trolley -> shopping cart
+1F6D5 🛕; vi: đền Hindu -> đền hindu; en: giữ nguyên
+1F6DC 🛜; vi: mạng không dây -> không dây; en: giữ nguyên
+1F6DD 🛝; vi: cầu trượt sân chơi -> cầu trượt; en: giữ nguyên
+1F6EB 🛫; vi: máy bay cất cánh -> máy bay khởi hành; en: giữ nguyên
+1F6EC 🛬; vi: máy bay hạ cánh -> máy bay đến nơi; en: airplane arriving -> airplane arrival
+1F6F4 🛴; vi: xe trượt scooter -> xe hẩy; en: scooter -> kick scooter
+1F6F6 🛶; vi: ca nô -> xuồng; en: giữ nguyên
+1F7E0 🟠; vi: vòng tròn cam -> hình tròn màu cam; en: large orange circle -> orange circle
+1F7E1 🟡; vi: vòng tròn vàng -> hình tròn màu vàng; en: large yellow circle -> yellow circle
+1F7E2 🟢; vi: chấm tròn xanh lá -> hình tròn màu xanh lá cây; en: giữ nguyên
+1F7E3 🟣; vi: vòng tròn tím -> hình tròn màu tím; en: large purple circle -> purple circle
+1F7E4 🟤; vi: vòng tròn nâu -> hình tròn màu nâu; en: large brown circle -> brown circle
+1F7E5 🟥; vi: hình vuông đỏ -> hình vuông màu đỏ; en: large red square -> red square
+1F7E6 🟦; vi: hình vuông xanh dương -> hình vuông màu xanh da trời; en: large blue square -> blue square
+1F7E7 🟧; vi: hình vuông cam -> hình vuông màu cam; en: large orange square -> orange square
+1F7E8 🟨; vi: hình vuông vàng -> hình vuông màu vàng; en: large yellow square -> yellow square
+1F7E9 🟩; vi: hình vuông xanh lá -> hình vuông màu xanh lá cây; en: large green square -> green square
+1F7EA 🟪; vi: hình vuông tím -> hình vuông màu tím; en: large purple square -> purple square
+1F7EB 🟫; vi: hình vuông nâu -> hình vuông màu nâu; en: large brown square -> brown square
+1F90C 🤌; vi: các ngón tay chụm lại -> ngón tay khum lại; en: giữ nguyên
+1F90D 🤍; vi: trái tim trắng -> trái tim màu trắng; en: giữ nguyên
+1F90E 🤎; vi: trái tim nâu -> trái tim màu nâu; en: giữ nguyên
+1F90F 🤏; vi: bàn tay chụm nhỏ -> tay chụm; en: giữ nguyên
+1F910 🤐; vi: kéo khóa miệng -> mặt có miệng bị kéo khóa; en: giữ nguyên
+1F911 🤑; vi: mặt ham tiền -> mặt có tiền ở miệng; en: giữ nguyên
+1F912 🤒; vi: ốm -> mặt có miệng ngậm nhiệt kế; en: giữ nguyên
+1F913 🤓; vi: mọt sách -> mặt mọt sách; en: giữ nguyên
+1F914 🤔; vi: đang suy nghĩ -> mặt suy nghĩ; en: giữ nguyên
+1F915 🤕; vi: băng đầu -> mặt đeo băng đầu; en: giữ nguyên
+1F916 🤖; vi: rô bốt -> mặt rô-bốt; en: giữ nguyên
+1F917 🤗; vi: ôm -> mặt ôm; en: hugging face -> smiling face with open hands
+1F918 🤘; vi: rock -> ký hiệu cặp sừng; en: giữ nguyên
+1F919 🤙; vi: gọi cho tôi -> bàn tay gọi cho tôi; en: giữ nguyên
+1F91A 🤚; vi: giơ bàn tay -> mu bàn tay giơ lên; en: giữ nguyên
+1F91B 🤛; vi: nắm đấm hướng trái -> nắm đấm hướng phía trái; en: giữ nguyên
+1F91C 🤜; vi: nắm đấm hướng phải -> nắm đấm hướng sang phải; en: giữ nguyên
+1F91E 🤞; vi: bắt chéo ngón tay -> hai ngón tay bắt chéo; en: giữ nguyên
+1F91F 🤟; vi: yêu bạn -> cử chỉ yêu nhau; en: giữ nguyên
+1F920 🤠; vi: giữ nguyên; en: face with cowboy hat -> cowboy hat face
+1F921 🤡; vi: chú hề -> mặt hề; en: giữ nguyên
+1F922 🤢; vi: buồn nôn -> mặt buồn nôn; en: giữ nguyên
+1F923 🤣; vi: cười lăn lộn -> mặt cười lăn cười bò; en: giữ nguyên
+1F924 🤤; vi: mặt chảy nước dãi -> mặt chảy dãi; en: giữ nguyên
+1F926 🤦; vi: người ôm mặt ngán ngẩm -> người lấy tay che mặt; en: face palm -> person facepalming
+1F928 🤨; vi: mặt nhướn một bên lông mày -> mặt với lông mày rướn lên; en: face with one eyebrow raised -> face with raised eyebrow
+1F929 🤩; vi: mắt ngôi sao -> ngưỡng mộ; en: giữ nguyên
+1F92A 🤪; vi: mặt ngố -> mặt làm trò hề; en: giữ nguyên
+1F92B 🤫; vi: mặt suỵt -> mặt ra dấu suỵt; en: face with finger covering closed lips -> shushing face
+1F92C 🤬; vi: chửi thề -> mặt có các ký hiệu trên miệng; en: giữ nguyên
+1F92D 🤭; vi: mặt cười che miệng -> mặt với tay che miệng; en: smiling face with smiling eyes and hand covering mouth -> face with hand over mouth
+1F92E 🤮; vi: giữ nguyên; en: face with open mouth vomiting -> face vomiting
+1F930 🤰; vi: phụ nữ mang thai -> người phụ nữ có thai; en: giữ nguyên
+1F932 🤲; vi: hai lòng bàn tay ngửa -> hai bàn tay chạm vào nhau; en: giữ nguyên
+1F933 🤳; vi: chụp ảnh tự sướng -> tự sướng; en: giữ nguyên
+1F935 🤵; vi: người mặc lễ phục -> người mặc bộ vest; en: man in tuxedo -> person in tuxedo
+1F936 🤶; vi: bà già Noel -> mẹ giáng sinh; en: giữ nguyên
+1F937 🤷; vi: giữ nguyên; en: shrug -> person shrugging
+1F938 🤸; vi: người lộn nhào -> người nhào lộn; en: person doing cartwheel -> person cartwheeling
+1F939 🤹; vi: giữ nguyên; en: juggling -> person juggling
+1F93A 🤺; vi: giữ nguyên; en: fencer -> person fencing
+1F93C 🤼; vi: các đô vật -> người chơi vật; en: wrestlers -> people wrestling
+1F93D 🤽; vi: bóng nước -> người chơi bóng nước; en: water polo -> person playing water polo
+1F93E 🤾; vi: bóng ném -> người chơi bóng ném; en: handball -> person playing handball
+1F93F 🤿; vi: kính lặn -> mặt nạ lặn; en: giữ nguyên
+1F940 🥀; vi: bông hoa héo -> hoa héo; en: giữ nguyên
+1F941 🥁; vi: trống và dùi -> trống; en: drum with drumsticks -> drum
+1F942 🥂; vi: cụng ly -> chạm cốc; en: giữ nguyên
+1F943 🥃; vi: ly thủy tinh -> ly đáy phẳng; en: giữ nguyên
+1F944 🥄; vi: cái muỗng -> thìa; en: giữ nguyên
+1F945 🥅; vi: lưới khung thành -> khung thành; en: giữ nguyên
+1F947 🥇; vi: giữ nguyên; en: gold medal -> 1st place medal
+1F948 🥈; vi: giữ nguyên; en: second place medal -> 2nd place medal
+1F949 🥉; vi: giữ nguyên; en: third place medal -> 3rd place medal
+1F94A 🥊; vi: găng tay đấm bốc -> găng tay quyền anh; en: giữ nguyên
+1F94B 🥋; vi: võ phục -> đồng phục võ thuật; en: giữ nguyên
+1F94C 🥌; vi: đá curling -> bi đá trên băng; en: giữ nguyên
+1F94D 🥍; vi: gậy và bóng lacrosse -> bóng vợt; en: lacrosse stick and ball -> lacrosse
+1F94F 🥏; vi: đĩa bay thể thao -> đĩa bay trò chơi; en: giữ nguyên
+1F952 🥒; vi: quả dưa chuột -> dưa chuột; en: giữ nguyên
+1F954 🥔; vi: củ khoai tây -> khoai tây; en: giữ nguyên
+1F955 🥕; vi: củ cà rốt -> cà rốt; en: giữ nguyên
+1F956 🥖; vi: bánh mì baguette -> bánh mì que; en: giữ nguyên
+1F958 🥘; vi: chảo thức ăn -> chảo thức ăn nông; en: giữ nguyên
+1F959 🥙; vi: bánh mì nhồi -> bánh mì kẹp thịt; en: giữ nguyên
+1F95A 🥚; vi: quả trứng -> trứng; en: giữ nguyên
+1F95B 🥛; vi: ly sữa -> cốc sữa; en: giữ nguyên
+1F95D 🥝; vi: giữ nguyên; en: kiwifruit -> kiwi fruit
+1F95F 🥟; vi: bánh bao há cảo -> bánh bao; en: giữ nguyên
+1F961 🥡; vi: hộp đồ ăn mang đi -> hộp đựng đồ ăn mang đi; en: giữ nguyên
+1F962 🥢; vi: đôi đũa -> đũa; en: giữ nguyên
+1F963 🥣; vi: bát có thìa -> bát và thìa; en: giữ nguyên
+1F964 🥤; vi: cốc có ống hút -> cốc và ống hút; en: giữ nguyên
+1F965 🥥; vi: quả dừa -> dừa; en: giữ nguyên
+1F966 🥦; vi: bông cải xanh -> xúp lơ xanh; en: giữ nguyên
+1F969 🥩; vi: miếng thịt -> tảng thịt; en: giữ nguyên
+1F96A 🥪; vi: bánh sandwich -> bánh mỳ kẹp; en: giữ nguyên
+1F96B 🥫; vi: đồ hộp -> thực phẩm đóng hộp; en: giữ nguyên
+1F96C 🥬; vi: rau lá xanh -> xanh lá; en: giữ nguyên
+1F96D 🥭; vi: quả xoài -> xoài; en: giữ nguyên
+1F96F 🥯; vi: bánh bagel -> bánh mỳ vòng; en: giữ nguyên
+1F970 🥰; vi: mặt cười với tim -> mặt cười với 3 trái tim; en: giữ nguyên
+1F971 🥱; vi: mặt ngáp -> mặt đang ngáp; en: giữ nguyên
+1F972 🥲; vi: mặt cười có giọt nước mắt -> mặt cười với nước mắt; en: giữ nguyên
+1F973 🥳; vi: mặt đội mũ tiệc -> mặt tiệc tùng; en: face with party horn and party hat -> partying face
+1F974 🥴; vi: giữ nguyên; en: face with uneven eyes and wavy mouth -> woozy face
+1F975 🥵; vi: nóng -> mặt nóng; en: giữ nguyên
+1F976 🥶; vi: lạnh -> mặt lạnh; en: giữ nguyên
+1F978 🥸; vi: mặt cải trang -> mặt trá hình; en: giữ nguyên
+1F979 🥹; vi: mặt cố nén nước mắt -> mặt kìm nén nước mắt; en: giữ nguyên
+1F97A 🥺; vi: mắt cầu xin -> mặt cầu xin; en: giữ nguyên
+1F97B 🥻; vi: áo sari -> xari; en: giữ nguyên
+1F97C 🥼; vi: áo choàng phòng thí nghiệm -> áo phòng thí nghiệm; en: giữ nguyên
+1F97E 🥾; vi: giày đi bộ đường dài -> giày leo núi; en: giữ nguyên
+1F980 🦀; vi: con cua -> cua; en: giữ nguyên
+1F982 🦂; vi: con bọ cạp -> bọ cạp; en: giữ nguyên
+1F983 🦃; vi: con gà tây -> gà tây; en: giữ nguyên
+1F984 🦄; vi: mặt kỳ lân -> kỳ lân; en: unicorn face -> unicorn
+1F985 🦅; vi: chim đại bàng -> đại bàng; en: giữ nguyên
+1F986 🦆; vi: con vịt -> vịt; en: giữ nguyên
+1F987 🦇; vi: con dơi -> dơi; en: giữ nguyên
+1F989 🦉; vi: con cú -> cú; en: giữ nguyên
+1F98A 🦊; vi: mặt cáo -> cáo; en: fox face -> fox
+1F98B 🦋; vi: con bướm -> bướm; en: giữ nguyên
+1F98C 🦌; vi: con hươu -> hươu; en: giữ nguyên
+1F98D 🦍; vi: con khỉ đột -> khỉ đột; en: giữ nguyên
+1F98E 🦎; vi: con thằn lằn -> thằn lằn; en: giữ nguyên
+1F98F 🦏; vi: con tê giác -> tê giác; en: giữ nguyên
+1F990 🦐; vi: con tôm -> tôm; en: giữ nguyên
+1F991 🦑; vi: con mực -> mực ống; en: giữ nguyên
+1F992 🦒; vi: mặt hươu cao cổ -> hươu cao cổ; en: giraffe face -> giraffe
+1F993 🦓; vi: mặt ngựa vằn -> ngựa vằn; en: zebra face -> zebra
+1F994 🦔; vi: con nhím -> nhím; en: giữ nguyên
+1F995 🦕; vi: khủng long cổ dài -> khủng long chân thằn lằn; en: giữ nguyên
+1F996 🦖; vi: giữ nguyên; en: t-rex -> T-Rex
+1F997 🦗; vi: con dế -> dế; en: giữ nguyên
+1F998 🦘; vi: con kangaroo -> chuột túi; en: giữ nguyên
+1F999 🦙; vi: con lạc đà không bướu -> lạc đà không bướu; en: giữ nguyên
+1F99B 🦛; vi: con hà mã -> hà mã; en: giữ nguyên
+1F99D 🦝; vi: con gấu mèo -> gấu trúc; en: giữ nguyên
+1F99E 🦞; vi: con tôm hùm -> tôm hùm; en: giữ nguyên
+1F9A0 🦠; vi: vi khuẩn -> vi trùng; en: giữ nguyên
+1F9A4 🦤; vi: chim dodo -> chim cưu; en: giữ nguyên
+1F9A6 🦦; vi: con rái cá -> rái cá; en: giữ nguyên
+1F9A7 🦧; vi: con đười ươi -> đười ươi; en: giữ nguyên
+1F9A8 🦨; vi: con chồn hôi -> chồn hôi Mỹ; en: giữ nguyên
+1F9A9 🦩; vi: chim hồng hạc -> hồng hạc; en: giữ nguyên
+1F9AA 🦪; vi: con hàu -> hàu; en: giữ nguyên
+1F9AB 🦫; vi: con hải ly -> hải ly; en: giữ nguyên
+1F9AC 🦬; vi: con bò rừng bison -> bò rừng; en: giữ nguyên
+1F9AD 🦭; vi: con hải cẩu -> chó biển; en: giữ nguyên
+1F9AF 🦯; vi: giữ nguyên; en: probing cane -> white cane
+1F9B2 🦲; vi: đầu hói -> hói; en: giữ nguyên
+1F9B3 🦳; vi: tóc bạc -> tóc trắng; en: giữ nguyên
+1F9B4 🦴; vi: khúc xương -> xương; en: giữ nguyên
+1F9B5 🦵; vi: cái chân -> Chân; en: giữ nguyên
+1F9B7 🦷; vi: cái răng -> răng; en: giữ nguyên
+1F9B9 🦹; vi: siêu phản diện -> nhân vật siêu phản diện; en: giữ nguyên
+1F9BA 🦺; vi: áo phản quang -> áo bảo hộ; en: giữ nguyên
+1F9BB 🦻; vi: tai đeo máy trợ thính -> tai đeo thiết bị trợ thính; en: giữ nguyên
+1F9BC 🦼; vi: xe lăn điện -> xe lăn tự động; en: giữ nguyên
+1F9BE 🦾; vi: cánh tay cơ khí -> cánh tay giả; en: giữ nguyên
+1F9BF 🦿; vi: cái chân cơ khí -> chân giả; en: giữ nguyên
+1F9C0 🧀; vi: miếng phô mai -> miếng pho mát; en: giữ nguyên
+1F9C1 🧁; vi: bánh cupcake -> bánh nướng nhỏ; en: giữ nguyên
+1F9C2 🧂; vi: lọ muối -> muối; en: salt shaker -> salt
+1F9C3 🧃; vi: hộp nước giải khát -> hộp đồ uống; en: giữ nguyên
+1F9C4 🧄; vi: củ tỏi -> tỏi; en: giữ nguyên
+1F9C5 🧅; vi: củ hành -> hành; en: giữ nguyên
+1F9C6 🧆; vi: viên falafel -> bánh rán nhân gà; en: giữ nguyên
+1F9C7 🧇; vi: bánh waffle -> bánh quế; en: giữ nguyên
+1F9C9 🧉; vi: trà mate -> trà nhựa ruồi; en: mate drink -> mate
+1F9CA 🧊; vi: giữ nguyên; en: ice cube -> ice
+1F9CC 🧌; vi: quỷ khổng lồ -> người khổng lồ độc ác; en: giữ nguyên
+1F9CD 🧍; vi: người đang đứng -> người đứng; en: standing person -> person standing
+1F9CE 🧎; vi: người đang quỳ -> người quỳ; en: kneeling person -> person kneeling
+1F9D0 🧐; vi: mặt đeo kính một mắt -> mặt với kính một mắt; en: giữ nguyên
+1F9D1 🧑; vi: người lớn -> người; en: giữ nguyên
+1F9D1-200D-1F4BB 🧑‍💻; vi: lập trình viên -> kỹ sư công nghệ; en: giữ nguyên
+1F9D1-200D-1F527 🧑‍🔧; vi: thợ sửa máy -> thợ máy; en: giữ nguyên
+1F9D1-200D-1F9AF 🧑‍🦯; vi: người cầm gậy dò đường -> người với gậy dò đường; en: with white cane -> person with white cane
+1F9D1-200D-1F9BC 🧑‍🦼; vi: người dùng xe lăn điện -> người trên xe lăn điện; en: in motorized wheelchair -> person in motorized wheelchair
+1F9D1-200D-1F9BD 🧑‍🦽; vi: người dùng xe lăn tay -> người trên xe lăn tay; en: in manual wheelchair -> person in manual wheelchair
+1F9D2 🧒; vi: đứa trẻ -> trẻ em; en: giữ nguyên
+1F9D3 🧓; vi: người cao tuổi -> người lớn tuổi; en: older adult -> older person
+1F9D4 🧔; vi: giữ nguyên; en: bearded person -> person: beard
+1F9D5 🧕; vi: người trùm khăn -> người phụ nữ quàng khăn trùm đầu; en: person with headscarf -> woman with headscarf
+1F9D6 🧖; vi: người trong phòng xông hơi -> người ở trong phòng xông hơi; en: giữ nguyên
+1F9D7 🧗; vi: người leo núi -> người đang leo núi; en: giữ nguyên
+1F9D8 🧘; vi: người ngồi thiền -> người ngồi kiết già; en: giữ nguyên
+1F9DA 🧚; vi: tiên nữ -> tiên; en: giữ nguyên
+1F9DD 🧝; vi: yêu tinh -> yêu ma; en: giữ nguyên
+1F9DE 🧞; vi: thần đèn -> thần; en: giữ nguyên
+1F9DF 🧟; vi: xác sống -> xác chết sống lại; en: giữ nguyên
+1F9E0 🧠; vi: bộ não -> não; en: giữ nguyên
+1F9E1 🧡; vi: trái tim cam -> trái tim màu cam; en: giữ nguyên
+1F9E3 🧣; vi: khăn quàng cổ -> khăn quàng; en: giữ nguyên
+1F9E4 🧤; vi: găng tay len -> găng tay; en: giữ nguyên
+1F9E6 🧦; vi: đôi tất -> tất; en: giữ nguyên
+1F9E7 🧧; vi: bao lì xì đỏ -> bao lì xì; en: red gift envelope -> red envelope
+1F9E8 🧨; vi: pháo nổ -> pháo; en: giữ nguyên
+1F9E9 🧩; vi: mảnh ghép hình -> ghép hình; en: jigsaw puzzle piece -> puzzle piece
+1F9EC 🧬; vi: chuỗi xoắn ADN -> adn; en: dna double helix -> dna
+1F9F0 🧰; vi: hộp đồ nghề -> hộp dụng cụ; en: giữ nguyên
+1F9F1 🧱; vi: viên gạch -> gạch; en: giữ nguyên
+1F9F4 🧴; vi: chai kem dưỡng -> chai sữa dưỡng da; en: giữ nguyên
+1F9F5 🧵; vi: cuộn chỉ -> sợi chỉ; en: spool of thread -> thread
+1F9F6 🧶; vi: cuộn len -> sợi; en: ball of yarn -> yarn
+1F9F7 🧷; vi: kim băng -> ghim băng; en: giữ nguyên
+1F9FB 🧻; vi: cuộn giấy vệ sinh -> cuộn giấy; en: giữ nguyên
+1F9FC 🧼; vi: cục xà phòng -> xà phòng; en: bar of soap -> soap
+1F9FD 🧽; vi: miếng bọt biển -> bọt biển; en: giữ nguyên
+1F9FE 🧾; vi: hóa đơn -> biên nhận; en: giữ nguyên
+1F9FF 🧿; vi: bùa mắt xanh -> bùa may mắn nazar; en: giữ nguyên
+1FA70 🩰; vi: giày múa ba lê -> giày múa balê; en: giữ nguyên
+1FA71 🩱; vi: áo bơi một mảnh -> áo tắm một mảnh; en: giữ nguyên
+1FA73 🩳; vi: quần short -> quần soóc; en: giữ nguyên
+1FA75 🩵; vi: trái tim xanh nhạt -> trái tim màu xanh dương nhạt; en: giữ nguyên
+1FA76 🩶; vi: trái tim xám -> trái tim màu xám; en: giữ nguyên
+1FA77 🩷; vi: trái tim hồng -> trái tim màu hồng; en: giữ nguyên
+1FA79 🩹; vi: băng cá nhân -> băng dính; en: giữ nguyên
+1FA7A 🩺; vi: ống nghe y tế -> ống nghe; en: giữ nguyên
+1FA7B 🩻; vi: tia X -> x-quang; en: giữ nguyên
+1FA7C 🩼; vi: cái nạng -> nạng; en: giữ nguyên
+1FA81 🪁; vi: con diều -> diều; en: giữ nguyên
+1FA82 🪂; vi: dù nhảy -> dù; en: giữ nguyên
+1FA83 🪃; vi: boomerang -> bumơrang; en: giữ nguyên
+1FA84 🪄; vi: đũa phép -> gậy thần; en: giữ nguyên
+1FA85 🪅; vi: giữ nguyên; en: pinata -> piñata
+1FA86 🪆; vi: búp bê lồng nhau -> búp bê matryoshka; en: giữ nguyên
+1FA87 🪇; vi: xúc xắc maracas -> maraca; en: giữ nguyên
+1FA88 🪈; vi: cây sáo -> sáo; en: giữ nguyên
+1FA8F 🪏; vi: cái xẻng -> xẻng; en: giữ nguyên
+1FA90 🪐; vi: hành tinh có vành đai -> hành tinh có vành đai bao quanh; en: giữ nguyên
+1FA91 🪑; vi: cái ghế -> ghế; en: giữ nguyên
+1FA93 🪓; vi: cái rìu -> rìu; en: giữ nguyên
+1FA94 🪔; vi: đèn dầu diya -> đèn diya; en: giữ nguyên
+1FA96 🪖; vi: mũ quân đội -> mũ sắt quân đội; en: giữ nguyên
+1FA97 🪗; vi: đàn accordion -> phong cầm; en: giữ nguyên
+1FA99 🪙; vi: đồng xu -> đồng tiền; en: giữ nguyên
+1FA9A 🪚; vi: cưa thợ mộc -> cưa mộc; en: giữ nguyên
+1FA9C 🪜; vi: cái thang -> thang; en: giữ nguyên
+1FA9D 🪝; vi: cái móc -> móc; en: giữ nguyên
+1FA9E 🪞; vi: tấm gương -> gương; en: giữ nguyên
+1FAA0 🪠; vi: cây thông bồn cầu -> dụng cụ thông tắc; en: giữ nguyên
+1FAA1 🪡; vi: kim khâu -> kim may; en: giữ nguyên
+1FAA2 🪢; vi: cái nút thắt -> nút thắt; en: giữ nguyên
+1FAA3 🪣; vi: cái xô -> xô; en: giữ nguyên
+1FAA5 🪥; vi: bàn chải đánh răng -> bàn chải răng; en: giữ nguyên
+1FAA7 🪧; vi: tấm biển giơ tay -> bảng hiệu; en: giữ nguyên
+1FAA8 🪨; vi: tảng đá -> đá; en: giữ nguyên
+1FAA9 🪩; vi: quả cầu disco -> quả cầu gương; en: giữ nguyên
+1FAAA 🪪; vi: thẻ căn cước -> thẻ nhận dạng; en: giữ nguyên
+1FAAC 🪬; vi: bàn tay Hamsa -> hamsa; en: giữ nguyên
+1FAAD 🪭; vi: quạt gấp -> quạt giấy; en: giữ nguyên
+1FAAE 🪮; vi: lược chải tóc -> lược Afro Pick; en: giữ nguyên
+1FAAF 🪯; vi: kiếm Khanda -> biểu tượng khanda; en: giữ nguyên
+1FAB1 🪱; vi: con giun -> giun; en: giữ nguyên
+1FAB2 🪲; vi: con bọ cánh cứng -> bọ cánh cứng; en: giữ nguyên
+1FAB4 🪴; vi: chậu cây -> cây trồng trong chậu; en: giữ nguyên
+1FAB5 🪵; vi: khúc gỗ -> gỗ; en: giữ nguyên
+1FAB6 🪶; vi: chiếc lông vũ -> lông chim; en: giữ nguyên
+1FAB9 🪹; vi: tổ chim trống -> tổ trống rỗng; en: giữ nguyên
+1FABA 🪺; vi: tổ chim có trứng -> tổ có trứng; en: giữ nguyên
+1FABB 🪻; vi: hoa lan dạ hương -> lục bình; en: giữ nguyên
+1FABC 🪼; vi: con sứa -> sứa; en: giữ nguyên
+1FABD 🪽; vi: cái cánh -> cánh; en: giữ nguyên
+1FAC0 🫀; vi: trái tim giải phẫu -> cơ quan tim; en: giữ nguyên
+1FAC1 🫁; vi: lá phổi -> phổi; en: giữ nguyên
+1FAC3 🫃; vi: người đàn ông mang thai -> người đàn ông mang bầu; en: giữ nguyên
+1FAC4 🫄; vi: người mang thai -> người mang bầu; en: giữ nguyên
+1FACE 🫎; vi: con nai sừng tấm -> nai sừng tấm Bắc Mỹ; en: giữ nguyên
+1FAD2 🫒; vi: quả ô liu -> ôliu; en: giữ nguyên
+1FAD3 🫓; vi: bánh mì dẹt -> bánh mỳ cắt lát; en: giữ nguyên
+1FAD5 🫕; vi: nồi fondue -> lẩu pho mai; en: giữ nguyên
+1FAD7 🫗; vi: rót chất lỏng -> đổ chất lỏng; en: giữ nguyên
+1FAD9 🫙; vi: cái lọ -> bình đựng; en: giữ nguyên
+1FADB 🫛; vi: vỏ đậu Hà Lan -> đậu Hà Lan; en: giữ nguyên
+1FADC 🫜; vi: củ rễ -> rau củ; en: giữ nguyên
+1FADF 🫟; vi: vệt bắn tung tóe -> bắn tung tóe; en: giữ nguyên
+1FAE1 🫡; vi: mặt chào quân đội -> mặt chào; en: giữ nguyên
+1FAE2 🫢; vi: mặt mở to mắt che miệng -> mặt với cặp mắt mở to và tay che miệng; en: giữ nguyên
+1FAE3 🫣; vi: mặt lén nhìn -> mặt hé mắt nhìn trộm; en: giữ nguyên
+1FAE4 🫤; vi: mặt miệng méo -> mặt có miệng xiên; en: giữ nguyên
+1FAE5 🫥; vi: mặt nét đứt -> mặt có đường viền chấm chấm; en: giữ nguyên
+1FAE7 🫧; vi: bong bóng xà phòng -> bong bóng; en: giữ nguyên
+1FAE8 🫨; vi: mặt rung lắc -> mặt lắc; en: giữ nguyên
+1FAE9 🫩; vi: mặt có quầng thâm mắt -> mặt có túi mắt; en: giữ nguyên
+1FAF0 🫰; vi: bàn tay chéo ngón trỏ và ngón cái -> bàn tay với ngón trỏ và ngón cái bắt chéo; en: giữ nguyên
+1FAF1 🫱; vi: bàn tay hướng phải -> bàn tay hướng sang bên phải; en: giữ nguyên
+1FAF2 🫲; vi: bàn tay hướng trái -> bàn tay hướng sang bên trái; en: giữ nguyên
+1FAF3 🫳; vi: bàn tay úp xuống -> bàn tay có lòng bàn tay hướng xuống; en: giữ nguyên
+1FAF4 🫴; vi: bàn tay ngửa lên -> bàn tay có lòng bàn tay hướng lên; en: giữ nguyên
+1FAF6 🫶; vi: hai tay hình trái tim -> hai bàn tay tạo hình trái tim; en: giữ nguyên
+T:gbeng ; vi: cờ nước Anh -> cờ: Anh Quốc; en: flag of England -> flag: England
+T:gbsct ; vi: cờ Scotland -> cờ: Scotland; en: flag of Scotland -> flag: Scotland
+T:gbwls ; vi: cờ xứ Wales -> cờ: Xứ Wales; en: flag of Wales -> flag: Wales
+
+C. GIỮ TÊN TAY (CLDR không có khóa này): 40 mục, theo thứ tự của gói
+2605 ★; vi: ngôi sao đặc; en: solid star
+2606 ☆; vi: ngôi sao rỗng; en: hollow star
+2610 ☐; vi: ô vuông trống; en: empty checkbox
+2612 ☒; vi: ô vuông có dấu x; en: checkbox with x
+2713 ✓; vi: dấu tích; en: check mark
+2717 ✗; vi: dấu x chéo; en: ballot x
+2718 ✘; vi: dấu x chéo đậm; en: heavy ballot x
+2726 ✦; vi: ngôi sao bốn cánh đặc; en: black four pointed star
+2727 ✧; vi: ngôi sao bốn cánh rỗng; en: white four pointed star
+279C ➜; vi: mũi tên đậm hướng phải; en: heavy rightwards arrow
+27A4 ➤; vi: mũi tên nhọn hướng phải; en: rightwards arrowhead
+1F1E6 🇦; vi: chữ cái A của cờ; en: regional indicator A
+1F1E7 🇧; vi: chữ cái B của cờ; en: regional indicator B
+1F1E8 🇨; vi: chữ cái C của cờ; en: regional indicator C
+1F1E9 🇩; vi: chữ cái D của cờ; en: regional indicator D
+1F1EA 🇪; vi: chữ cái E của cờ; en: regional indicator E
+1F1EB 🇫; vi: chữ cái F của cờ; en: regional indicator F
+1F1EC 🇬; vi: chữ cái G của cờ; en: regional indicator G
+1F1ED 🇭; vi: chữ cái H của cờ; en: regional indicator H
+1F1EE 🇮; vi: chữ cái I của cờ; en: regional indicator I
+1F1EF 🇯; vi: chữ cái J của cờ; en: regional indicator J
+1F1F0 🇰; vi: chữ cái K của cờ; en: regional indicator K
+1F1F1 🇱; vi: chữ cái L của cờ; en: regional indicator L
+1F1F2 🇲; vi: chữ cái M của cờ; en: regional indicator M
+1F1F3 🇳; vi: chữ cái N của cờ; en: regional indicator N
+1F1F4 🇴; vi: chữ cái O của cờ; en: regional indicator O
+1F1F5 🇵; vi: chữ cái P của cờ; en: regional indicator P
+1F1F6 🇶; vi: chữ cái Q của cờ; en: regional indicator Q
+1F1F7 🇷; vi: chữ cái R của cờ; en: regional indicator R
+1F1F8 🇸; vi: chữ cái S của cờ; en: regional indicator S
+1F1F9 🇹; vi: chữ cái T của cờ; en: regional indicator T
+1F1FA 🇺; vi: chữ cái U của cờ; en: regional indicator U
+1F1FA-1F1F8 🇺🇸; vi: cờ Mỹ; en: flag: United States
+1F1FB 🇻; vi: chữ cái V của cờ; en: regional indicator V
+1F1FB-1F1F3 🇻🇳; vi: cờ Việt Nam; en: flag: Vietnam
+1F1FC 🇼; vi: chữ cái W của cờ; en: regional indicator W
+1F1FD 🇽; vi: chữ cái X của cờ; en: regional indicator X
+1F1FE 🇾; vi: chữ cái Y của cờ; en: regional indicator Y
+1F1FF 🇿; vi: chữ cái Z của cờ; en: regional indicator Z
+1F9D1-200D-2764-200D-1F9D1 🧑‍❤‍🧑; vi: cặp đôi với trái tim; en: couple with heart
+
+D. CHUỖI CHỈ CÓ DẠNG NHIỀU MÀU DA, KHÔNG THÊM: 12 mục
+1FAF1-200D-1FAF2 🫱‍🫲; Emoji 14.0; handshake: light skin tone, medium-light skin tone
+1F9D1-200D-1F430-200D-1F9D1 🧑‍🐰‍🧑; Emoji 17.0; people with bunny ears: light skin tone, medium-light skin tone
+1F468-200D-1F430-200D-1F468 👨‍🐰‍👨; Emoji 17.0; men with bunny ears: light skin tone, medium-light skin tone
+1F469-200D-1F430-200D-1F469 👩‍🐰‍👩; Emoji 17.0; women with bunny ears: light skin tone, medium-light skin tone
+1F9D1-200D-1FAEF-200D-1F9D1 🧑‍🫯‍🧑; Emoji 17.0; people wrestling: light skin tone, medium-light skin tone
+1F468-200D-1FAEF-200D-1F468 👨‍🫯‍👨; Emoji 17.0; men wrestling: light skin tone, medium-light skin tone
+1F469-200D-1FAEF-200D-1F469 👩‍🫯‍👩; Emoji 17.0; women wrestling: light skin tone, medium-light skin tone
+1F469-200D-1F91D-200D-1F469 👩‍🤝‍👩; Emoji 12.1; women holding hands: light skin tone, medium-light skin tone
+1F469-200D-1F91D-200D-1F468 👩‍🤝‍👨; Emoji 12.0; woman and man holding hands: light skin tone, medium-light skin tone
+1F468-200D-1F91D-200D-1F468 👨‍🤝‍👨; Emoji 12.1; men holding hands: light skin tone, medium-light skin tone
+1F9D1-200D-2764-200D-1F48B-200D-1F9D1 🧑‍❤‍💋‍🧑; Emoji 13.1; kiss: person, person, light skin tone, medium-light skin tone
+1F9D1-200D-2764-200D-1F9D1 🧑‍❤‍🧑; Emoji 13.1; couple with heart: person, person, light skin tone, medium-light skin tone

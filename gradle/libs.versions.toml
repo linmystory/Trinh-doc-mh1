@@ -1,0 +1,49 @@
+# Version catalog: nguồn duy nhất cho phiên bản phụ thuộc/plugin (cập nhật 12/2026).
+# LƯU Ý ĐẶT TÊN ALIAS: mỗi phân đoạn (tách bởi - _ .) thành một đoạn trong libs.xxx.yyy ở file *.gradle.kts, nên KHÔNG được trùng từ khóa cứng của
+# Kotlin (object, class, in, is, fun, val, var, when, ...). Ví dụ "mlkit-object-detection" → libs.mlkit.object.detection làm CI hỏng với lỗi
+# "The expression cannot be a selector". VersionCatalogTest chặn lỗi này ngay ở unit test.
+[versions]
+agp = "9.5.3"                 # AGP 9.x: Kotlin tích hợp sẵn (built-in Kotlin); 9.5 cần Gradle >= 9.6, JDK >= 17, hỗ trợ tối đa API 37 (37.1 là bản nhỏ của API 37, cú pháp compileSdk có minorApiLevel từ AGP 8.13). 9.5.3 là bản vá mới nhất của nhánh 9.5; 9.6.0 mới chỉ có bản xem trước (alpha) nên chưa dùng. Hoàn tác: "9.5.2"
+kotlin = "2.5.0"              # Kotlin 2.5.0 (ổn định 02/12/2026). Plugin Compose compiler dùng chung số phiên bản này (Compose compiler phát hành cùng Kotlin và luôn tương thích Kotlin cùng phiên bản); vì plugin khai báo ở build.gradle.kts gốc nên Gradle tự căn Kotlin Gradle plugin của AGP 9 (mặc định 2.2.10) lên đúng số này theo tài liệu Android "Migrate to built-in Kotlin". Đã biên dịch thật phần mã chạy được ngoại tuyến bằng trình biên dịch 2.5.0 (0 lỗi, 1518 bài kiểm thử đạt); phần Compose/camera/ML Kit chỉ CI kiểm được. Bảng tương thích JetBrains mới thử AGP tới 9.4.1 và bảng R8 của Android chưa có dòng Kotlin 2.5. Hoàn tác: "2.4.21"
+composeBom = "2026.12.00"     # BOM mới nhất trong danh sách chính thức (12/2026); nhóm ui/foundation/runtime ổn định mới nhất là 1.13.1 (02/12/2026), Material3 ổn định mới nhất là 1.5.0 (ánh xạ BOM→thư viện chưa xác minh trực tiếp). Đòi Kotlin >= 2.2 và compileSdk 37.1 (khai báo ở app/build.gradle.kts). Hoàn tác: 2026.11.01 (Compose 1.13.0 + Material3 1.5.0), xa hơn nữa 2026.09.00 kèm compileSdk = 37
+coreKtx = "1.19.1"
+activityCompose = "1.13.0"
+lifecycle = "2.11.1"
+coroutines = "1.11.0"
+junit = "4.13.2"
+mlkitTextRecognition = "16.0.1"  # bản gói sẵn mô hình Latin (ổn định, cập nhật gần nhất 08/2024)
+mlkitTextRecognitionChinese = "16.0.1" # mô hình Trung gói sẵn (~4 MB mỗi kiến trúc theo tài liệu ML Kit)
+mlkitImageLabeling = "17.0.9"     # bản gói sẵn mô hình 400 nhãn
+mlkitObjectDetection = "17.0.2"   # bản gói sẵn mô hình phát hiện vật thể (chỉ lấy vị trí; tên vật thể do bộ gán nhãn quyết định)
+mlkitTranslate = "17.0.3"       # dịch trên máy (tài liệu ML Kit Translation, đã tra ở v2.36.0); mô hình ngôn ngữ ~30 MB mỗi ngôn ngữ KHÔNG nằm trong APK: tải một lần khi người dùng bật dịch/bấm tải gói
+mlkitLanguageId = "17.0.6"      # nhận diện ngôn ngữ, bản GÓI SẴN mô hình (~900 KB) thay vì bản play-services-mlkit-language-id (tải mô hình qua Google Play services)
+mlkitBarcodeScanning = "17.3.0" # bản gói sẵn (liên kết tĩnh, ~2,4 MB) theo developers.google.com/ml-kit/vision/barcode-scanning/android; KHÔNG dùng bản play-services-mlkit-barcode-scanning (tải mô hình qua Google Play services)
+camerax = "1.7.0"                 # bản ổn định 18/11/2026 (developer.android.com/jetpack/androidx/releases/camera)
+orgJson = "20261213"          # org.json thật cho unit test (android.jar chỉ có stub) — bản 13/12/2026, chỉ dùng cho kiểm thử (dự án chỉ dùng JSONObject, JSONArray, JSONException); hoàn tác: "20260814"
+
+[libraries]
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+androidx-compose-ui = { module = "androidx.compose.ui:ui" }
+androidx-compose-foundation = { module = "androidx.compose.foundation:foundation" }
+androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+junit = { module = "junit:junit", version.ref = "junit" }
+mlkit-text-recognition = { module = "com.google.mlkit:text-recognition", version.ref = "mlkitTextRecognition" }
+mlkit-text-recognition-chinese = { module = "com.google.mlkit:text-recognition-chinese", version.ref = "mlkitTextRecognitionChinese" }
+mlkit-image-labeling = { module = "com.google.mlkit:image-labeling", version.ref = "mlkitImageLabeling" }
+mlkit-objectdetection = { module = "com.google.mlkit:object-detection", version.ref = "mlkitObjectDetection" }
+mlkit-barcode-scanning = { module = "com.google.mlkit:barcode-scanning", version.ref = "mlkitBarcodeScanning" }
+mlkit-translate = { module = "com.google.mlkit:translate", version.ref = "mlkitTranslate" }
+mlkit-language-id = { module = "com.google.mlkit:language-id", version.ref = "mlkitLanguageId" }
+androidx-camera-core = { module = "androidx.camera:camera-core", version.ref = "camerax" }
+androidx-camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camerax" }
+androidx-camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camerax" }
+androidx-camera-view = { module = "androidx.camera:camera-view", version.ref = "camerax" }
+org-json = { module = "org.json:json", version.ref = "orgJson" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

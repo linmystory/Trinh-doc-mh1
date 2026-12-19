@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- Gợi ý chính tả/định dạng của chuỗi sinh tự động từ tools/i18n: không ảnh hưởng người dùng. -->
+    <issue id="TypographyDashes" severity="ignore" />
+    <issue id="TypographyEllipsis" severity="ignore" />
+    <issue id="PluralsCandidate" severity="ignore" />
+    <!-- Các mục dưới đây đã được xem xét và KHÔNG áp dụng cho dự án này (minSdk 35); tắt để báo cáo lint chỉ còn dấu hiệu thật. -->
+    <!-- ExifInterface: lint nêu lỗi bảo mật của android.media.ExifInterface nằm ở "các bản Android cũ"; ứng dụng chỉ chạy trên Android 15 trở lên (minSdk 35).
+         Chưa xác minh bản Android nào đã sửa, nên đây là suy ra từ lời lint. -->
+    <issue id="ExifInterface" severity="ignore" />
+    <!-- UseSwitchCompatOrMaterialCode: Switch của hệ thống là đủ ở API 35; không kéo thêm AppCompat/Material chỉ vì công tắc. -->
+    <issue id="UseSwitchCompatOrMaterialCode" severity="ignore" />
+    <!-- UseKtx: gợi ý phong cách (SharedPreferences.edit {}, Bitmap.scale, createBitmap); mã hiện tại đúng, đổi hàng loạt không có lợi cho người dùng. -->
+    <issue id="UseKtx" severity="ignore" />
+    <!-- OldTargetApi: targetSdk 36 được giữ có chủ ý (xem README) nên bỏ cảnh báo nhắc nâng. -->
+    <issue id="OldTargetApi" severity="ignore" />
+</lint>

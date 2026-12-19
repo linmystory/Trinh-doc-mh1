@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ứng dụng chỉ được nói chuyện mạng với đúng ba máy chủ AI đám mây (và chỉ khi người dùng tự bật tính năng, xem camera/CloudClient.kt).
+
+    Cách chặn: Network Security Config không có "danh sách cấm", nên:
+    - base-config (mọi máy chủ KHÁC) chỉ tin một chứng chỉ gốc vô dụng trong res/raw (tự ký, khóa riêng đã hủy, không ai dùng được), nên mọi kết nối HTTPS
+      tới máy chủ khác đều thất bại ở bước xác minh chứng chỉ: kể cả mã của thư viện đi kèm (ví dụ gửi số liệu của ML Kit) chạy trong tiến trình này;
+    - mỗi domain-config bên dưới mới tin các CA của hệ thống, cho đúng một máy chủ, không áp dụng cho tên miền con.
+    Không cho phép HTTP không mã hóa ở bất cứ đâu, và không có debug-overrides (bản gỡ lỗi cũng không tin CA do người dùng cài).
+
+    Danh sách máy chủ PHẢI khớp CloudProvider.hosts cộng với danh sách tải gói ngôn ngữ ghi trong NetworkSecurityConfigTest (bài kiểm thử đó buộc điều này).
+
+    Ngoại lệ thứ tư (dl.google.com): gói ngôn ngữ dịch của ML Kit (khoảng 30 MB mỗi ngôn ngữ) tải từ máy chủ tải xuống của Google, chỉ khi người dùng bật
+    "dịch tự động" hoặc bấm tải gói. Văn bản cần dịch KHÔNG bao giờ gửi tới đây (dịch chạy trên máy). CHƯA XÁC MINH máy chủ nào ML Kit thật sự dùng và việc tải có đi
+    qua DownloadManager của hệ thống hay không (khi đó mục này không có tác dụng vì quy tắc của ứng dụng không áp dụng cho DownloadManager); mục này chỉ để phòng
+    trường hợp việc tải chạy trong tiến trình ứng dụng. Nếu việc tải gói báo lỗi trên máy thật, bật nhật ký chẩn đoán (thẻ TRANSLATE) để biết nguyên nhân.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="@raw/nsc_no_trust_anchor" />
+        </trust-anchors>
+    </base-config>
+
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">generativelanguage.googleapis.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">api.anthropic.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">api.openai.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">dl.google.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

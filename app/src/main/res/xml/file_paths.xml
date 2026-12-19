@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FileProvider chỉ phục vụ thư mục ảnh chụp tạm để chia sẻ (camera/ImageShare.kt); thư mục phải trùng ShareFiles.DIR. -->
+<paths>
+    <cache-path name="camera_share" path="camera_share/" />
+</paths>
