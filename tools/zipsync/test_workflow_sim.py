@@ -134,7 +134,8 @@ class Sandbox:
         if many is not None:
             env["CHO_PHEP_XOA_NHIEU"] = many
         env.update(extra_env or {})
-        base = {k: v for k, v in os.environ.items() if k not in ("XOA_TEP_DU", "CHO_PHEP_XOA_NHIEU")}
+        # EVENT_NAME cũng bị gỡ khỏi môi trường máy chủ để mỗi bài kiểm thử tự quyết định có phải lượt chạy do "push" hay không.
+        base = {k: v for k, v in os.environ.items() if k not in ("XOA_TEP_DU", "CHO_PHEP_XOA_NHIEU", "EVENT_NAME")}
         base.update(GIT_ENV)
         base.update(env)
         res = subprocess.run(["bash", "-e", script_path], cwd=work, env=base,
@@ -188,7 +189,9 @@ class WorkflowFileTest(unittest.TestCase):
 
     def test_structure(self):
         on = WORKFLOW.get("on", WORKFLOW.get(True))
-        self.assertEqual(set(on), {"workflow_dispatch"})
+        self.assertEqual(set(on), {"push", "workflow_dispatch"})
+        # Tự chạy khi đẩy lên main/master có đụng tới tệp .zip ở thư mục gốc (mẫu `*` không khớp dấu `/`, nên zip nằm trong thư mục con không kích hoạt).
+        self.assertEqual(on["push"], {"branches": ["main", "master"], "paths": ["*.zip"]})
         inputs = on["workflow_dispatch"]["inputs"]
         self.assertEqual(inputs["xoa_tep_du"]["default"], True)
         self.assertEqual(inputs["xoa_tep_du"]["type"], "boolean")
@@ -200,10 +203,13 @@ class WorkflowFileTest(unittest.TestCase):
         self.assertEqual(job["runs-on"], "ubuntu-latest")
         self.assertEqual(job["timeout-minutes"], 10)
         self.assertEqual(job["steps"][0]["uses"], "actions/checkout@v7")
+        # Lấy đầu nhánh tại lúc chạy (không phải commit đã gây ra lượt chạy), để lượt xếp hàng chờ không đẩy từ một nhánh đã cũ.
+        self.assertEqual(job["steps"][0]["with"], {"ref": "${{ github.ref }}"})
 
     def test_inputs_reach_the_script_only_through_env(self):
         self.assertEqual(STEP["env"], {"XOA_TEP_DU": "${{ inputs.xoa_tep_du }}",
-                                       "CHO_PHEP_XOA_NHIEU": "${{ inputs.cho_phep_xoa_nhieu }}"})
+                                       "CHO_PHEP_XOA_NHIEU": "${{ inputs.cho_phep_xoa_nhieu }}",
+                                       "EVENT_NAME": "${{ github.event_name }}"})
         self.assertNotIn("${{", RUN_SCRIPT, "không chèn biểu thức Actions vào mã lệnh (chống chèn lệnh)")
         self.assertNotIn("github.event", RUN_SCRIPT)
 
@@ -236,12 +242,13 @@ class WorkflowSimTest(unittest.TestCase):
         self.addCleanup(self._tmp.cleanup)
         self.tmp = self._tmp.name
 
-    def sandbox(self, extra_initial=None):
+    def sandbox(self, extra_initial=None, where=None):
+        """`where`: thư mục riêng cho kho giả lập, khi một bài kiểm thử cần hai kho cùng lúc."""
         initial = dict(MARKERS)
         initial.update(WORKFLOW_FILES)
         initial.update({"app/old.kt": b"old", "keep.txt": b"old keep", "gradlew": b"#!/bin/sh\n"})
         initial.update(extra_initial or {})
-        return Sandbox(self.tmp, initial)
+        return Sandbox(where or self.tmp, initial)
 
     @staticmethod
     def full_zip(extra=None, drop=()):
@@ -423,6 +430,91 @@ class WorkflowSimTest(unittest.TestCase):
         self.assertNotEqual(r.rc, 0)
         self.assertIn("hiện có 0", r.out)
         self.assertEqual(sb.head(), before)
+
+    # ------------------------------------------------------------------ tự chạy khi đẩy zip lên (sự kiện push)
+    # Trên GitHub, lượt chạy do push có hai ô nhập là chuỗi rỗng (ngữ cảnh `inputs` không có giá trị) và EVENT_NAME=push.
+    def run_as_push(self, sb):
+        return sb.run_workflow(xoa="", many="", extra_env={"EVENT_NAME": "push"})
+
+    def test_push_run_with_no_zip_exits_quietly_without_pushing(self):
+        sb = self.sandbox()
+        before, files = sb.head(), sb.files()
+        r = self.run_as_push(sb)
+        self.assertEqual(r.rc, 0, r.out)
+        self.assertIn("::notice::Không có tệp .zip nào ở thư mục gốc", r.out)
+        self.assertNotIn("::error::", r.out)
+        self.assertEqual(sb.head(), before)
+        self.assertEqual(sb.files(), files)
+
+    def test_push_run_after_the_zip_was_deleted_exits_quietly(self):
+        # Người dùng tải zip lên rồi xóa nó trên giao diện web: lần đẩy chỉ xóa zip cũng có thể gây ra một lượt chạy, và lượt đó phải êm.
+        sb = self.sandbox()
+        sb.upload_zip("proj.zip", self.full_zip())
+        sh(["git", "rm", "-q", "proj.zip"], cwd=sb.seed)
+        sb._commit_push(sb.seed, "Delete proj.zip", who="Linmy")
+        before = sb.head()
+        r = self.run_as_push(sb)
+        self.assertEqual(r.rc, 0, r.out)
+        self.assertEqual(sb.head(), before)
+        self.assertIn("app/old.kt", sb.files())  # không giải nén gì nên cũng không xóa gì
+
+    def test_no_zip_still_fails_unless_the_event_is_exactly_push(self):
+        # Chỉ đúng "push" mới được thoát êm; chạy tay mà không có zip là lỗi cần báo cho người vừa bấm.
+        for event in ("workflow_dispatch", "", "Push", "pull_request", "schedule"):
+            with self.subTest(event=event):
+                sb = self.sandbox(where=tempfile.mkdtemp(dir=self.tmp))
+                before = sb.head()
+                r = sb.run_workflow(extra_env={"EVENT_NAME": event})
+                self.assertNotEqual(r.rc, 0)
+                self.assertIn("hiện có 0", r.out)
+                self.assertEqual(sb.head(), before)
+
+    def test_push_run_gives_the_same_result_as_a_default_manual_run(self):
+        # Cùng kho, cùng zip: lượt chạy do push (ô nhập rỗng) phải cho đúng kết quả của lượt chạy tay với các ô mặc định.
+        manual = self.sandbox(where=tempfile.mkdtemp(dir=self.tmp))
+        auto = self.sandbox(where=tempfile.mkdtemp(dir=self.tmp))
+        for sb in (manual, auto):
+            sb.upload_zip("proj.zip", self.full_zip())
+        rm = manual.run_workflow(xoa="true", many="false")
+        ra = self.run_as_push(auto)
+        self.assertEqual(rm.rc, 0, rm.out)
+        self.assertEqual(ra.rc, 0, ra.out)
+        self.assertNotIn("app/old.kt", auto.files())  # mặc định vẫn đồng bộ xóa tệp dư
+        self.assertEqual(auto.tree(), manual.tree())  # cùng danh sách tệp, cùng chế độ, cùng nội dung (sha)
+        self.assertEqual(auto.message(), manual.message())
+
+    def test_push_run_keeps_the_delete_safety_limit(self):
+        # Zip một phần (thiếu tệp đặc trưng) khi chạy tự động vẫn KHÔNG được xóa gì: chỉ ghi đè.
+        sb = self.sandbox()
+        sb.upload_zip("partial.zip", {"app/build.gradle.kts": b"// app build", "only.txt": b"x"})
+        r = self.run_as_push(sb)
+        self.assertEqual(r.rc, 0, r.out)
+        files = sb.files()
+        self.assertIn("app/old.kt", files)
+        self.assertIn("only.txt", files)
+        self.assertNotIn("partial.zip", files)
+        self.assertIn("khong xoa tep du", sb.message().splitlines()[0])
+
+    def test_push_run_with_two_zips_fails_without_pushing(self):
+        sb = self.sandbox()
+        sb.upload_zip("a.zip", self.full_zip())
+        sb.upload_zip("b.zip", self.full_zip())
+        before = sb.head()
+        r = self.run_as_push(sb)
+        self.assertNotEqual(r.rc, 0)
+        self.assertIn("::error::Cần đúng 1 tệp .zip ở thư mục gốc, hiện có 2", r.out)
+        self.assertEqual(sb.head(), before)
+
+    def test_second_push_run_after_extraction_is_a_harmless_noop(self):
+        # Lưới an toàn chống vòng lặp: kể cả khi commit của bot có kích hoạt thêm một lượt push, lượt đó thấy không còn zip và thoát êm.
+        sb = self.sandbox()
+        sb.upload_zip("proj.zip", self.full_zip())
+        first = self.run_as_push(sb)
+        self.assertEqual(first.rc, 0, first.out)
+        after_first = sb.head()
+        second = self.run_as_push(sb)
+        self.assertEqual(second.rc, 0, second.out)
+        self.assertEqual(sb.head(), after_first)
 
     def test_corrupt_zip_fails_without_pushing(self):
         sb = self.sandbox()

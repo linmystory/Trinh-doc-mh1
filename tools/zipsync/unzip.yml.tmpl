@@ -1,11 +1,18 @@
-# unzip.yml, phiên bản 2 (2026-12-02): thêm đồng bộ xóa tệp dư (có rào chắn an toàn).
+# unzip.yml, phiên bản 3 (2026-12-20): tự chạy khi tải tệp .zip lên thư mục gốc. Phiên bản 2 (2026-12-02): đồng bộ xóa tệp dư (có rào chắn an toàn).
 name: Giải nén zip
 
-# Cách dùng: tải đúng 1 tệp .zip lên thư mục gốc của kho, rồi vào Actions > "Giải nén zip" > Run workflow.
-# Giữ nguyên các ô mặc định là đủ. Kết quả ghi ngay ở tiêu đề commit "Giai nen du an ...":
+# Cách dùng: tải đúng 1 tệp .zip lên thư mục gốc của kho (nhánh main hoặc master). Workflow TỰ chạy ngay sau đó, không cần bấm gì.
+# Muốn chạy tay (ví dụ bỏ chọn xóa tệp dư): Actions > "Giải nén zip" > Run workflow. Giữ nguyên các ô mặc định là đủ.
+# Kết quả ghi ngay ở tiêu đề commit "Giai nen du an ...":
 #   - "(xoa N tep du)": đã xóa N tệp có trong kho nhưng không có trong zip (thân commit liệt kê tên).
 #   - "(khong xoa tep du: ...)": zip thiếu tệp đặc trưng hoặc vượt giới hạn an toàn nên KHÔNG xóa gì, chỉ ghi đè.
 on:
+  # Tự chạy khi một lần đẩy lên main/master có đụng tới tệp .zip (tải zip lên, hoặc xóa zip). Lần đẩy chỉ xóa zip thì lượt chạy thấy không còn zip
+  # nào ở thư mục gốc và kết thúc êm, không báo lỗi. Commit do chính workflow này đẩy lên dùng GITHUB_TOKEN nên không kích hoạt lại workflow.
+  push:
+    branches: [main, master]
+    paths:
+      - '*.zip'
   workflow_dispatch:
     inputs:
       xoa_tep_du:
@@ -33,12 +40,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # Lấy đầu nhánh tại lúc chạy chứ không phải commit đã gây ra lượt chạy: lượt xếp hàng chờ có thể muộn hơn và nhánh đã đi tiếp
+          # (nếu không, git push cuối cùng sẽ bị từ chối). Chạy tay thì github.ref cũng chính là nhánh được chọn nên kết quả không đổi.
+          ref: ${{ github.ref }}
 
       - name: Giải nén, xóa tệp dư và commit
         env:
           # Giá trị ô nhập đi qua biến môi trường (không chèn thẳng vào mã lệnh) để không thể chèn lệnh.
           XOA_TEP_DU: ${{ inputs.xoa_tep_du }}
           CHO_PHEP_XOA_NHIEU: ${{ inputs.cho_phep_xoa_nhieu }}
+          # Khi chạy do đẩy lên (push), hai ô nhập ở trên là chuỗi rỗng và mã lệnh dùng giá trị mặc định (xóa tệp dư bật, xóa nhiều tắt), tức là
+          # giống hệt chạy tay với các ô mặc định. EVENT_NAME chỉ để phân biệt "push" với chạy tay trong trường hợp không có zip nào.
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
           shopt -s nullglob
@@ -52,6 +66,12 @@ jobs:
           # ==============================================================================
 
           zips=(*.zip)
+          # Lượt chạy do đẩy lên mà không còn zip nào ở thư mục gốc (lần đẩy chỉ xóa zip, hoặc zip đã được giải nén ở lượt trước): không có gì để làm.
+          # Chạy tay mà không có zip vẫn là lỗi, vì người dùng chủ động bấm nên cần được báo.
+          if [ "${#zips[@]}" -eq 0 ] && [ "${EVENT_NAME:-}" = "push" ]; then
+            echo "::notice::Không có tệp .zip nào ở thư mục gốc: không có gì để giải nén."
+            exit 0
+          fi
           if [ "${#zips[@]}" -ne 1 ]; then
             echo "::error::Cần đúng 1 tệp .zip ở thư mục gốc, hiện có ${#zips[@]}"
             exit 1

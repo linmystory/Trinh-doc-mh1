@@ -90,6 +90,20 @@ MUTANTS = [
     ("tmpl_permissions_read", "unzip.yml.tmpl", "  contents: write", "  contents: read", S),
     ("tmpl_no_concurrency", "unzip.yml.tmpl", "  group: giai-nen-zip\n  cancel-in-progress: false", "  group: giai-nen-zip\n  cancel-in-progress: true", S),
     ("tmpl_dotglob_missing_wrapper", "unzip.yml.tmpl", "shopt -s dotglob\n", "", S),
+    # ---- unzip.yml.tmpl: tự chạy khi đẩy zip lên (push)
+    ("tmpl_push_trigger_removed", "unzip.yml.tmpl", "  push:\n    branches: [main, master]\n    paths:\n      - '*.zip'\n", "", S),
+    ("tmpl_push_paths_removed", "unzip.yml.tmpl", "    paths:\n      - '*.zip'\n", "", S),
+    ("tmpl_push_paths_nested_too", "unzip.yml.tmpl", "      - '*.zip'", "      - '**.zip'", S),
+    ("tmpl_push_only_main", "unzip.yml.tmpl", "    branches: [main, master]", "    branches: [main]", S),
+    ("tmpl_checkout_ref_removed", "unzip.yml.tmpl", "          ref: ${{ github.ref }}\n", "", S),
+    ("tmpl_event_name_env_removed", "unzip.yml.tmpl", "          EVENT_NAME: ${{ github.event_name }}\n", "", S),
+    ("tmpl_event_name_wrong_source", "unzip.yml.tmpl", "EVENT_NAME: ${{ github.event_name }}", "EVENT_NAME: ${{ github.event.action }}", S),
+    ("tmpl_noop_removed", "unzip.yml.tmpl", 'if [ "${#zips[@]}" -eq 0 ] && [ "${EVENT_NAME:-}" = "push" ]; then', "if false; then", S),
+    ("tmpl_noop_for_any_event", "unzip.yml.tmpl", 'if [ "${#zips[@]}" -eq 0 ] && [ "${EVENT_NAME:-}" = "push" ]; then', 'if [ "${#zips[@]}" -eq 0 ]; then', S),
+    ("tmpl_noop_for_any_nonempty_event", "unzip.yml.tmpl", '[ "${EVENT_NAME:-}" = "push" ]', '[ -n "${EVENT_NAME:-}" ]', S),
+    ("tmpl_noop_also_for_one_zip", "unzip.yml.tmpl", '[ "${#zips[@]}" -eq 0 ] && [ "${EVENT_NAME:-}" = "push" ]', '[ "${#zips[@]}" -le 1 ] && [ "${EVENT_NAME:-}" = "push" ]', S),
+    ("tmpl_noop_also_for_two_zips", "unzip.yml.tmpl", '[ "${#zips[@]}" -eq 0 ] && [ "${EVENT_NAME:-}" = "push" ]', '[ "${#zips[@]}" -ne 1 ] && [ "${EVENT_NAME:-}" = "push" ]', S),
+    ("tmpl_noop_exits_with_error", "unzip.yml.tmpl", "không có gì để giải nén.\"\n            exit 0", "không có gì để giải nén.\"\n            exit 1", S),
 ]
 
 
