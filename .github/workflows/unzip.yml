@@ -1,8 +1,10 @@
-# unzip.yml, phiên bản 3 (2026-12-20): tự chạy khi tải tệp .zip lên thư mục gốc. Phiên bản 2 (2026-12-02): đồng bộ xóa tệp dư (có rào chắn an toàn).
+# unzip.yml, phiên bản 4 (2026-12-20): giải nén xong thì tự khởi chạy "Build APK". Phiên bản 3 (2026-12-20): tự chạy khi tải tệp .zip lên thư mục gốc.
+# Phiên bản 2 (2026-12-02): đồng bộ xóa tệp dư (có rào chắn an toàn).
 name: Giải nén zip
 
 # Cách dùng: tải đúng 1 tệp .zip lên thư mục gốc của kho (nhánh main hoặc master). Workflow TỰ chạy ngay sau đó, không cần bấm gì.
 # Muốn chạy tay (ví dụ bỏ chọn xóa tệp dư): Actions > "Giải nén zip" > Run workflow. Giữ nguyên các ô mặc định là đủ.
+# Giải nén xong và đã đẩy commit thì workflow tự khởi chạy tiếp "Build APK" trên mã vừa giải nén (bước cuối ở dưới), không cần bấm gì thêm.
 # Kết quả ghi ngay ở tiêu đề commit "Giai nen du an ...":
 #   - "(xoa N tep du)": đã xóa N tệp có trong kho nhưng không có trong zip (thân commit liệt kê tên).
 #   - "(khong xoa tep du: ...)": zip thiếu tệp đặc trưng hoặc vượt giới hạn an toàn nên KHÔNG xóa gì, chỉ ghi đè.
@@ -24,9 +26,10 @@ on:
         type: boolean
         default: false
 
-# GITHUB_TOKEN chỉ cần quyền ghi nội dung để đẩy commit.
+# GITHUB_TOKEN cần quyền ghi nội dung để đẩy commit, và quyền ghi Actions để khởi chạy "Build APK" sau khi giải nén xong (bước cuối).
 permissions:
   contents: write
+  actions: write
 
 # Mỗi lúc chỉ chạy một lượt giải nén; lượt sau xếp hàng chờ chứ không bị hủy.
 concurrency:
@@ -46,6 +49,7 @@ jobs:
           ref: ${{ github.ref }}
 
       - name: Giải nén, xóa tệp dư và commit
+        id: giainen
         env:
           # Giá trị ô nhập đi qua biến môi trường (không chèn thẳng vào mã lệnh) để không thể chèn lệnh.
           XOA_TEP_DU: ${{ inputs.xoa_tep_du }}
@@ -455,4 +459,26 @@ jobs:
           git add -A
           git commit -q -F "$msg_file"
           git push origin HEAD
+          # Báo cho bước sau biết đã có commit mới trên kho. Nhờ set -e, dòng này chỉ chạy tới được khi lệnh push ở trên thành công.
+          echo "da_day=true" >> "${GITHUB_OUTPUT:-/dev/null}"
           git show --shortstat --format='Đã commit %h: %s' HEAD
+
+      # Nối chuỗi: sau khi đã đẩy commit giải nén thì tự khởi chạy "Build APK" trên chính mã vừa giải nén. Commit do GITHUB_TOKEN đẩy lên không tự kích hoạt
+      # workflow nào (trừ workflow_dispatch) nên phải gọi bằng lệnh. "Build APK" có concurrency cancel-in-progress: lượt dựng trên mã cũ (do chính lần tải zip lên
+      # kích hoạt) nếu còn đang chạy sẽ bị hủy. Bước này chỉ chạy khi bước trên đã thật sự đẩy commit (lượt thoát êm vì không có zip thì bỏ qua).
+      # Lỗi ở đây chỉ gây cảnh báo chứ không làm đỏ lượt giải nén, vì việc giải nén đã xong và đã nằm trên kho.
+      - name: Chạy "Build APK" trên mã vừa giải nén
+        if: steps.giainen.outputs.da_day == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          NHANH: ${{ github.ref_name }}
+        run: |
+          set -uo pipefail
+          if gh workflow run build.yml --ref "$NHANH"; then
+            msg="Đã khởi chạy workflow \"Build APK\" trên nhánh $NHANH (mã vừa giải nén)."
+            echo "$msg"
+            echo "$msg" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Giải nén đã xong nhưng không khởi chạy được \"Build APK\" tự động. Hãy vào Actions > Build APK > Run workflow."
+          fi

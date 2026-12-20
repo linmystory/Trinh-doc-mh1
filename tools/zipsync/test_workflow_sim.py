@@ -27,6 +27,14 @@ WORKFLOW_TEXT = build_workflow.build()
 WORKFLOW = yaml.safe_load(WORKFLOW_TEXT)
 STEP = WORKFLOW["jobs"]["unzip"]["steps"][1]
 RUN_SCRIPT = STEP["run"]
+CHAIN = WORKFLOW["jobs"]["unzip"]["steps"][2]  # bước cuối: khởi chạy "Build APK" sau khi đã đẩy commit giải nén
+CHAIN_SCRIPT = CHAIN["run"]
+
+# `gh` giả cho bài kiểm thử bước cuối: ghi mỗi đối số một dòng vào $GH_LOG rồi thoát với mã $GH_EXIT.
+FAKE_GH = """#!/bin/sh
+for a in "$@"; do printf '%s\\n' "$a" >> "$GH_LOG"; done
+exit "$GH_EXIT"
+"""
 
 MARKERS = {"settings.gradle.kts": b"// settings", "app/build.gradle.kts": b"// app build"}
 # Cô lập cấu hình git của máy; KHÔNG đặt danh tính ở đây vì workflow tự `git config user.*` (như trên runner thật).
@@ -85,8 +93,9 @@ def make_zip(path, entries, wrapper=None):
 
 
 class Result:
-    def __init__(self, rc, out, summary):
-        self.rc, self.out, self.summary = rc, out, summary
+    def __init__(self, rc, out, summary, gh_output=""):
+        # gh_output: nội dung tệp $GITHUB_OUTPUT (đầu ra của bước dành cho các bước sau).
+        self.rc, self.out, self.summary, self.gh_output = rc, out, summary, gh_output
 
 
 class Sandbox:
@@ -128,7 +137,8 @@ class Sandbox:
         with open(script_path, "w", encoding="utf-8") as fh:
             fh.write(script if script is not None else RUN_SCRIPT)
         summary = os.path.join(self.tmp, "summary%d.md" % self.runs)
-        env = {"GITHUB_STEP_SUMMARY": summary}
+        gh_output = os.path.join(self.tmp, "output%d.txt" % self.runs)
+        env = {"GITHUB_STEP_SUMMARY": summary, "GITHUB_OUTPUT": gh_output}
         if xoa is not None:
             env["XOA_TEP_DU"] = xoa
         if many is not None:
@@ -144,8 +154,12 @@ class Sandbox:
         if os.path.exists(summary):
             with open(summary, encoding="utf-8") as fh:
                 text = fh.read()
+        output_text = ""
+        if os.path.exists(gh_output):
+            with open(gh_output, encoding="utf-8") as fh:
+                output_text = fh.read()
         self.work = work
-        return Result(res.returncode, res.stdout.decode("utf-8", "replace"), text)
+        return Result(res.returncode, res.stdout.decode("utf-8", "replace"), text, output_text)
 
     # --- đọc kết quả trên remote ---
     def tree(self, rev="main"):
@@ -197,7 +211,8 @@ class WorkflowFileTest(unittest.TestCase):
         self.assertEqual(inputs["xoa_tep_du"]["type"], "boolean")
         self.assertEqual(inputs["cho_phep_xoa_nhieu"]["default"], False)
         self.assertEqual(inputs["cho_phep_xoa_nhieu"]["type"], "boolean")
-        self.assertEqual(WORKFLOW["permissions"], {"contents": "write"})
+        # actions: write chỉ để bước cuối gọi `gh workflow run build.yml` (workflow_dispatch do GITHUB_TOKEN tạo ra thì vẫn sinh lượt chạy).
+        self.assertEqual(WORKFLOW["permissions"], {"contents": "write", "actions": "write"})
         self.assertEqual(WORKFLOW["concurrency"], {"group": "giai-nen-zip", "cancel-in-progress": False})
         job = WORKFLOW["jobs"]["unzip"]
         self.assertEqual(job["runs-on"], "ubuntu-latest")
@@ -205,6 +220,9 @@ class WorkflowFileTest(unittest.TestCase):
         self.assertEqual(job["steps"][0]["uses"], "actions/checkout@v7")
         # Lấy đầu nhánh tại lúc chạy (không phải commit đã gây ra lượt chạy), để lượt xếp hàng chờ không đẩy từ một nhánh đã cũ.
         self.assertEqual(job["steps"][0]["with"], {"ref": "${{ github.ref }}"})
+        # Bước 2 đặt đầu ra `da_day`, bước 3 chỉ chạy khi đầu ra đó là "true" (nghĩa là commit đã thật sự được đẩy lên).
+        self.assertEqual([s.get("id") for s in job["steps"]], [None, "giainen", None])
+        self.assertEqual(job["steps"][2]["if"], "steps.giainen.outputs.da_day == 'true'")
 
     def test_inputs_reach_the_script_only_through_env(self):
         self.assertEqual(STEP["env"], {"XOA_TEP_DU": "${{ inputs.xoa_tep_du }}",
@@ -212,6 +230,25 @@ class WorkflowFileTest(unittest.TestCase):
                                        "EVENT_NAME": "${{ github.event_name }}"})
         self.assertNotIn("${{", RUN_SCRIPT, "không chèn biểu thức Actions vào mã lệnh (chống chèn lệnh)")
         self.assertNotIn("github.event", RUN_SCRIPT)
+
+    def test_build_apk_chain_step_is_wired_safely(self):
+        self.assertEqual(CHAIN["name"], 'Chạy "Build APK" trên mã vừa giải nén')
+        self.assertEqual(CHAIN["env"], {"GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}", "GH_REPO": "${{ github.repository }}",
+                                        "NHANH": "${{ github.ref_name }}"})
+        self.assertNotIn("${{", CHAIN_SCRIPT, "tên nhánh đi qua biến môi trường, không chèn thẳng vào mã lệnh")
+        self.assertIn('gh workflow run build.yml --ref "$NHANH"', CHAIN_SCRIPT)
+        # Lỗi được xử lý ngay trong mã lệnh (cảnh báo), không dùng continue-on-error vì nó giấu cả lỗi cấu hình khác.
+        self.assertNotIn("continue-on-error", CHAIN)
+
+    BUILD_YML = os.path.normpath(os.path.join(HERE, "..", "..", ".github", "workflows", "build.yml"))
+
+    @unittest.skipUnless(os.path.isfile(BUILD_YML), "chỉ chạy khi nằm trong kho (tools/zipsync/)")
+    def test_chain_target_build_yml_can_be_dispatched(self):
+        # Bước cuối gọi `gh workflow run build.yml`: nếu build.yml mất `workflow_dispatch` thì việc nối chuỗi sẽ hỏng âm thầm.
+        with open(self.BUILD_YML, encoding="utf-8") as fh:
+            build = yaml.safe_load(fh)
+        self.assertEqual(build["name"], "Build APK")
+        self.assertIn("workflow_dispatch", build.get("on", build.get(True)))
 
     def test_embedded_python_is_byte_identical_to_source(self):
         m = re.search(r"<<'PY'\n(.*?)\nPY\n", RUN_SCRIPT, re.S)
@@ -515,6 +552,106 @@ class WorkflowSimTest(unittest.TestCase):
         second = self.run_as_push(sb)
         self.assertEqual(second.rc, 0, second.out)
         self.assertEqual(sb.head(), after_first)
+
+    # ------------------------------------------------------------------ nối chuỗi: báo cho bước sau và khởi chạy "Build APK"
+    def test_successful_push_is_announced_to_the_chain_step(self):
+        for label, runner in (("chạy tay", lambda sb: sb.run_workflow()), ("push", self.run_as_push)):
+            with self.subTest(label=label):
+                sb = self.sandbox(where=tempfile.mkdtemp(dir=self.tmp))
+                sb.upload_zip("proj.zip", self.full_zip())
+                r = runner(sb)
+                self.assertEqual(r.rc, 0, r.out)
+                self.assertEqual(r.gh_output, "da_day=true\n")
+
+    def test_nothing_is_announced_when_nothing_was_pushed(self):
+        # Không có commit mới trên kho thì bước nối chuỗi phải bị bỏ qua: không có zip (thoát êm), nhiều zip, zip hỏng, chạy tay không zip.
+        def fresh():
+            return self.sandbox(where=tempfile.mkdtemp(dir=self.tmp))
+
+        no_zip = fresh()
+        two = fresh()
+        two.upload_zip("a.zip", self.full_zip())
+        two.upload_zip("b.zip", self.full_zip())
+        bad = fresh()
+        bad.upload_zip("bad.zip", {})
+        with open(os.path.join(bad.seed, "bad.zip"), "wb") as fh:
+            fh.write(b"this is not a zip")
+        bad._commit_push(bad.seed, "corrupt")
+        manual_no_zip = fresh()
+        cases = (("push không zip", self.run_as_push(no_zip)), ("hai zip", self.run_as_push(two)),
+                 ("zip hỏng", self.run_as_push(bad)), ("chạy tay không zip", manual_no_zip.run_workflow()))
+        for label, r in cases:
+            with self.subTest(label=label):
+                self.assertEqual(r.gh_output, "")
+
+    def test_nothing_is_announced_when_the_push_is_rejected(self):
+        # Lệnh push bị từ chối vì nhánh đã đi tiếp: lượt chạy đỏ và KHÔNG được báo "đã đẩy", nếu không "Build APK" sẽ chạy mà không có commit này.
+        sb = self.sandbox()
+        sb.upload_zip("proj.zip", self.full_zip())
+        racer = os.path.join(self.tmp, "racer")
+        sh(["git", "clone", "-q", "-b", "main", sb.remote, racer])
+        racing = RUN_SCRIPT.replace(
+            "git push origin HEAD",
+            "(cd %s && echo x > race.txt && git add -A && git -c user.name=racer -c user.email=r@example.com commit -q -m race"
+            " && git push -q origin HEAD:main)\n"
+            "git push origin HEAD" % racer)
+        r = sb.run_workflow(script=racing)
+        self.assertNotEqual(r.rc, 0)
+        self.assertEqual(r.gh_output, "")
+
+    def run_chain_step(self, gh_exit=0, branch="main"):
+        """Chạy đúng đoạn lệnh của bước cuối với một `gh` giả. Trả về (mã thoát, đầu ra, danh sách đối số của gh, tóm tắt, thư mục chạy)."""
+        workdir = tempfile.mkdtemp(dir=self.tmp)
+        fake = os.path.join(workdir, "gh")
+        with open(fake, "w", encoding="utf-8") as fh:
+            fh.write(FAKE_GH)
+        os.chmod(fake, 0o755)
+        script_path = os.path.join(workdir, "chain.sh")
+        with open(script_path, "w", encoding="utf-8") as fh:
+            fh.write(CHAIN_SCRIPT)
+        log, summary = os.path.join(workdir, "gh.log"), os.path.join(workdir, "summary.md")
+        env = dict(os.environ)
+        env.update(GIT_ENV)
+        env.update({"PATH": workdir + os.pathsep + os.environ.get("PATH", ""), "GH_LOG": log, "GH_EXIT": str(gh_exit),
+                    "NHANH": branch, "GH_TOKEN": "token-gia", "GH_REPO": "owner/repo", "GITHUB_STEP_SUMMARY": summary})
+        res = subprocess.run(["bash", "-e", script_path], cwd=workdir, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+
+        def read_lines(path):
+            if not os.path.exists(path):
+                return []
+            with open(path, encoding="utf-8") as fh:
+                return fh.read().splitlines()
+
+        return res.returncode, res.stdout.decode("utf-8", "replace"), read_lines(log), "\n".join(read_lines(summary)), workdir
+
+    def test_chain_step_dispatches_build_apk_on_the_branch(self):
+        rc, out, args, summary, _ = self.run_chain_step()
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(args, ["workflow", "run", "build.yml", "--ref", "main"])
+        self.assertIn("Build APK", summary)
+        self.assertNotIn("::warning::", out)
+
+    def test_chain_step_uses_the_branch_it_was_given(self):
+        for branch in ("master", "feature/x"):
+            with self.subTest(branch=branch):
+                rc, out, args, _, _ = self.run_chain_step(branch=branch)
+                self.assertEqual(rc, 0, out)
+                self.assertEqual(args, ["workflow", "run", "build.yml", "--ref", branch])
+
+    def test_chain_step_failure_only_warns_and_does_not_fail_the_run(self):
+        rc, out, args, summary, _ = self.run_chain_step(gh_exit=1)
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(args, ["workflow", "run", "build.yml", "--ref", "main"])
+        self.assertIn("::warning::Giải nén đã xong nhưng không khởi chạy được", out)
+        self.assertEqual(summary, "")  # không ghi "đã khởi chạy" khi lệnh thất bại
+
+    def test_chain_step_passes_a_hostile_branch_name_as_one_argument(self):
+        evil = 'x"; touch pwned; echo "$(touch pwned2) `touch pwned3`'
+        rc, out, args, _, workdir = self.run_chain_step(branch=evil)
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(args, ["workflow", "run", "build.yml", "--ref", evil])
+        for name in ("pwned", "pwned2", "pwned3"):
+            self.assertFalse(os.path.exists(os.path.join(workdir, name)), name)
 
     def test_corrupt_zip_fails_without_pushing(self):
         sb = self.sandbox()

@@ -104,6 +104,27 @@ MUTANTS = [
     ("tmpl_noop_also_for_one_zip", "unzip.yml.tmpl", '[ "${#zips[@]}" -eq 0 ] && [ "${EVENT_NAME:-}" = "push" ]', '[ "${#zips[@]}" -le 1 ] && [ "${EVENT_NAME:-}" = "push" ]', S),
     ("tmpl_noop_also_for_two_zips", "unzip.yml.tmpl", '[ "${#zips[@]}" -eq 0 ] && [ "${EVENT_NAME:-}" = "push" ]', '[ "${#zips[@]}" -ne 1 ] && [ "${EVENT_NAME:-}" = "push" ]', S),
     ("tmpl_noop_exits_with_error", "unzip.yml.tmpl", "không có gì để giải nén.\"\n            exit 0", "không có gì để giải nén.\"\n            exit 1", S),
+    # ---- unzip.yml.tmpl: nối chuỗi, tự khởi chạy "Build APK" sau khi giải nén
+    ("tmpl_chain_output_missing", "unzip.yml.tmpl", '          echo "da_day=true" >> "${GITHUB_OUTPUT:-/dev/null}"\n', "", S),
+    ("tmpl_chain_output_wrong_value", "unzip.yml.tmpl", 'echo "da_day=true"', 'echo "da_day=1"', S),
+    ("tmpl_chain_output_before_push", "unzip.yml.tmpl",
+     '          git push origin HEAD\n          # Báo cho bước sau biết đã có commit mới trên kho. Nhờ set -e, dòng này chỉ chạy tới được khi lệnh push ở trên thành công.\n'
+     '          echo "da_day=true" >> "${GITHUB_OUTPUT:-/dev/null}"\n',
+     '          echo "da_day=true" >> "${GITHUB_OUTPUT:-/dev/null}"\n          git push origin HEAD\n', S),
+    ("tmpl_chain_if_removed", "unzip.yml.tmpl", "        if: steps.giainen.outputs.da_day == 'true'\n", "", S),
+    ("tmpl_chain_if_always", "unzip.yml.tmpl", "        if: steps.giainen.outputs.da_day == 'true'\n", "        if: always()\n", S),
+    ("tmpl_chain_id_removed", "unzip.yml.tmpl", "        id: giainen\n", "", S),
+    ("tmpl_chain_actions_permission_removed", "unzip.yml.tmpl", "  actions: write\n", "", S),
+    ("tmpl_chain_token_missing", "unzip.yml.tmpl", "          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n", "", S),
+    ("tmpl_chain_branch_inline", "unzip.yml.tmpl", "          NHANH: ${{ github.ref_name }}", "          NHANH: main", S),
+    ("tmpl_chain_ref_hardcoded", "unzip.yml.tmpl", 'gh workflow run build.yml --ref "$NHANH"', 'gh workflow run build.yml --ref main', S),
+    ("tmpl_chain_ref_unquoted", "unzip.yml.tmpl", 'gh workflow run build.yml --ref "$NHANH"', "gh workflow run build.yml --ref $NHANH", S),
+    ("tmpl_chain_other_workflow", "unzip.yml.tmpl", 'gh workflow run build.yml --ref "$NHANH"', 'gh workflow run release.yml --ref "$NHANH"', S),
+    ("tmpl_chain_hard_fail", "unzip.yml.tmpl", 'if gh workflow run build.yml --ref "$NHANH"; then', 'gh workflow run build.yml --ref "$NHANH"\n          if true; then', S),
+    ("tmpl_chain_no_warning", "unzip.yml.tmpl",
+     r'            echo "::warning::Giải nén đã xong nhưng không khởi chạy được \"Build APK\" tự động. Hãy vào Actions > Build APK > Run workflow."' + "\n",
+     "            true\n", S),
+    ("tmpl_chain_continue_on_error", "unzip.yml.tmpl", "        if: steps.giainen.outputs.da_day == 'true'\n", "        if: steps.giainen.outputs.da_day == 'true'\n        continue-on-error: true\n", S),
 ]
 
 

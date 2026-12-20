@@ -1,4 +1,4 @@
-# Giải nén zip có xóa tệp dư, tự chạy khi tải zip lên (`unzip.yml` bản 3)
+# Giải nén zip có xóa tệp dư, tự chạy khi tải zip lên, rồi tự khởi chạy "Build APK" (`unzip.yml` bản 4)
 
 `.github/workflows/unzip.yml` KHÔNG viết tay: nó được dựng từ mẫu `unzip.yml.tmpl` cộng `zipsync.py` (Python nhúng nguyên văn vào bước `run`).
 Sửa ở đây rồi dựng lại, đừng sửa tệp YAML.
@@ -42,8 +42,25 @@ Hộp thoại Run workflow có hai ô chọn nghĩa là đã là bản mới.
   (có bài kiểm thử `test_second_push_run_after_extraction_is_a_harmless_noop`).
 - Hai zip tải lên sát nhau: lượt đầu có thể bị từ chối lúc đẩy (nhánh đã đi tiếp) và lượt sau thấy hai zip, báo `Cần đúng 1 tệp .zip ... hiện có 2` mà không đẩy gì.
   Xóa bớt zip cũ rồi chạy tay một lần.
-- Workflow "Build APK" (`build.yml`) có `on.push` cho mọi lần đẩy lên `main`/`master`: lần tải zip lên sẽ chạy nó trên MÃ CŨ (chưa giải nén);
-  commit giải nén của bot (dùng `GITHUB_TOKEN`) KHÔNG kích hoạt nó. Muốn dựng APK từ mã vừa giải nén, chạy tay "Build APK" sau khi lượt giải nén xong.
+- Workflow "Build APK" (`build.yml`) có `on.push` cho mọi lần đẩy lên `main`/`master`: lần tải zip lên chạy nó trên MÃ CŨ (chưa giải nén);
+  commit giải nén của bot (dùng `GITHUB_TOKEN`) không kích hoạt nó. Từ bản 4, bước cuối của "Giải nén zip" khởi chạy nó trên mã mới (mục dưới).
+
+## Tự khởi chạy "Build APK" sau khi giải nén (bản 4)
+- Bước thứ 3 của job (`Chạy "Build APK" trên mã vừa giải nén`) chạy `gh workflow run build.yml --ref <nhánh>`. Phải gọi bằng lệnh vì theo tài liệu GitHub,
+  sự kiện do `GITHUB_TOKEN` tạo ra không sinh lượt chạy mới, TRỪ `workflow_dispatch` và `repository_dispatch`. `build.yml` đã có `workflow_dispatch`
+  nên gọi được và KHÔNG phải sửa `build.yml`. Theo tài liệu REST của GitHub, API này đòi workflow có `workflow_dispatch`, `ref` là tên nhánh hoặc thẻ,
+  và quyền "Actions" mức ghi.
+- Chỉ chạy khi đã thật sự có commit mới: bước 2 ghi `da_day=true` vào `$GITHUB_OUTPUT` ngay sau lệnh push (push lỗi thì `set -e` dừng trước dòng này),
+  bước 3 có `if: steps.giainen.outputs.da_day == 'true'`. Lượt thoát êm vì không có zip, lượt lỗi và lượt bị từ chối đẩy đều không khởi chạy gì.
+- Quyền: `permissions` của workflow có thêm `actions: write` (cùng `contents: write`). Quyền này cho `GITHUB_TOKEN` của workflow này chạy, hủy, chạy lại
+  workflow và xóa lượt chạy, bộ nhớ đệm, tệp đính kèm trong chính kho này (chưa kiểm trên GitHub thật rằng mức quyền này đủ cho `gh workflow run`).
+- Lỗi ở bước 3 (thiếu quyền, `build.yml` đổi tên hay mất `workflow_dispatch`...) chỉ cho cảnh báo `::warning::` kèm hướng dẫn chạy tay, không làm đỏ lượt giải nén
+  vì việc giải nén đã xong và đã nằm trên kho. Không dùng `continue-on-error` vì nó che luôn cả lỗi cấu hình khác.
+- Tên nhánh đi qua biến môi trường `NHANH`, luôn trong dấu nháy kép (bài kiểm thử dùng tên nhánh chứa `"`, `;`, `$(...)` và dấu huyền, xác nhận nó chỉ là một đối số của `gh`).
+- `gh` có sẵn trên mọi máy chạy do GitHub cung cấp và cần biến `GH_TOKEN` (cả hai theo tài liệu "Using GitHub CLI in workflows"). `GH_REPO` đặt thêm cho chắc.
+- Lượt "Build APK" cũ (do chính lần tải zip lên kích hoạt) và lượt mới do bước 3 gọi cùng nhóm `concurrency` của `build.yml` (`github.workflow` + `github.ref`,
+  `cancel-in-progress: true`), nên theo cấu hình đó lượt cũ còn đang chạy sẽ bị hủy. Chưa quan sát trên GitHub thật.
+- Bài kiểm thử `test_chain_target_build_yml_can_be_dispatched` giữ điều kiện `build.yml` còn tên "Build APK" và còn `workflow_dispatch`.
 
 ## Hành vi
 - Hai ô khi chạy tay: "Xóa tệp dư" (mặc định chọn; bỏ chọn = chỉ ghi đè như bản cũ) và "Cho phép xóa nhiều tệp" (mặc định không).
