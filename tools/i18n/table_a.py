@@ -28,7 +28,6 @@ A = [
  "Не удалось открыть настройки специальных возможностей. Откройте их вручную: Настройки → Специальные возможности.",
  "تعذّر فتح إعدادات إمكانية الوصول على هذا الجهاز. افتحها يدويًا: الإعدادات ← إمكانية الوصول.",
  "无法在此设备上打开无障碍设置。请手动打开：设置 → 无障碍。"),
-("label_editor_title","Label an element","Gắn nhãn phần tử","Étiqueter un élément","Etiquetar un elemento","Подпись элемента","تسمية عنصر","为元素添加标签"),
 ("search_title","Find text on screen","Tìm chữ trên màn hình","Rechercher du texte à l'écran","Buscar texto en pantalla","Поиск текста на экране","البحث عن نص على الشاشة","在屏幕上查找文字"),
 ("overlay_title","Screen reader focus frame","Khung viền đọc màn hình","Cadre de focus du lecteur d'écran","Marco de enfoque del lector de pantalla","Рамка фокуса экранного диктора","إطار تركيز قارئ الشاشة","读屏焦点框"),
 
@@ -105,10 +104,6 @@ A = [
 ("msg_nothing_to_repeat","Nothing to repeat","Chưa có gì để lặp lại","Rien à répéter","Nada que repetir","Нечего повторять","لا يوجد ما يمكن تكراره","没有可重复的内容"),
 ("msg_opening_search","Opening search","Mở ô tìm chữ","Ouverture de la recherche","Abriendo la búsqueda","Открываю поиск","فتح البحث","正在打开查找"),
 ("msg_opening_settings","Opening settings","Mở cài đặt","Ouverture des paramètres","Abriendo los ajustes","Открываю настройки","فتح الإعدادات","正在打开设置"),
-("msg_label_nothing","No element selected to label","Chưa chọn phần tử nào để gắn nhãn","Aucun élément sélectionné à étiqueter","Ningún elemento seleccionado para etiquetar","Не выбран элемент для подписи","لم يتم تحديد عنصر لتسميته","未选择要标记的元素"),
-("msg_label_no_id","This element has no identifier, so it can't be labeled","Phần tử này không có mã định danh nên không gắn nhãn được","Cet élément n'a pas d'identifiant, il ne peut pas être étiqueté","Este elemento no tiene identificador, por lo que no se puede etiquetar","У этого элемента нет идентификатора, подписать его нельзя","ليس لهذا العنصر معرّف لذلك لا يمكن تسميته","此元素没有标识符，无法添加标签"),
-("msg_label_opening","Opening label editor","Mở màn hình gắn nhãn","Ouverture de l'éditeur d'étiquettes","Abriendo el editor de etiquetas","Открываю редактор подписи","فتح محرر التسميات","正在打开标签编辑器"),
-("msg_label_failed","Couldn't open the label editor","Không mở được màn hình gắn nhãn","Impossible d'ouvrir l'éditeur d'étiquettes","No se pudo abrir el editor de etiquetas","Не удалось открыть редактор подписи","تعذّر فتح محرر التسميات","无法打开标签编辑器"),
 ("msg_nothing_to_read","Nothing to read on the screen","Màn hình không có gì để đọc","Rien à lire à l'écran","No hay nada que leer en la pantalla","На экране нечего читать","لا يوجد ما يُقرأ على الشاشة","屏幕上没有可朗读的内容"),
 ("msg_clipboard_unavailable","Can't access the clipboard","Không truy cập được bộ nhớ tạm","Impossible d'accéder au presse-papiers","No se puede acceder al portapapeles","Нет доступа к буферу обмена","تعذّر الوصول إلى الحافظة","无法访问剪贴板"),
 ("msg_copied","Copied","Đã sao chép","Copié","Copiado","Скопировано","تم النسخ","已复制"),

@@ -152,14 +152,12 @@ class DirectBootSourceTest {
         val all = sources()
         assumeTrue(all.isNotEmpty())
         // Phiên đọc dựng lúc máy còn khóa cầm các lớp này: kho mở ngay trong khởi tạo thuộc tính thì lúc khóa là null (hoặc lỗi) và giữ nguyên như vậy mãi
-        // sau khi mở khóa. Kho phải được mở mỗi lần dùng (PluginRegistry) hoặc gắn trễ (CustomLabelStore + LateBinding).
+        // sau khi mở khóa. Kho phải được mở mỗi lần dùng (PluginRegistry), không giữ trong thuộc tính.
         val eager = Regex("""(?m)^ {4}(?:private\s+|internal\s+)?(?:val|var)\s+\w+[^=\n]*=\s*DeviceStorage\.""")
         for (name in StoragePolicy.CREDENTIAL_PROTECTED) {
             val (path, code) = declaring(all, name).single()
             assertFalse("$path (kho $name ở bộ nhớ thường) không được mở trong khởi tạo thuộc tính", eager.containsMatchIn(code))
         }
-        val labels = all.entries.firstOrNull { fileName(it.key) == "CustomLabelStore.kt" }?.value
-        assertTrue("CustomLabelStore phải gắn kho trễ bằng LateBinding", labels != null && labels.contains("LateBinding<"))
     }
 
     @Test
@@ -215,13 +213,12 @@ class DirectBootSourceTest {
     }
 
     @Test
-    fun theSessionLabelsAreBoundWhenTheDeviceUnlocks() {
+    fun theSessionReconnectsTheVoiceWhenTheDeviceUnlocks() {
         val code = sources().entries.firstOrNull { fileName(it.key) == "ReaderSession.kt" }?.value
         assumeTrue(code != null)
         val body = Regex("""fun onUserUnlocked\(\) \{.*?\n    }\n""", RegexOption.DOT_MATCHES_ALL).find(code!!)?.value
         assertTrue("không thấy ReaderSession.onUserUnlocked", body != null)
-        assertTrue("kho nhãn ở bộ nhớ thường phải được gắn lúc mở khóa", body!!.contains("customLabels.bind()"))
-        assertTrue(body.contains("speech.onUserUnlocked()"))
+        assertTrue("giọng đọc phải được nối lại engine lúc mở khóa", body!!.contains("speech.onUserUnlocked()"))
     }
 
     @Test

@@ -5,7 +5,6 @@
     <string name="service_description">Reads the screen aloud with customizable gestures, low-latency background event handling and a plugin system based on scripts.</string>
     <string name="service_toggle_hint">Tap the switch to open Accessibility settings, choose \"%1$s\", then turn the service on or off.</string>
     <string name="accessibility_settings_unavailable">Couldn\'t open Accessibility settings on this device. Open them manually: Settings → Accessibility.</string>
-    <string name="label_editor_title">Label an element</string>
     <string name="search_title">Find text on screen</string>
     <string name="overlay_title">Screen reader focus frame</string>
     <string name="sp_password_field">Password field</string>
@@ -75,10 +74,6 @@
     <string name="msg_nothing_to_repeat">Nothing to repeat</string>
     <string name="msg_opening_search">Opening search</string>
     <string name="msg_opening_settings">Opening settings</string>
-    <string name="msg_label_nothing">No element selected to label</string>
-    <string name="msg_label_no_id">This element has no identifier, so it can\'t be labeled</string>
-    <string name="msg_label_opening">Opening label editor</string>
-    <string name="msg_label_failed">Couldn\'t open the label editor</string>
     <string name="msg_nothing_to_read">Nothing to read on the screen</string>
     <string name="msg_clipboard_unavailable">Can\'t access the clipboard</string>
     <string name="msg_copied">Copied</string>
@@ -118,7 +113,6 @@
     <string name="menu_long_click">Long press</string>
     <string name="menu_copy">Copy text</string>
     <string name="menu_spell">Read character by character</string>
-    <string name="menu_label">Add or edit label</string>
     <string name="menu_describe">Describe image</string>
     <string name="g_swipe_up">Swipe up</string>
     <string name="g_swipe_down">Swipe down</string>
@@ -180,7 +174,6 @@
     <string name="ga_long_click">Long-press the selected element</string>
     <string name="ga_ocr_screen">Read text on screen (OCR)</string>
     <string name="ga_describe_focused">Describe image of the selected element</string>
-    <string name="ga_label_focused">Label the selected element</string>
     <string name="plugin_skipad_name">Skip ads</string>
     <string name="plugin_skipad_desc">Finds and taps the Skip button for ads on the current screen.</string>
     <string name="plugin_skipad_done">Ad skipped</string>
@@ -199,10 +192,8 @@
     <string name="store_err_builtin_id">id \"%1$s\" clashes with a built-in plugin</string>
     <string name="store_err_save">Couldn\'t save the script</string>
     <string name="store_err_dir">Couldn\'t create the storage folder</string>
-    <string name="hub_control">Controls</string>
+    <string name="hub_control">Custom actions</string>
     <string name="hub_help">Help</string>
-    <string name="sec_status">Status and permissions</string>
-    <string name="sec_status_sum">Turn on the service, battery, permissions</string>
     <string name="sec_voice">Voice (TTS)</string>
     <string name="sec_voice_sum">Speed, pitch, TTS engine, language</string>
     <string name="sec_feedback">Sound and haptic</string>
@@ -213,8 +204,6 @@
     <string name="sec_menus_general_sum">How to open it and every function it holds, in groups</string>
     <string name="sec_menus_quick">Quick action menu</string>
     <string name="sec_menus_quick_sum">Your own element menu: add, remove, reorder or replace functions</string>
-    <string name="sec_labels">My labels</string>
-    <string name="sec_labels_sum">Labels you gave to buttons</string>
     <string name="sec_plugins">Plugins and scripts</string>
     <string name="sec_plugins_sum">Turn on/off, load JSON scripts</string>
     <string name="sec_help">Guide and limits</string>
@@ -263,12 +252,11 @@
     <string name="rd_unlabeled_head">Elements without a label</string>
     <string name="rd_unlabeled_intro">When an app doesn\'t label a button, the reader handles it in this order, without taking screenshots:</string>
     <string name="rd_unlabeled_1">1. The app\'s own label (description, text, linked label, tooltip).</string>
-    <string name="rd_unlabeled_2">2. A label you assigned (see \"My labels\").</string>
-    <string name="rd_unlabeled_3">3. Text of the child elements inside the button.</string>
-    <string name="rd_unlabeled_4">4. A guess from the technical name, for example \"btn_close\" becomes \"close\", announced as \"guessed label\".</string>
-    <string name="rd_unlabeled_5">5. Nothing found: reads \"button, no label\" so you can still tap it.</string>
+    <string name="rd_unlabeled_2">2. Text of the child elements inside the button.</string>
+    <string name="rd_unlabeled_3">3. A guess from the technical name, for example \"btn_close\" becomes \"close\", announced as \"guessed label\".</string>
+    <string name="rd_unlabeled_4">4. Nothing found: reads \"button, no label\" so you can still tap it.</string>
     <string name="rd_ai_head">Functions assigned to gestures</string>
-    <string name="rd_ai_body">Open \"Custom gestures\" to assign: Read text on screen (OCR), Describe image of the selected element and Label the selected element. The first two take a screenshot that is processed on the phone.</string>
+    <string name="rd_ai_body">Open \"Custom gestures\" to assign: Read text on screen (OCR) and Describe image of the selected element. Both take a screenshot that is processed on the phone.</string>
     <string name="hp_title">Guide and limits</string>
     <string name="hp_basic_head">Basic use</string>
     <string name="hp_basic_1">Touch the screen with one finger to hear that element. Swipe right/left to move between elements. Double-tap anywhere to tap the element you just heard.</string>
@@ -285,11 +273,6 @@
     <string name="mn_global_head">General menu</string>
     <string name="mn_local_head">Element menu</string>
     <string name="mn_local_extra">The app\'s own actions are added at the end. Text editing items appear only in input fields.</string>
-    <string name="lb_title">My labels</string>
-    <string name="lb_intro">Label buttons the app forgot to name: select the button, then use the gesture assigned to \"Label the selected element\" (see Custom gestures). The label is remembered for that exact button every time you open the app.</string>
-    <string name="lb_empty">No labels yet.</string>
-    <string name="lb_delete_desc">Delete label %1$s</string>
-    <string name="lb_delete_this">Delete this label</string>
     <string name="gs_one_finger">One finger</string>
     <string name="gs_reset">Restore defaults</string>
     <string name="gs_two_step">(two steps)</string>
@@ -307,10 +290,6 @@
     <string name="pl_installed">Plugin installed: %1$s</string>
     <string name="pl_error">Error: %1$s</string>
     <string name="pl_unknown">unknown</string>
-    <string name="le_element">Button: %1$s</string>
-    <string name="le_field">Label to be read</string>
-    <string name="le_save">Save label</string>
-    <string name="le_clear">Delete label</string>
     <string name="ss_field">Text to find (accents not required)</string>
     <string name="ss_find">Find</string>
     <string name="gran_paragraph">paragraph</string>
@@ -543,8 +522,8 @@
     <string name="hub_content">Content that is read</string>
     <string name="rd_g_hints">Hints and detail level</string>
     <string name="sec_touch_typing">Touch and typing</string>
-    <string name="sec_notif">Notifications and events</string>
-    <string name="sec_notif_sum">Notifications, callers, location</string>
+    <string name="sec_notif">Notifications</string>
+    <string name="sec_notif_sum">Notifications, when to read, blocked keywords</string>
     <string name="nt_quiet_head">Do not read automatically when</string>
     <string name="nt_finger_title">A finger is on the screen</string>
     <string name="nt_finger_desc">Skipped while you touch the screen, so they do not cut into what you are exploring.</string>
@@ -560,7 +539,7 @@
     <string name="nt_white_desc">One word or phrase per line. A notification containing any of them is always read, even when notification reading is off or a quiet situation applies, but never while the screen is off. The never-read list wins.</string>
     <string name="sec_backup">Backup and restore</string>
     <string name="sec_backup_sum">Save or restore all settings in a file</string>
-    <string name="bk_intro">Saves your settings, gestures, per-app gestures, custom element menu and custom labels in a text file stored wherever you choose. It does not include extensions, the error log or the speech engine choice.</string>
+    <string name="bk_intro">Saves your settings, gestures, per-app gestures and custom element menu in a text file stored wherever you choose. It does not include extensions, the error log or the speech engine choice.</string>
     <string name="bk_export">Save settings to a file</string>
     <string name="bk_import">Restore settings from a file</string>
     <string name="bk_confirm_title">Restore settings?</string>
@@ -633,7 +612,6 @@
     <string name="perm_name_contacts">Caller names from contacts</string>
     <string name="perm_name_location">Say my location</string>
     <string name="perm_location_here_rationale">To say where you are, the app asks the phone for your location only when you ask it to. Turning a position into an address is done by the phone\'s own location service, which may contact its provider over the internet.</string>
-    <string name="nt_events_head">Calls and location</string>
     <string name="rd_call_title">Announce incoming calls</string>
     <string name="rd_call_desc">When the phone rings, says who is calling. Needs permission to see phone state and call numbers. You are then asked, optionally, for permission to read contacts; if you allow it the contact\'s name is said instead of the number, otherwise only the number. Off by default.</string>
     <string name="rd_location_title">Allow saying my location</string>
@@ -644,7 +622,7 @@
     <string name="msg_call_incoming">Incoming call</string>
     <string name="msg_call_from">Incoming call from %1$s</string>
     <string name="msg_call_hidden">Incoming call from an unknown or hidden number</string>
-    <string name="msg_loc_off">Saying your location is turned off. Turn it on in Notifications and events.</string>
+    <string name="msg_loc_off">Saying your location is turned off. Turn it on in Tools and plugins, under Location.</string>
     <string name="msg_loc_no_perm">Location permission is not granted</string>
     <string name="msg_loc_searching">Finding your location</string>
     <string name="msg_loc_failed">Could not get your location. Check that location is turned on, go near a window or outdoors, and try again.</string>
@@ -659,7 +637,7 @@
     <string name="msg_restore_none">Nothing to restore</string>
     <string name="msg_restore_not_empty">The field already has text, so nothing was restored</string>
     <string name="hp_more_head">Calls, location and clearing a field</string>
-    <string name="hp_more_body">Incoming calls can be announced by number, or by contact name if you also allow reading contacts (one switch, off by default; permissions are asked only when you turn it on). Say my current location (Alt+G, or a gesture you assign) reads the address and how accurate it is; in Notifications and events turn it on first. Clear all text in the selected field is Alt+X, and Alt+Shift+X restores what was just cleared if the field is still empty. Password fields are never cleared or remembered.</string>
+    <string name="hp_more_body">Incoming calls can be announced by number, or by contact name if you also allow reading contacts (one switch, in Tools and plugins, under Calls, off by default; permissions are asked only when you turn it on). Say my current location (Alt+G, or a gesture you assign) reads the address and how accurate it is; turn it on first in Tools and plugins, under Location. Clear all text in the selected field is Alt+X, and Alt+Shift+X restores what was just cleared if the field is still empty. Password fields are never cleared or remembered.</string>
     <string name="hp_voice_head">Two voice engines</string>
     <string name="hp_voice_body">In Voice, choose \"both engines\" so one engine reads the app language (for example Vietnamese) and the other reads a second language (for example English). Text that mixes the two is split by word or by sentence and read in turn, never overlapping. The \"switch voice mode\" gesture toggles quickly between one and two engines. Language detection is a best guess: proper names and very short words may be read with the wrong voice.</string>
     <string name="rd_diag_copy_failed">Could not copy the log</string>
@@ -678,13 +656,21 @@
     <string name="gs_swipe_profile_controls">Change reading control and turn pages (default)</string>
     <string name="hp_std_head">Default gestures</string>
     <string name="hp_std_body">Swipe up then left: Home. Swipe down then left: Back. Swipe left then up: Recent apps. Swipe right then down: Notifications. Swipe down then right: General menu. Swipe up then right: Element menu. Swipe left then down: Find text on screen. Two-finger tap: stop speaking. Two-finger double-tap: play or pause music or video. Two-finger triple-tap: read from the selected element. Three-finger tap: General menu. Three-finger double-tap: copy the text of the selected element. Three-finger triple-tap: paste into the text field. Three-finger double tap and hold: cut the text in the text field. Three-finger swipe down or up: change the reading control. Every gesture can be reassigned in Custom gestures, where you can also restore the defaults.</string>
-    <string name="hub_start">Getting started</string>
-    <string name="hub_audio">Voice and sound</string>
+    <string name="hub_audio">TTS tools and alert sounds</string>
     <string name="hub_audio_sum">Reading voice, sounds, vibration</string>
     <string name="hub_content_sum">Elements, focus, notifications</string>
     <string name="hub_control_sum">Gestures, menus, typing, hardware keys</string>
-    <string name="hub_tools">Tools</string>
-    <string name="hub_tools_sum">Labels, plugins, backup, logs</string>
+    <string name="hub_tools">Tools and plugins</string>
+    <string name="hub_tools_sum">Battery, camera, calls, location, translation, plugins, backup, logs</string>
+    <string name="sec_battery">Battery optimization</string>
+    <string name="sec_battery_sum">Keep the service running; avoid it being shut down to save battery</string>
+    <string name="sec_camera">Camera</string>
+    <string name="sec_camera_sum">Camera permission for reading text, objects and colors</string>
+    <string name="sec_calls">Calls</string>
+    <string name="sec_calls_sum">Announce incoming calls, phone and contacts permissions</string>
+    <string name="sec_location">Location</string>
+    <string name="sec_location_sum">Say my current location, location permission</string>
+    <string name="st_battery_unavailable">Couldn\'t open battery optimization settings on this device. Open them manually in the phone\'s Settings.</string>
     <string name="sec_read_elements">How elements are read</string>
     <string name="sec_read_elements_sum">Emoji, unlabeled images, hints, detail level</string>
     <string name="sec_focus">Focus</string>
@@ -921,7 +907,7 @@
     <string name="ga_translate_screen">Translate the whole screen</string>
     <string name="msg_tr_on">Automatic translation on</string>
     <string name="msg_tr_off">Automatic translation off</string>
-    <string name="msg_tr_need_setup">Translation is not ready. Open settings, Automatic translation, to download a language pack or allow cloud AI</string>
+    <string name="msg_tr_need_setup">Translation is not ready. Open settings, Tools and plugins, Automatic translation, to download a language pack or allow cloud AI</string>
     <string name="msg_tr_working">Translating</string>
     <string name="msg_tr_nothing">Nothing to translate</string>
     <string name="msg_tr_failed">Could not translate</string>
@@ -1002,10 +988,6 @@
         <item quantity="one">%1$s may be at most %2$d character</item>
         <item quantity="other">%1$s may be at most %2$d characters</item>
     </plurals>
-    <plurals name="lb_limits">
-        <item quantity="one">Only buttons with an internal identifier can be labeled. At most %1$d label.</item>
-        <item quantity="other">Only buttons with an internal identifier can be labeled. At most %1$d labels.</item>
-    </plurals>
     <plurals name="gs_n_fingers">
         <item quantity="one">%1$d finger</item>
         <item quantity="other">%1$d fingers</item>
@@ -1019,7 +1001,7 @@
         <item quantity="other">The menu already has %1$d functions, the maximum. Remove or replace one to add another.</item>
     </plurals>
     <plurals name="hp_menus_body">
-        <item quantity="one">The general menu has every function of the app, split into groups. The element menu is your own list of up to %1$d function: add, remove, reorder or replace them in Controls, Quick action menu. Each menu opens with the gesture you assign to it. While a menu is open, swipe right or left to move between items, or touch the screen and slide a finger to hear each item; double-tap to choose.</item>
-        <item quantity="other">The general menu has every function of the app, split into groups. The element menu is your own list of up to %1$d functions: add, remove, reorder or replace them in Controls, Quick action menu. Each menu opens with the gesture you assign to it. While a menu is open, swipe right or left to move between items, or touch the screen and slide a finger to hear each item; double-tap to choose.</item>
+        <item quantity="one">The general menu has every function of the app, split into groups. The element menu is your own list of up to %1$d function: add, remove, reorder or replace them in Custom actions, Quick action menu. Each menu opens with the gesture you assign to it. While a menu is open, swipe right or left to move between items, or touch the screen and slide a finger to hear each item; double-tap to choose.</item>
+        <item quantity="other">The general menu has every function of the app, split into groups. The element menu is your own list of up to %1$d functions: add, remove, reorder or replace them in Custom actions, Quick action menu. Each menu opens with the gesture you assign to it. While a menu is open, swipe right or left to move between items, or touch the screen and slide a finger to hear each item; double-tap to choose.</item>
     </plurals>
 </resources>

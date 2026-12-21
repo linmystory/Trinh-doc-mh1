@@ -75,7 +75,6 @@ object Menus {
         GestureAction.COPY_UNIT to S.MENU_COPY_UNIT,
         GestureAction.COPY_FOCUSED to S.MENU_COPY,
         GestureAction.SPELL_FOCUSED to S.MENU_SPELL,
-        GestureAction.LABEL_FOCUSED to S.MENU_LABEL,
         GestureAction.DESCRIBE_FOCUSED to S.MENU_DESCRIBE,
         GestureAction.OCR_FOCUSED to S.MENU_OCR_FOCUSED,
         GestureAction.DESCRIBE_TECHNICAL to S.MENU_TECH_INFO,
@@ -122,7 +121,7 @@ object Menus {
     }
 
     /**
-     * Trình đơn của phần tử đang chọn: các chức năng của [layout] (mặc định là 12 mục như các bản trước), rồi mục "Chỉnh sửa văn bản"
+     * Trình đơn của phần tử đang chọn: các chức năng của [layout] (mặc định là 11 mục: các mục của bản trước trừ "Gắn hoặc sửa nhãn" đã gỡ), rồi mục "Chỉnh sửa văn bản"
      * khi [editable] (chỉ ở ô nhập), rồi các hành động tùy chỉnh của chính phần tử đó. Hai loại sau luôn nằm cuối và không tính vào
      * giới hạn của [layout].
      *

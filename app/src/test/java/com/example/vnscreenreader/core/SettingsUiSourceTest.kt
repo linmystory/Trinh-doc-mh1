@@ -1,6 +1,7 @@
 package com.example.vnscreenreader.core
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
@@ -49,6 +50,39 @@ class SettingsUiSourceTest {
             }
         }
         assertTrue("Tham chiếu tới chuỗi không tồn tại: $missing", missing.isEmpty())
+    }
+
+    @Test
+    fun theServiceToggleSitsAtTheTopOfTheMainListAndThereIsNoStartMenu() {
+        val text = File(mainDir(), "java/com/example/vnscreenreader/ui/AppRoot.kt").readText()
+        val toggle = text.indexOf("ServiceToggleSection()")
+        val firstMenu = text.indexOf("SettingsMenu.entries.forEach")
+        assertTrue("không thấy công tắc bật trình đọc ở danh sách chính", toggle >= 0)
+        assertTrue("công tắc phải nằm trước các menu", firstMenu > toggle)
+        assertFalse("menu Bắt đầu đã bỏ", text.contains("hub_start"))
+    }
+
+    @Test
+    fun theNotificationTimingAndTheTranslationEngineAreCompactListPickers() {
+        // Yêu cầu của người dùng: "Đọc thông báo khi nào" và "Công cụ dịch" là danh sách chọn gọn, không dàn các nút radio giữa trang.
+        val dir = File(mainDir(), "java/com/example/vnscreenreader/ui")
+        for ((file, title) in listOf("NotificationScreen.kt" to "nt_screen_title", "TranslationScreen.kt" to "tr_engine_title")) {
+            val text = File(dir, file).readText()
+            assertTrue("$file: $title phải dùng SettingPicker", Regex("""SettingPicker\(\s*title = stringResource\(R\.string\.$title\)""").containsMatchIn(text))
+            assertFalse("$file: $title không còn dùng SettingChoice", Regex("""SettingChoice\(\s*title = stringResource\(R\.string\.$title\)""").containsMatchIn(text))
+        }
+    }
+
+    @Test
+    fun theRetiredLabelFeatureLeavesNoCodeBehind() {
+        val main = mainDir()
+        val banned = listOf("CustomLabelStore", "CustomLabels", "LabelEditorActivity", "LABEL_FOCUSED", "LateBinding")
+        val files = kotlinSources(main) + File(main, "AndroidManifest.xml")
+        val found = files.flatMap { file ->
+            val text = file.readText()
+            banned.filter { it in text }.map { "${file.name}: $it" }
+        }
+        assertTrue("Còn dấu vết của chức năng Nhãn của tôi: $found", found.isEmpty())
     }
 
     @Test

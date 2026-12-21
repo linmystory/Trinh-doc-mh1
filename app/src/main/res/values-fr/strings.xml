@@ -5,7 +5,6 @@
     <string name="service_description">Lit l\'écran à voix haute avec des gestes personnalisables, un traitement des événements à faible latence et un système de modules à base de scripts.</string>
     <string name="service_toggle_hint">Touchez l\'interrupteur pour ouvrir les paramètres d\'accessibilité, choisissez « %1$s », puis activez ou désactivez le service.</string>
     <string name="accessibility_settings_unavailable">Impossible d\'ouvrir les paramètres d\'accessibilité sur cet appareil. Ouvrez-les manuellement : Paramètres → Accessibilité.</string>
-    <string name="label_editor_title">Étiqueter un élément</string>
     <string name="search_title">Rechercher du texte à l\'écran</string>
     <string name="overlay_title">Cadre de focus du lecteur d\'écran</string>
     <string name="sp_password_field">Champ de mot de passe</string>
@@ -75,10 +74,6 @@
     <string name="msg_nothing_to_repeat">Rien à répéter</string>
     <string name="msg_opening_search">Ouverture de la recherche</string>
     <string name="msg_opening_settings">Ouverture des paramètres</string>
-    <string name="msg_label_nothing">Aucun élément sélectionné à étiqueter</string>
-    <string name="msg_label_no_id">Cet élément n\'a pas d\'identifiant, il ne peut pas être étiqueté</string>
-    <string name="msg_label_opening">Ouverture de l\'éditeur d\'étiquettes</string>
-    <string name="msg_label_failed">Impossible d\'ouvrir l\'éditeur d\'étiquettes</string>
     <string name="msg_nothing_to_read">Rien à lire à l\'écran</string>
     <string name="msg_clipboard_unavailable">Impossible d\'accéder au presse-papiers</string>
     <string name="msg_copied">Copié</string>
@@ -118,7 +113,6 @@
     <string name="menu_long_click">Appui long</string>
     <string name="menu_copy">Copier le texte</string>
     <string name="menu_spell">Lire caractère par caractère</string>
-    <string name="menu_label">Ajouter ou modifier l\'étiquette</string>
     <string name="menu_describe">Décrire l\'image</string>
     <string name="g_swipe_up">Balayer vers le haut</string>
     <string name="g_swipe_down">Balayer vers le bas</string>
@@ -180,7 +174,6 @@
     <string name="ga_long_click">Appui long sur l\'élément sélectionné</string>
     <string name="ga_ocr_screen">Lire le texte à l\'écran (OCR)</string>
     <string name="ga_describe_focused">Décrire l\'image de l\'élément sélectionné</string>
-    <string name="ga_label_focused">Étiqueter l\'élément sélectionné</string>
     <string name="plugin_skipad_name">Passer les publicités</string>
     <string name="plugin_skipad_desc">Trouve et touche le bouton « Passer » des publicités sur l\'écran actuel.</string>
     <string name="plugin_skipad_done">Publicité passée</string>
@@ -199,10 +192,8 @@
     <string name="store_err_builtin_id">l\'id « %1$s » entre en conflit avec un module intégré</string>
     <string name="store_err_save">Impossible d\'enregistrer le script</string>
     <string name="store_err_dir">Impossible de créer le dossier de stockage</string>
-    <string name="hub_control">Commandes</string>
+    <string name="hub_control">Actions personnalisées</string>
     <string name="hub_help">Aide</string>
-    <string name="sec_status">État et autorisations</string>
-    <string name="sec_status_sum">Activer le service, batterie, autorisations</string>
     <string name="sec_voice">Voix (TTS)</string>
     <string name="sec_voice_sum">Vitesse, hauteur, moteur TTS, langue</string>
     <string name="sec_feedback">Son et vibration</string>
@@ -213,8 +204,6 @@
     <string name="sec_menus_general_sum">Comment l\'ouvrir et toutes ses fonctions, par groupes</string>
     <string name="sec_menus_quick">Menu d\'actions rapides</string>
     <string name="sec_menus_quick_sum">Votre menu de l\'élément : ajoutez, retirez, réordonnez ou remplacez des fonctions</string>
-    <string name="sec_labels">Mes étiquettes</string>
-    <string name="sec_labels_sum">Étiquettes que vous avez données aux boutons</string>
     <string name="sec_plugins">Modules et scripts</string>
     <string name="sec_plugins_sum">Activer/désactiver, charger des scripts JSON</string>
     <string name="sec_help">Guide et limites</string>
@@ -263,12 +252,11 @@
     <string name="rd_unlabeled_head">Éléments sans libellé</string>
     <string name="rd_unlabeled_intro">Quand une application ne libelle pas un bouton, le lecteur procède dans cet ordre, sans capture d\'écran :</string>
     <string name="rd_unlabeled_1">1. Le libellé de l\'application (description, texte, libellé lié, infobulle).</string>
-    <string name="rd_unlabeled_2">2. Une étiquette que vous avez attribuée (voir « Mes étiquettes »).</string>
-    <string name="rd_unlabeled_3">3. Le texte des éléments enfants du bouton.</string>
-    <string name="rd_unlabeled_4">4. Une déduction d\'après le nom technique, par exemple « btn_close » devient « fermer », annoncée comme « libellé deviné ».</string>
-    <string name="rd_unlabeled_5">5. Rien trouvé : lit « bouton, sans libellé » pour que vous puissiez quand même l\'activer.</string>
+    <string name="rd_unlabeled_2">2. Le texte des éléments enfants du bouton.</string>
+    <string name="rd_unlabeled_3">3. Une déduction d\'après le nom technique, par exemple « btn_close » devient « fermer », annoncée comme « libellé deviné ».</string>
+    <string name="rd_unlabeled_4">4. Rien trouvé : lit « bouton, sans libellé » pour que vous puissiez quand même l\'activer.</string>
     <string name="rd_ai_head">Fonctions attribuées aux gestes</string>
-    <string name="rd_ai_body">Ouvrez « Gestes personnalisés » pour attribuer : Lire le texte à l\'écran (OCR), Décrire l\'image de l\'élément sélectionné et Étiqueter l\'élément sélectionné. Les deux premières prennent une capture d\'écran traitée sur le téléphone.</string>
+    <string name="rd_ai_body">Ouvrez « Gestes personnalisés » pour attribuer : Lire le texte à l\'écran (OCR) et Décrire l\'image de l\'élément sélectionné. Les deux prennent une capture d\'écran traitée sur le téléphone.</string>
     <string name="hp_title">Guide et limites</string>
     <string name="hp_basic_head">Utilisation de base</string>
     <string name="hp_basic_1">Touchez l\'écran avec un doigt pour entendre l\'élément. Balayez vers la droite/gauche pour changer d\'élément. Touchez deux fois n\'importe où pour activer l\'élément qui vient d\'être lu.</string>
@@ -285,11 +273,6 @@
     <string name="mn_global_head">Menu général</string>
     <string name="mn_local_head">Menu de l\'élément</string>
     <string name="mn_local_extra">Les actions de l\'application s\'ajoutent à la fin. Les éléments d\'édition n\'apparaissent que dans les champs de saisie.</string>
-    <string name="lb_title">Mes étiquettes</string>
-    <string name="lb_intro">Étiquetez les boutons que l\'application a oublié de nommer : sélectionnez le bouton, puis utilisez le geste attribué à « Étiqueter l\'élément sélectionné » (voir Gestes personnalisés). L\'étiquette est mémorisée pour ce bouton à chaque ouverture de l\'application.</string>
-    <string name="lb_empty">Aucune étiquette pour l\'instant.</string>
-    <string name="lb_delete_desc">Supprimer l\'étiquette %1$s</string>
-    <string name="lb_delete_this">Supprimer cette étiquette</string>
     <string name="gs_one_finger">Un doigt</string>
     <string name="gs_reset">Rétablir les valeurs par défaut</string>
     <string name="gs_two_step">(deux étapes)</string>
@@ -307,10 +290,6 @@
     <string name="pl_installed">Module installé : %1$s</string>
     <string name="pl_error">Erreur : %1$s</string>
     <string name="pl_unknown">inconnue</string>
-    <string name="le_element">Bouton : %1$s</string>
-    <string name="le_field">Libellé à lire</string>
-    <string name="le_save">Enregistrer l\'étiquette</string>
-    <string name="le_clear">Supprimer l\'étiquette</string>
     <string name="ss_field">Texte à chercher (accents facultatifs)</string>
     <string name="ss_find">Rechercher</string>
     <string name="gran_paragraph">paragraphe</string>
@@ -543,8 +522,8 @@
     <string name="hub_content">Contenu lu</string>
     <string name="rd_g_hints">Conseils et niveau de détail</string>
     <string name="sec_touch_typing">Toucher et saisie</string>
-    <string name="sec_notif">Notifications et événements</string>
-    <string name="sec_notif_sum">Notifications, appelants, position</string>
+    <string name="sec_notif">Notifications</string>
+    <string name="sec_notif_sum">Notifications, quand lire, mots-clés bloqués</string>
     <string name="nt_quiet_head">Ne pas lire automatiquement quand</string>
     <string name="nt_finger_title">Un doigt est sur l\'écran</string>
     <string name="nt_finger_desc">Ignorées pendant que vous touchez l\'écran, pour ne pas couper votre exploration.</string>
@@ -560,7 +539,7 @@
     <string name="nt_white_desc">Un mot ou une expression par ligne. Une notification qui en contient un est toujours lue, même si la lecture des notifications est désactivée ou si une situation silencieuse s\'applique, sauf lorsque l\'écran est éteint. La liste à ne jamais lire est prioritaire.</string>
     <string name="sec_backup">Sauvegarde et restauration</string>
     <string name="sec_backup_sum">Enregistrer ou restaurer tous les réglages dans un fichier</string>
-    <string name="bk_intro">Enregistre vos réglages, gestes, gestes par application, menu de l\'élément personnalisé et étiquettes personnalisées dans un fichier texte à l\'endroit de votre choix. N\'inclut ni les extensions, ni le journal d\'erreurs, ni le choix du moteur vocal.</string>
+    <string name="bk_intro">Enregistre vos réglages, gestes, gestes par application et menu de l\'élément personnalisé dans un fichier texte à l\'endroit de votre choix. N\'inclut ni les extensions, ni le journal d\'erreurs, ni le choix du moteur vocal.</string>
     <string name="bk_export">Enregistrer les réglages dans un fichier</string>
     <string name="bk_import">Restaurer les réglages depuis un fichier</string>
     <string name="bk_confirm_title">Restaurer les réglages ?</string>
@@ -633,7 +612,6 @@
     <string name="perm_name_contacts">Noms des appelants depuis les contacts</string>
     <string name="perm_name_location">Dire ma position</string>
     <string name="perm_location_here_rationale">Pour dire où vous êtes, l\'application ne demande votre position au téléphone que lorsque vous le lui demandez. La conversion d\'une position en adresse est faite par le service de localisation du téléphone, qui peut contacter son fournisseur via internet.</string>
-    <string name="nt_events_head">Appels et position</string>
     <string name="rd_call_title">Annoncer les appels entrants</string>
     <string name="rd_call_desc">Quand le téléphone sonne, dit qui appelle. Nécessite l\'autorisation de voir l\'état du téléphone et les numéros d\'appel. L\'application demande ensuite, en option, l\'autorisation de lire les contacts : si vous l\'accordez, le nom du contact est dit à la place du numéro, sinon seulement le numéro. Désactivé par défaut.</string>
     <string name="rd_location_title">Autoriser à dire ma position</string>
@@ -644,7 +622,7 @@
     <string name="msg_call_incoming">Appel entrant</string>
     <string name="msg_call_from">Appel entrant de %1$s</string>
     <string name="msg_call_hidden">Appel entrant d\'un numéro inconnu ou masqué</string>
-    <string name="msg_loc_off">La fonction de position est désactivée. Activez-la dans Notifications et événements.</string>
+    <string name="msg_loc_off">La fonction de position est désactivée. Activez-la dans Outils et modules, rubrique Position.</string>
     <string name="msg_loc_no_perm">L\'autorisation de localisation n\'est pas accordée</string>
     <string name="msg_loc_searching">Recherche de votre position</string>
     <string name="msg_loc_failed">Impossible d\'obtenir votre position. Vérifiez que la localisation est activée, approchez-vous d\'une fenêtre ou sortez, puis réessayez.</string>
@@ -659,7 +637,7 @@
     <string name="msg_restore_none">Rien à restaurer</string>
     <string name="msg_restore_not_empty">Le champ contient déjà du texte, rien n\'a été restauré</string>
     <string name="hp_more_head">Appels, position et effacement d\'un champ</string>
-    <string name="hp_more_body">Les appels entrants sont annoncés par numéro, ou par nom du contact si vous autorisez aussi la lecture des contacts (un seul interrupteur, désactivé par défaut ; les autorisations ne sont demandées qu\'à l\'activation). Dire ma position actuelle (Alt+G, ou un geste que vous attribuez) lit l\'adresse et la précision ; activez-la d\'abord dans Notifications et événements. Effacer tout le texte du champ sélectionné se fait avec Alt+X, et Alt+Maj+X restaure ce qui vient d\'être effacé si le champ est encore vide. Les champs de mot de passe ne sont jamais effacés ni mémorisés.</string>
+    <string name="hp_more_body">Les appels entrants sont annoncés par numéro, ou par nom du contact si vous autorisez aussi la lecture des contacts (un seul interrupteur, dans Outils et modules, rubrique Appels, désactivé par défaut ; les autorisations ne sont demandées qu\'à l\'activation). Dire ma position actuelle (Alt+G, ou un geste que vous attribuez) lit l\'adresse et la précision ; activez-la d\'abord dans Outils et modules, rubrique Position. Effacer tout le texte du champ sélectionné se fait avec Alt+X, et Alt+Maj+X restaure ce qui vient d\'être effacé si le champ est encore vide. Les champs de mot de passe ne sont jamais effacés ni mémorisés.</string>
     <string name="hp_voice_head">Deux moteurs vocaux</string>
     <string name="hp_voice_body">Dans Voix, choisissez \"les deux moteurs\" pour qu\'un moteur lise la langue de l\'application (par exemple le vietnamien) et l\'autre une seconde langue (par exemple l\'anglais). Un texte mêlant les deux est découpé par mot ou par phrase et lu à tour de rôle, sans chevauchement. Le geste \"changer de mode vocal\" bascule rapidement entre un et deux moteurs. La détection de la langue est une estimation : les noms propres et les mots très courts peuvent être lus avec la mauvaise voix.</string>
     <string name="rd_diag_copy_failed">Impossible de copier le journal</string>
@@ -678,13 +656,21 @@
     <string name="gs_swipe_profile_controls">Changer de contrôle de lecture et de page (par défaut)</string>
     <string name="hp_std_head">Gestes par défaut</string>
     <string name="hp_std_body">Glisser vers le haut puis la gauche : Accueil. Glisser vers le bas puis la gauche : Retour. Glisser vers la gauche puis le haut : Applications récentes. Glisser vers la droite puis le bas : Notifications. Glisser vers le bas puis la droite : menu général. Glisser vers le haut puis la droite : menu de l\'élément. Glisser vers la gauche puis le bas : rechercher du texte à l\'écran. Toucher à deux doigts : arrêter la lecture. Toucher deux fois à deux doigts : lire ou mettre en pause la musique ou la vidéo. Toucher trois fois à deux doigts : lire à partir de l\'élément sélectionné. Toucher à trois doigts : menu général. Toucher deux fois à trois doigts : copier le texte de l\'élément sélectionné. Toucher trois fois à trois doigts : coller dans le champ de saisie. Trois doigts, double appui prolongé : couper le texte du champ de saisie. Balayer vers le bas ou vers le haut à trois doigts : changer de contrôle de lecture. Tous les gestes peuvent être réattribués dans Gestes personnalisés, où vous pouvez aussi rétablir les valeurs par défaut.</string>
-    <string name="hub_start">Pour commencer</string>
-    <string name="hub_audio">Voix et son</string>
+    <string name="hub_audio">Outils TTS et sons d\'alerte</string>
     <string name="hub_audio_sum">Voix de lecture, sons, vibrations</string>
     <string name="hub_content_sum">Éléments, focus, notifications</string>
     <string name="hub_control_sum">Gestes, menus, saisie, touches physiques</string>
-    <string name="hub_tools">Outils</string>
-    <string name="hub_tools_sum">Étiquettes, modules, sauvegarde, journaux</string>
+    <string name="hub_tools">Outils et modules</string>
+    <string name="hub_tools_sum">Batterie, caméra, appels, position, traduction, modules, sauvegarde, journaux</string>
+    <string name="sec_battery">Optimisation de la batterie</string>
+    <string name="sec_battery_sum">Garder le service actif, sans arrêt automatique pour économiser la batterie</string>
+    <string name="sec_camera">Caméra</string>
+    <string name="sec_camera_sum">Autorisation de la caméra pour lire le texte, les objets et les couleurs</string>
+    <string name="sec_calls">Appels</string>
+    <string name="sec_calls_sum">Annoncer les appels entrants, autorisations téléphone et contacts</string>
+    <string name="sec_location">Position</string>
+    <string name="sec_location_sum">Dire ma position actuelle, autorisation de localisation</string>
+    <string name="st_battery_unavailable">Impossible d\'ouvrir les paramètres d\'optimisation de la batterie sur cet appareil. Ouvrez-les manuellement dans les Paramètres du téléphone.</string>
     <string name="sec_read_elements">Façon de lire les éléments</string>
     <string name="sec_read_elements_sum">Emoji, images sans étiquette, indications, niveau de détail</string>
     <string name="sec_focus">Focus</string>
@@ -921,7 +907,7 @@
     <string name="ga_translate_screen">Traduire tout l\'écran</string>
     <string name="msg_tr_on">Traduction automatique activée</string>
     <string name="msg_tr_off">Traduction automatique désactivée</string>
-    <string name="msg_tr_need_setup">La traduction n\'est pas prête. Ouvrez les réglages, Traduction automatique, pour télécharger un pack de langue ou autoriser l\'IA en ligne</string>
+    <string name="msg_tr_need_setup">La traduction n\'est pas prête. Ouvrez les réglages, Outils et modules, Traduction automatique, pour télécharger un pack de langue ou autoriser l\'IA en ligne</string>
     <string name="msg_tr_working">Traduction en cours</string>
     <string name="msg_tr_nothing">Rien à traduire</string>
     <string name="msg_tr_failed">Traduction impossible</string>
@@ -1011,11 +997,6 @@
         <item quantity="many">%1$s : %2$d caractères maximum</item>
         <item quantity="other">%1$s : %2$d caractères maximum</item>
     </plurals>
-    <plurals name="lb_limits">
-        <item quantity="one">Seuls les boutons ayant un identifiant interne peuvent être étiquetés. %1$d étiquette au maximum.</item>
-        <item quantity="many">Seuls les boutons ayant un identifiant interne peuvent être étiquetés. %1$d étiquettes au maximum.</item>
-        <item quantity="other">Seuls les boutons ayant un identifiant interne peuvent être étiquetés. %1$d étiquettes au maximum.</item>
-    </plurals>
     <plurals name="gs_n_fingers">
         <item quantity="one">%1$d doigt</item>
         <item quantity="many">%1$d doigts</item>
@@ -1032,8 +1013,8 @@
         <item quantity="other">Le menu contient déjà %1$d fonctions, le maximum. Retirez-en ou remplacez-en une pour en ajouter une autre.</item>
     </plurals>
     <plurals name="hp_menus_body">
-        <item quantity="one">Le menu général contient toutes les fonctions de l\'application, réparties en groupes. Le menu de l\'élément est votre propre liste de %1$d fonction au maximum : ajoutez, retirez, réordonnez ou remplacez-les dans Commandes, Menu d\'actions rapides. Chaque menu s\'ouvre avec le geste que vous lui attribuez. Lorsqu\'un menu est ouvert, balayez vers la droite ou la gauche pour changer d\'élément, ou touchez l\'écran et faites glisser un doigt pour entendre chaque élément ; appuyez deux fois pour choisir.</item>
-        <item quantity="many">Le menu général contient toutes les fonctions de l\'application, réparties en groupes. Le menu de l\'élément est votre propre liste de %1$d fonctions au maximum : ajoutez, retirez, réordonnez ou remplacez-les dans Commandes, Menu d\'actions rapides. Chaque menu s\'ouvre avec le geste que vous lui attribuez. Lorsqu\'un menu est ouvert, balayez vers la droite ou la gauche pour changer d\'élément, ou touchez l\'écran et faites glisser un doigt pour entendre chaque élément ; appuyez deux fois pour choisir.</item>
-        <item quantity="other">Le menu général contient toutes les fonctions de l\'application, réparties en groupes. Le menu de l\'élément est votre propre liste de %1$d fonctions au maximum : ajoutez, retirez, réordonnez ou remplacez-les dans Commandes, Menu d\'actions rapides. Chaque menu s\'ouvre avec le geste que vous lui attribuez. Lorsqu\'un menu est ouvert, balayez vers la droite ou la gauche pour changer d\'élément, ou touchez l\'écran et faites glisser un doigt pour entendre chaque élément ; appuyez deux fois pour choisir.</item>
+        <item quantity="one">Le menu général contient toutes les fonctions de l\'application, réparties en groupes. Le menu de l\'élément est votre propre liste de %1$d fonction au maximum : ajoutez, retirez, réordonnez ou remplacez-les dans Actions personnalisées, Menu d\'actions rapides. Chaque menu s\'ouvre avec le geste que vous lui attribuez. Lorsqu\'un menu est ouvert, balayez vers la droite ou la gauche pour changer d\'élément, ou touchez l\'écran et faites glisser un doigt pour entendre chaque élément ; appuyez deux fois pour choisir.</item>
+        <item quantity="many">Le menu général contient toutes les fonctions de l\'application, réparties en groupes. Le menu de l\'élément est votre propre liste de %1$d fonctions au maximum : ajoutez, retirez, réordonnez ou remplacez-les dans Actions personnalisées, Menu d\'actions rapides. Chaque menu s\'ouvre avec le geste que vous lui attribuez. Lorsqu\'un menu est ouvert, balayez vers la droite ou la gauche pour changer d\'élément, ou touchez l\'écran et faites glisser un doigt pour entendre chaque élément ; appuyez deux fois pour choisir.</item>
+        <item quantity="other">Le menu général contient toutes les fonctions de l\'application, réparties en groupes. Le menu de l\'élément est votre propre liste de %1$d fonctions au maximum : ajoutez, retirez, réordonnez ou remplacez-les dans Actions personnalisées, Menu d\'actions rapides. Chaque menu s\'ouvre avec le geste que vous lui attribuez. Lorsqu\'un menu est ouvert, balayez vers la droite ou la gauche pour changer d\'élément, ou touchez l\'écran et faites glisser un doigt pour entendre chaque élément ; appuyez deux fois pour choisir.</item>
     </plurals>
 </resources>

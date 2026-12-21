@@ -101,11 +101,14 @@ class MenuLayout private constructor(private val saved: List<GestureAction>?) {
         /** Chuỗi lưu dài hơn mức này chắc chắn hỏng (12 tên chức năng chỉ cỡ vài trăm ký tự): chỉ đọc phần đầu. */
         private const val MAX_RAW_CHARS = 1_000
 
-        /** Trình đơn phần tử mặc định: đúng 12 mục và thứ tự của các bản trước. */
+        /**
+         * Trình đơn phần tử mặc định: 11 mục, theo thứ tự của các bản trước. Từ 2.37.0 không còn mục "Gắn hoặc sửa nhãn" (tính năng
+         * nhãn tự gán đã gỡ), nên còn một chỗ trống so với giới hạn [MAX_ITEMS].
+         */
         val DEFAULT_ACTIONS: List<GestureAction> = listOf(
             GestureAction.ACTIVATE, GestureAction.LONG_CLICK_FOCUSED, GestureAction.UNIT_NEXT, GestureAction.UNIT_PREVIOUS,
             GestureAction.CYCLE_GRANULARITY, GestureAction.COPY_UNIT, GestureAction.COPY_FOCUSED, GestureAction.SPELL_FOCUSED,
-            GestureAction.LABEL_FOCUSED, GestureAction.DESCRIBE_FOCUSED, GestureAction.OCR_FOCUSED, GestureAction.DESCRIBE_TECHNICAL,
+            GestureAction.DESCRIBE_FOCUSED, GestureAction.OCR_FOCUSED, GestureAction.DESCRIBE_TECHNICAL,
         )
 
         val DEFAULT: MenuLayout = MenuLayout(null)

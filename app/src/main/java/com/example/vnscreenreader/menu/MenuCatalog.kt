@@ -40,7 +40,7 @@ enum class MenuGroup(val kind: MenuKind, val actions: List<GestureAction>) {
         MenuKind.GROUP_ELEMENT,
         listOf(
             GestureAction.ACTIVATE, GestureAction.LONG_CLICK_FOCUSED, GestureAction.COPY_FOCUSED, GestureAction.COPY_UNIT,
-            GestureAction.LABEL_FOCUSED, GestureAction.DESCRIBE_FOCUSED, GestureAction.OCR_FOCUSED, GestureAction.DESCRIBE_TECHNICAL,
+            GestureAction.DESCRIBE_FOCUSED, GestureAction.OCR_FOCUSED, GestureAction.DESCRIBE_TECHNICAL,
             GestureAction.SLIDER_UP, GestureAction.SLIDER_DOWN, GestureAction.SLIDER_TO_END,
         ),
     ),

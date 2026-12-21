@@ -37,8 +37,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Trang "Dịch tự động": bật/tắt, ngôn ngữ nguồn (Tự động hoặc cố định) và đích (luôn có tiếng Việt), công cụ dịch, cách đọc bản dịch, đồng ý riêng cho AI đám mây
- * và quản lý gói ngôn ngữ trên máy. Cài đặt lưu qua [SettingsRepository] (dịch vụ đọc có hiệu lực ngay); việc tải/xóa gói chạy ở luồng nền.
+ * Trang "Dịch tự động" (trong "Công cụ và tiện ích" từ v2.37.0): bật/tắt, ngôn ngữ nguồn (Tự động hoặc cố định) và đích (luôn có tiếng Việt), công cụ dịch
+ * (chọn trong danh sách), cách đọc bản dịch, đồng ý riêng cho AI đám mây và quản lý gói ngôn ngữ trên máy. Cài đặt lưu qua [SettingsRepository] (dịch vụ đọc có hiệu lực ngay); việc tải/xóa gói chạy ở luồng nền.
  *
  * Quyền riêng tư: mục "gửi chữ tới AI đám mây" chỉ hiện công tắc khi AI đám mây đã bật và có khóa; đồng ý lưu riêng cho từng nhà cung cấp
  * ([CloudSettingsStore.translationAllowed]) và tự thu hồi khi xóa khóa.
@@ -125,7 +125,8 @@ fun TranslationScreen() {
             },
         )
 
-        SettingChoice(
+        // Công cụ dịch: một nút ghi lựa chọn hiện tại, chạm mở danh sách chọn (SettingPicker) thay vì dàn cả bốn nút chọn giữa trang.
+        SettingPicker(
             title = stringResource(R.string.tr_engine_title),
             description = stringResource(R.string.tr_engine_desc),
             options = listOf(

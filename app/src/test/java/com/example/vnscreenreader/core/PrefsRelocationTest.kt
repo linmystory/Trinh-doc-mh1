@@ -61,7 +61,7 @@ class PrefsRelocationTest {
         fun count(prefix: String) = calls.count { it.startsWith(prefix) }
     }
 
-    private val name = "custom_labels"
+    private val name = "cloud_prefs"
 
     @Test
     fun aLockedDeviceTouchesNothingAndIsNotMarkedDone() {
@@ -231,29 +231,29 @@ class PrefsRelocationTest {
 
     @Test
     fun eachStoreIsSettledIndependently() {
-        val site = FakeSite(oldHas = setOf("custom_labels", "plugin_prefs"))
+        val site = FakeSite(oldHas = setOf("cloud_prefs", "plugin_prefs"))
         site.moveResult = true
         val relocation = PrefsRelocation()
 
-        assertTrue(relocation.settle("custom_labels", site))
-        // "plugin_prefs" chưa được xét: làm xong "custom_labels" không được coi là làm xong cả hai.
+        assertTrue(relocation.settle("cloud_prefs", site))
+        // "plugin_prefs" chưa được xét: làm xong "cloud_prefs" không được coi là làm xong cả hai.
         assertTrue("plugin_prefs" in site.old)
         assertTrue(relocation.settle("plugin_prefs", site))
-        assertEquals(setOf("custom_labels", "plugin_prefs"), site.new)
+        assertEquals(setOf("cloud_prefs", "plugin_prefs"), site.new)
         assertTrue(site.old.isEmpty())
     }
 
     @Test
     fun aFailureOnOneStoreDoesNotBlockTheOther() {
-        val site = FakeSite(oldHas = setOf("custom_labels", "plugin_prefs"))
+        val site = FakeSite(oldHas = setOf("cloud_prefs", "plugin_prefs"))
         val relocation = PrefsRelocation()
         site.moveError = IllegalStateException("hỏng")
-        assertFalse(relocation.settle("custom_labels", site))
+        assertFalse(relocation.settle("cloud_prefs", site))
         site.moveError = null
 
         assertTrue(relocation.settle("plugin_prefs", site))
         assertTrue("plugin_prefs" in site.new)
-        assertTrue("custom_labels" in site.old)
+        assertTrue("cloud_prefs" in site.old)
     }
 
     @Test

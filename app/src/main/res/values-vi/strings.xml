@@ -5,7 +5,6 @@
     <string name="service_description">Đọc to nội dung màn hình bằng tiếng Việt với cử chỉ tùy biến, xử lý sự kiện nền độ trễ thấp và hệ thống tiện ích (plugin) dạng script.</string>
     <string name="service_toggle_hint">Chạm vào công tắc để mở Cài đặt Hỗ trợ tiếp cận, chọn \"%1$s\" rồi bật hoặc tắt dịch vụ.</string>
     <string name="accessibility_settings_unavailable">Không mở được Cài đặt Hỗ trợ tiếp cận trên thiết bị này. Hãy mở thủ công: Cài đặt → Hỗ trợ tiếp cận.</string>
-    <string name="label_editor_title">Gắn nhãn phần tử</string>
     <string name="search_title">Tìm chữ trên màn hình</string>
     <string name="overlay_title">Khung viền đọc màn hình</string>
     <string name="sp_password_field">Ô nhập mật khẩu</string>
@@ -75,10 +74,6 @@
     <string name="msg_nothing_to_repeat">Chưa có gì để lặp lại</string>
     <string name="msg_opening_search">Mở ô tìm chữ</string>
     <string name="msg_opening_settings">Mở cài đặt</string>
-    <string name="msg_label_nothing">Chưa chọn phần tử nào để gắn nhãn</string>
-    <string name="msg_label_no_id">Phần tử này không có mã định danh nên không gắn nhãn được</string>
-    <string name="msg_label_opening">Mở màn hình gắn nhãn</string>
-    <string name="msg_label_failed">Không mở được màn hình gắn nhãn</string>
     <string name="msg_nothing_to_read">Màn hình không có gì để đọc</string>
     <string name="msg_clipboard_unavailable">Không truy cập được bộ nhớ tạm</string>
     <string name="msg_copied">Đã sao chép</string>
@@ -118,7 +113,6 @@
     <string name="menu_long_click">Nhấn giữ</string>
     <string name="menu_copy">Sao chép chữ</string>
     <string name="menu_spell">Đọc từng ký tự</string>
-    <string name="menu_label">Gắn hoặc sửa nhãn</string>
     <string name="menu_describe">Mô tả hình ảnh</string>
     <string name="g_swipe_up">Vuốt lên</string>
     <string name="g_swipe_down">Vuốt xuống</string>
@@ -180,7 +174,6 @@
     <string name="ga_long_click">Nhấn giữ phần tử đang chọn</string>
     <string name="ga_ocr_screen">Đọc chữ trên màn hình (OCR)</string>
     <string name="ga_describe_focused">Mô tả hình ảnh của phần tử đang chọn</string>
-    <string name="ga_label_focused">Gắn nhãn cho phần tử đang chọn</string>
     <string name="plugin_skipad_name">Bỏ qua quảng cáo</string>
     <string name="plugin_skipad_desc">Tìm và nhấn nút Bỏ qua / Skip quảng cáo trên màn hình hiện tại.</string>
     <string name="plugin_skipad_done">Đã bỏ qua quảng cáo</string>
@@ -199,10 +192,8 @@
     <string name="store_err_builtin_id">id \"%1$s\" trùng với tiện ích dựng sẵn</string>
     <string name="store_err_save">Không lưu được script</string>
     <string name="store_err_dir">Không tạo được thư mục lưu trữ</string>
-    <string name="hub_control">Điều khiển</string>
+    <string name="hub_control">Hành động tùy chỉnh</string>
     <string name="hub_help">Trợ giúp</string>
-    <string name="sec_status">Trạng thái và quyền</string>
-    <string name="sec_status_sum">Bật dịch vụ, pin, quyền</string>
     <string name="sec_voice">Giọng nói (TTS)</string>
     <string name="sec_voice_sum">Tốc độ, cao độ, công cụ TTS, ngôn ngữ</string>
     <string name="sec_feedback">Âm báo và rung</string>
@@ -213,8 +204,6 @@
     <string name="sec_menus_general_sum">Cách mở và mọi chức năng của trình đơn, chia theo nhóm</string>
     <string name="sec_menus_quick">Trình đơn hành động nhanh</string>
     <string name="sec_menus_quick_sum">Trình đơn phần tử của riêng bạn: thêm, bớt, đổi thứ tự, thay chức năng</string>
-    <string name="sec_labels">Nhãn của tôi</string>
-    <string name="sec_labels_sum">Nhãn tự gán cho nút</string>
     <string name="sec_plugins">Tiện ích và kịch bản</string>
     <string name="sec_plugins_sum">Bật/tắt, nạp script JSON</string>
     <string name="sec_help">Hướng dẫn và giới hạn</string>
@@ -263,12 +252,11 @@
     <string name="rd_unlabeled_head">Phần tử không có nhãn</string>
     <string name="rd_unlabeled_intro">Khi một nút không được ứng dụng gắn nhãn, trình đọc xử lý theo thứ tự sau, không cần chụp màn hình:</string>
     <string name="rd_unlabeled_1">1. Nhãn của ứng dụng (mô tả, chữ, nhãn liên kết, gợi ý công cụ).</string>
-    <string name="rd_unlabeled_2">2. Nhãn do bạn tự gán (mục \"Nhãn của tôi\").</string>
-    <string name="rd_unlabeled_3">3. Chữ của các phần tử con bên trong nút.</string>
-    <string name="rd_unlabeled_4">4. Đoán theo tên kỹ thuật của nút, ví dụ \"btn_close\" thành \"đóng\", và báo \"nhãn đoán\".</string>
-    <string name="rd_unlabeled_5">5. Không có gì: đọc \"nút không có nhãn\" để bạn vẫn nhấn được.</string>
+    <string name="rd_unlabeled_2">2. Chữ của các phần tử con bên trong nút.</string>
+    <string name="rd_unlabeled_3">3. Đoán theo tên kỹ thuật của nút, ví dụ \"btn_close\" thành \"đóng\", và báo \"nhãn đoán\".</string>
+    <string name="rd_unlabeled_4">4. Không có gì: đọc \"nút không có nhãn\" để bạn vẫn nhấn được.</string>
     <string name="rd_ai_head">Chức năng gán vào cử chỉ</string>
-    <string name="rd_ai_body">Vào mục \"Cử chỉ tùy chỉnh\" để gán: Đọc chữ trên màn hình (OCR), Mô tả hình ảnh của phần tử đang chọn và Gắn nhãn cho phần tử đang chọn. Hai chức năng đầu có chụp màn hình để xử lý ngay trên máy.</string>
+    <string name="rd_ai_body">Vào mục \"Cử chỉ tùy chỉnh\" để gán: Đọc chữ trên màn hình (OCR) và Mô tả hình ảnh của phần tử đang chọn. Cả hai đều chụp màn hình để xử lý ngay trên máy.</string>
     <string name="hp_title">Hướng dẫn và giới hạn</string>
     <string name="hp_basic_head">Cách dùng cơ bản</string>
     <string name="hp_basic_1">Chạm một ngón lên màn hình để nghe phần tử đó. Vuốt phải/trái để chuyển phần tử. Chạm hai lần ở bất kỳ đâu để nhấn phần tử vừa nghe.</string>
@@ -285,11 +273,6 @@
     <string name="mn_global_head">Trình đơn chung</string>
     <string name="mn_local_head">Trình đơn của phần tử</string>
     <string name="mn_local_extra">Cuối trình đơn có thêm hành động riêng của ứng dụng. Mục chỉnh sửa văn bản chỉ hiện ở ô nhập liệu.</string>
-    <string name="lb_title">Nhãn của tôi</string>
-    <string name="lb_intro">Gán nhãn cho nút mà ứng dụng quên đặt tên: chọn nút đó, rồi dùng cử chỉ được gán cho \"Gắn nhãn cho phần tử đang chọn\" (mục Cử chỉ tùy chỉnh). Nhãn được nhớ cho đúng nút ở mọi lần mở ứng dụng.</string>
-    <string name="lb_empty">Chưa có nhãn nào.</string>
-    <string name="lb_delete_desc">Xóa nhãn %1$s</string>
-    <string name="lb_delete_this">Xóa nhãn này</string>
     <string name="gs_one_finger">Một ngón</string>
     <string name="gs_reset">Khôi phục cài đặt mặc định</string>
     <string name="gs_two_step">(hai bước)</string>
@@ -307,10 +290,6 @@
     <string name="pl_installed">Đã cài tiện ích: %1$s</string>
     <string name="pl_error">Lỗi: %1$s</string>
     <string name="pl_unknown">không xác định</string>
-    <string name="le_element">Nút: %1$s</string>
-    <string name="le_field">Nhãn sẽ được đọc</string>
-    <string name="le_save">Lưu nhãn</string>
-    <string name="le_clear">Xóa nhãn</string>
     <string name="ss_field">Chữ cần tìm (không cần gõ dấu)</string>
     <string name="ss_find">Tìm</string>
     <string name="gran_paragraph">đoạn</string>
@@ -543,8 +522,8 @@
     <string name="hub_content">Nội dung được đọc</string>
     <string name="rd_g_hints">Gợi ý và mức chi tiết</string>
     <string name="sec_touch_typing">Chạm và gõ phím</string>
-    <string name="sec_notif">Thông báo và sự kiện</string>
-    <string name="sec_notif_sum">Thông báo, người gọi, vị trí</string>
+    <string name="sec_notif">Thông báo</string>
+    <string name="sec_notif_sum">Thông báo, lúc nào đọc, từ khóa chặn</string>
     <string name="nt_quiet_head">Không đọc tự động khi</string>
     <string name="nt_finger_title">Ngón tay đang chạm màn hình</string>
     <string name="nt_finger_desc">Bỏ qua khi bạn đang chạm màn hình, để không cắt ngang lúc bạn khám phá.</string>
@@ -560,7 +539,7 @@
     <string name="nt_white_desc">Mỗi dòng một từ hoặc cụm từ. Thông báo chứa bất kỳ từ nào trong đó luôn được đọc, kể cả khi đang tắt đọc thông báo hoặc đang ở hoàn cảnh yên lặng, trừ khi màn hình đang tắt. Danh sách không bao giờ đọc được ưu tiên hơn.</string>
     <string name="sec_backup">Sao lưu và khôi phục</string>
     <string name="sec_backup_sum">Lưu hoặc khôi phục toàn bộ cài đặt bằng một tệp</string>
-    <string name="bk_intro">Lưu cài đặt, cử chỉ, cử chỉ theo ứng dụng, trình đơn phần tử tùy chỉnh và nhãn tùy chỉnh vào một tệp văn bản, nơi lưu do bạn chọn. Không gồm tiện ích mở rộng, nhật ký lỗi và lựa chọn công cụ giọng đọc.</string>
+    <string name="bk_intro">Lưu cài đặt, cử chỉ, cử chỉ theo ứng dụng và trình đơn phần tử tùy chỉnh vào một tệp văn bản, nơi lưu do bạn chọn. Không gồm tiện ích mở rộng, nhật ký lỗi và lựa chọn công cụ giọng đọc.</string>
     <string name="bk_export">Lưu cài đặt ra tệp</string>
     <string name="bk_import">Khôi phục cài đặt từ tệp</string>
     <string name="bk_confirm_title">Khôi phục cài đặt?</string>
@@ -633,7 +612,6 @@
     <string name="perm_name_contacts">Tên người gọi từ danh bạ</string>
     <string name="perm_name_location">Nói vị trí của tôi</string>
     <string name="perm_location_here_rationale">Để nói bạn đang ở đâu, ứng dụng chỉ hỏi điện thoại vị trí của bạn khi bạn yêu cầu. Việc đổi vị trí thành địa chỉ do chính dịch vụ vị trí của điện thoại thực hiện, và dịch vụ đó có thể kết nối nhà cung cấp qua internet.</string>
-    <string name="nt_events_head">Cuộc gọi và vị trí</string>
     <string name="rd_call_title">Đọc người gọi đến</string>
     <string name="rd_call_desc">Khi điện thoại đổ chuông, đọc ai đang gọi. Cần quyền xem trạng thái điện thoại và số cuộc gọi. Sau đó app hỏi thêm quyền đọc danh bạ (tùy chọn): nếu bạn cho phép thì đọc tên trong danh bạ thay cho số, nếu không thì chỉ đọc số. Mặc định tắt.</string>
     <string name="rd_location_title">Cho phép nói vị trí của tôi</string>
@@ -644,7 +622,7 @@
     <string name="msg_call_incoming">Có cuộc gọi đến</string>
     <string name="msg_call_from">Có cuộc gọi đến từ %1$s</string>
     <string name="msg_call_hidden">Có cuộc gọi đến từ số lạ hoặc số ẩn</string>
-    <string name="msg_loc_off">Chức năng nói vị trí đang tắt. Hãy bật trong mục Thông báo và sự kiện.</string>
+    <string name="msg_loc_off">Chức năng nói vị trí đang tắt. Hãy bật trong Công cụ và tiện ích, mục Vị trí.</string>
     <string name="msg_loc_no_perm">Chưa cấp quyền vị trí</string>
     <string name="msg_loc_searching">Đang xác định vị trí của bạn</string>
     <string name="msg_loc_failed">Không lấy được vị trí. Hãy kiểm tra đã bật vị trí, ra gần cửa sổ hoặc ra ngoài trời rồi thử lại.</string>
@@ -659,7 +637,7 @@
     <string name="msg_restore_none">Không có gì để khôi phục</string>
     <string name="msg_restore_not_empty">Ô đã có chữ nên không khôi phục để khỏi ghi đè</string>
     <string name="hp_more_head">Cuộc gọi, vị trí và xóa ô nhập</string>
-    <string name="hp_more_body">Cuộc gọi đến được đọc theo số, hoặc theo tên trong danh bạ nếu bạn cấp thêm quyền đọc danh bạ (một công tắc duy nhất, mặc định tắt; quyền chỉ được hỏi khi bạn bật). Nói vị trí hiện tại của tôi (Alt+G, hoặc cử chỉ bạn gán) đọc địa chỉ và độ chính xác; cần bật trước trong mục Thông báo và sự kiện. Xóa tất cả chữ trong ô nhập đang chọn là Alt+X, và Alt+Shift+X khôi phục chữ vừa xóa nếu ô vẫn còn trống. Ô mật khẩu không bao giờ bị xóa hay được nhớ lại.</string>
+    <string name="hp_more_body">Cuộc gọi đến được đọc theo số, hoặc theo tên trong danh bạ nếu bạn cấp thêm quyền đọc danh bạ (một công tắc duy nhất, ở Công cụ và tiện ích, mục Cuộc gọi, mặc định tắt; quyền chỉ được hỏi khi bạn bật). Nói vị trí hiện tại của tôi (Alt+G, hoặc cử chỉ bạn gán) đọc địa chỉ và độ chính xác; cần bật trước ở Công cụ và tiện ích, mục Vị trí. Xóa tất cả chữ trong ô nhập đang chọn là Alt+X, và Alt+Shift+X khôi phục chữ vừa xóa nếu ô vẫn còn trống. Ô mật khẩu không bao giờ bị xóa hay được nhớ lại.</string>
     <string name="hp_voice_head">Hai công cụ giọng nói</string>
     <string name="hp_voice_body">Trong mục Giọng nói, chọn \"cả hai công cụ\" để một công cụ đọc ngôn ngữ của ứng dụng (ví dụ tiếng Việt) và công cụ kia đọc ngôn ngữ thứ hai (ví dụ tiếng Anh). Văn bản trộn hai ngôn ngữ được tách theo từng từ hoặc từng câu và đọc lần lượt, không chồng lên nhau. Cử chỉ \"đổi chế độ giọng\" chuyển nhanh giữa một và hai công cụ. Việc nhận diện ngôn ngữ chỉ là ước đoán: tên riêng và từ rất ngắn có thể bị đọc nhầm giọng.</string>
     <string name="rd_diag_copy_failed">Không sao chép được nhật ký</string>
@@ -678,13 +656,21 @@
     <string name="gs_swipe_profile_controls">Đổi điều khiển đọc và chuyển trang (mặc định)</string>
     <string name="hp_std_head">Cử chỉ mặc định</string>
     <string name="hp_std_body">Vuốt lên rồi sang trái: Màn hình chính. Vuốt xuống rồi sang trái: Quay lại. Vuốt trái rồi lên: Ứng dụng gần đây. Vuốt phải rồi xuống: Thông báo. Vuốt xuống rồi sang phải: trình đơn chung. Vuốt lên rồi sang phải: trình đơn phần tử. Vuốt trái rồi xuống: Tìm chữ trên màn hình. Hai ngón chạm một lần: dừng đọc. Hai ngón chạm hai lần: phát hoặc tạm dừng nhạc hoặc video. Hai ngón chạm ba lần: đọc từ phần tử đang chọn. Ba ngón chạm một lần: trình đơn chung. Ba ngón chạm hai lần: sao chép chữ của phần tử đang chọn. Ba ngón chạm ba lần: dán vào ô nhập. Ba ngón chạm hai lần và giữ: cắt chữ ở ô nhập. Ba ngón vuốt xuống hoặc lên: đổi điều khiển đọc. Mọi cử chỉ đều gán lại được trong mục Cử chỉ tùy chỉnh, nơi cũng có nút khôi phục cài đặt mặc định.</string>
-    <string name="hub_start">Bắt đầu</string>
-    <string name="hub_audio">Giọng nói và âm thanh</string>
+    <string name="hub_audio">Công cụ TTS và âm báo</string>
     <string name="hub_audio_sum">Giọng đọc, âm báo, rung</string>
     <string name="hub_content_sum">Phần tử, tiêu điểm, thông báo</string>
     <string name="hub_control_sum">Cử chỉ, trình đơn, gõ phím, phím cứng</string>
-    <string name="hub_tools">Công cụ</string>
-    <string name="hub_tools_sum">Nhãn, tiện ích, sao lưu, nhật ký</string>
+    <string name="hub_tools">Công cụ và tiện ích</string>
+    <string name="hub_tools_sum">Pin, camera, cuộc gọi, vị trí, dịch, tiện ích, sao lưu, nhật ký</string>
+    <string name="sec_battery">Tối ưu hóa pin</string>
+    <string name="sec_battery_sum">Giữ dịch vụ chạy ổn định, tránh bị tự tắt để tiết kiệm pin</string>
+    <string name="sec_camera">Camera</string>
+    <string name="sec_camera_sum">Quyền camera để đọc chữ, nhận diện vật thể và màu</string>
+    <string name="sec_calls">Cuộc gọi</string>
+    <string name="sec_calls_sum">Đọc người gọi đến, quyền điện thoại và danh bạ</string>
+    <string name="sec_location">Vị trí</string>
+    <string name="sec_location_sum">Nói vị trí hiện tại của tôi, quyền vị trí</string>
+    <string name="st_battery_unavailable">Không mở được cài đặt tối ưu hóa pin trên thiết bị này. Hãy mở thủ công trong Cài đặt của điện thoại.</string>
     <string name="sec_read_elements">Cách đọc phần tử</string>
     <string name="sec_read_elements_sum">Biểu tượng cảm xúc, ảnh không nhãn, gợi ý, mức chi tiết</string>
     <string name="sec_focus">Tiêu điểm</string>
@@ -921,7 +907,7 @@
     <string name="ga_translate_screen">Dịch cả màn hình</string>
     <string name="msg_tr_on">Đã bật dịch tự động</string>
     <string name="msg_tr_off">Đã tắt dịch tự động</string>
-    <string name="msg_tr_need_setup">Dịch tự động chưa sẵn sàng. Hãy mở cài đặt, mục Dịch tự động, để tải gói ngôn ngữ hoặc cho phép AI đám mây</string>
+    <string name="msg_tr_need_setup">Dịch tự động chưa sẵn sàng. Hãy mở cài đặt, Công cụ và tiện ích, mục Dịch tự động, để tải gói ngôn ngữ hoặc cho phép AI đám mây</string>
     <string name="msg_tr_working">Đang dịch</string>
     <string name="msg_tr_nothing">Không có gì để dịch</string>
     <string name="msg_tr_failed">Không dịch được</string>
@@ -993,9 +979,6 @@
     <plurals name="script_err_pattern">
         <item quantity="other">%1$s dài tối đa %2$d ký tự</item>
     </plurals>
-    <plurals name="lb_limits">
-        <item quantity="other">Chỉ nút có mã định danh nội bộ mới gắn được. Tối đa %1$d nhãn.</item>
-    </plurals>
     <plurals name="gs_n_fingers">
         <item quantity="other">%1$d ngón</item>
     </plurals>
@@ -1006,6 +989,6 @@
         <item quantity="other">Trình đơn đã có %1$d chức năng, là mức tối đa. Hãy xóa hoặc thay một mục để thêm chức năng khác.</item>
     </plurals>
     <plurals name="hp_menus_body">
-        <item quantity="other">Trình đơn chung có đủ mọi chức năng của ứng dụng, chia thành các nhóm. Trình đơn phần tử là danh sách riêng của bạn, tối đa %1$d chức năng: thêm, xóa, đổi thứ tự hoặc thay chức năng tại Điều khiển, Trình đơn hành động nhanh. Mỗi trình đơn mở bằng cử chỉ bạn gán cho nó. Khi trình đơn đang mở, vuốt phải hoặc trái để chuyển mục, hoặc chạm và lướt ngón tay trên màn hình để nghe từng mục; chạm hai lần để chọn.</item>
+        <item quantity="other">Trình đơn chung có đủ mọi chức năng của ứng dụng, chia thành các nhóm. Trình đơn phần tử là danh sách riêng của bạn, tối đa %1$d chức năng: thêm, xóa, đổi thứ tự hoặc thay chức năng tại Hành động tùy chỉnh, Trình đơn hành động nhanh. Mỗi trình đơn mở bằng cử chỉ bạn gán cho nó. Khi trình đơn đang mở, vuốt phải hoặc trái để chuyển mục, hoặc chạm và lướt ngón tay trên màn hình để nghe từng mục; chạm hai lần để chọn.</item>
     </plurals>
 </resources>

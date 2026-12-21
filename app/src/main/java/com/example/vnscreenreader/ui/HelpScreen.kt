@@ -44,7 +44,6 @@ fun HelpScreen() {
         BodyText(stringResource(R.string.rd_unlabeled_2))
         BodyText(stringResource(R.string.rd_unlabeled_3))
         BodyText(stringResource(R.string.rd_unlabeled_4))
-        BodyText(stringResource(R.string.rd_unlabeled_5))
 
         SectionHeading(stringResource(R.string.rd_ai_head))
         BodyText(stringResource(R.string.rd_ai_body))

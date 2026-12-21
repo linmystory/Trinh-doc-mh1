@@ -17,18 +17,17 @@ object AutoOcrPolicy {
         className != null && (className.contains("ImageView") || className.contains("ImageButton"))
 
     /**
-     * Chỉ chạy khi: công tắc bật, là ảnh, KHÔNG có chữ/mô tả/nhãn nào (của ứng dụng, người dùng gán hay gộp từ phần
-     * tử con), không phải ô mật khẩu hay ô nhập liệu.
+     * Chỉ chạy khi: công tắc bật, là ảnh, KHÔNG có chữ/mô tả/nhãn nào (của ứng dụng hay gộp từ phần tử con), không phải
+     * ô mật khẩu hay ô nhập liệu.
      */
     fun eligible(
         enabled: Boolean,
         node: NodeSnapshot,
-        hasCustomLabel: Boolean,
         hasMergedChildLabel: Boolean,
     ): Boolean = enabled &&
         !node.isPassword && !node.isEditable &&
         isImageLike(node.className) &&
-        !LabelResolver.hasAppLabel(node) && !hasCustomLabel && !hasMergedChildLabel
+        !LabelResolver.hasAppLabel(node) && !hasMergedChildLabel
 
     /** Trung bình độ tin cậy; không có số liệu thì coi là không thấp (không cảnh báo vô cớ). */
     fun isLowConfidence(confidences: List<Float?>): Boolean {

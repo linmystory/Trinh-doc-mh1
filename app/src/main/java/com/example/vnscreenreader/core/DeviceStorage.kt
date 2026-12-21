@@ -11,7 +11,7 @@ import java.io.File
  *
  * - Bộ nhớ "bảo vệ theo thiết bị" (device-protected), mở được NGAY khi máy khởi động xong, TRƯỚC khi người dùng nhập mã mở khóa lần đầu
  *   ("Direct Boot"): cài đặt giọng và cử chỉ, bố cục trình đơn, nhật ký lỗi và nhật ký chẩn đoán. Truy cập bằng [prefs] và [filesDir].
- * - Bộ nhớ thường (credential-protected), CHỈ mở được sau khi mở khóa: nhãn tùy chỉnh và trạng thái tiện ích. Truy cập bằng [credentialPrefs],
+ * - Bộ nhớ thường (credential-protected), CHỈ mở được sau khi mở khóa: trạng thái tiện ích và cài đặt AI đám mây. Truy cập bằng [credentialPrefs],
  *   trả null lúc máy còn khóa để nơi gọi tự xử lý thay vì bị Android ném lỗi.
  *
  * Vì sao có phần bảo vệ theo thiết bị: người khiếm thị cần trình đọc chạy ngay ở màn hình khóa sau khi khởi động lại để nghe và nhập mã mở khóa.
@@ -20,7 +20,7 @@ import java.io.File
  * theo thiết bị thì dịch vụ dựng được phiên ngay và đọc đúng tốc độ, giọng, cử chỉ người dùng đã chọn.
  *
  * Bộ nhớ bảo vệ theo thiết bị KHÔNG bị khóa bằng mã mở khóa của người dùng, chỉ bằng khóa của máy, nên chỉ để cài đặt và nhật ký không nhạy cảm
- * (không mật khẩu, không nội dung màn hình). Những gì cho biết người dùng dùng ứng dụng nào hay làm gì (nhãn tùy chỉnh, script tiện ích) ở bộ nhớ thường.
+ * (không mật khẩu, không nội dung màn hình). Những gì cho biết người dùng dùng ứng dụng nào hay làm gì (script tiện ích, khóa AI đám mây) ở bộ nhớ thường.
  *
  * Nâng cấp, theo cả hai chiều (đều chỉ khi máy đã mở khóa, chạy lại bao nhiêu lần cũng không đổi kết quả):
  * - Từ bản 2.24.0 trở về trước (mọi thứ ở bộ nhớ thường): kho thuộc [StoragePolicy.DEVICE_PROTECTED] được chuyển sang bộ nhớ bảo vệ theo thiết bị.
@@ -33,6 +33,7 @@ object DeviceStorage {
     // Chỉ truy cập khi giữ khóa của object: những gì đã chuyển xong trong tiến trình này (lần sau bỏ qua, không tốn thao tác tệp).
     private val migratedPrefs = HashSet<String>() // kho bảo vệ theo thiết bị: bản cũ ở bộ nhớ thường đã chuyển sang
     private var migratedFiles = false
+    private var discardedRetired = false
 
     // Kho thường: bản của 2.25.0/2.26.0 ở bộ nhớ bảo vệ theo thiết bị chuyển về (luồng quyết định nằm ở PrefsRelocation để kiểm thử được bằng JVM).
     private val restoration = PrefsRelocation { name, error -> Log.w(TAG, "Không chuyển được kho $name về bộ nhớ thường", error) }
@@ -89,7 +90,8 @@ object DeviceStorage {
      * làm khi mở khóa. Không bao giờ ném lỗi: chuyển hỏng thì dữ liệu ở lại chỗ cũ và ứng dụng chạy với mặc định, hơn là sập lúc khởi động.
      * @return true nếu lần gọi này thấy kho BẢO VỆ THEO THIẾT BỊ còn bản cũ ở bộ nhớ thường để chuyển sang. Ai đã giữ kho cài đặt TRƯỚC lần chuyển
      *   (một phiên đọc đã dựng) đang cầm bản chưa có dữ liệu vừa chuyển nên phải dựng lại; lúc khởi động tiến trình (chưa ai giữ kho nào) thì không
-     *   cần quan tâm giá trị này. Kho thường chuyển về không tính vào đây: nơi giữ chúng ([CustomLabelStore]) gắn kho lúc mở khóa, sau lần chuyển này.
+     *   cần quan tâm giá trị này. Kho thường chuyển về không tính vào đây: nơi dùng chúng mở kho mỗi lần dùng (sau khi mở khóa), nên luôn thấy bản đã chuyển.
+     *   Cũng dọn tệp của các kho đã bỏ ([StoragePolicy.RETIRED_PREFS]).
      */
     @Synchronized
     fun migrate(base: Context): Boolean {
@@ -98,6 +100,7 @@ object DeviceStorage {
         val legacyFound = StoragePolicy.DEVICE_PROTECTED.any { legacyPrefsFile(app, it).exists() }
         for (name in StoragePolicy.DEVICE_PROTECTED) migratePrefs(base, name)
         for (name in StoragePolicy.CREDENTIAL_PROTECTED) restorePrefs(base, name)
+        if (!discardedRetired) discardedRetired = discardRetiredPrefs(app)
         if (!migratedFiles) {
             try {
                 val device = filesDir(app)
@@ -110,6 +113,23 @@ object DeviceStorage {
             }
         }
         return legacyFound
+    }
+
+    /**
+     * Xóa tệp của các kho đã bỏ khỏi ứng dụng ([StoragePolicy.RETIRED_PREFS]) ở cả hai bộ nhớ: bản 2.25.0/2.26.0 có thể để chúng ở bộ nhớ bảo vệ theo thiết bị,
+     * các bản khác ở bộ nhớ thường. Chỉ gọi khi đã mở khóa (bộ nhớ thường mới mở được).
+     * @return true nếu không còn tệp nào; false (gồm cả khi gặp lỗi) thì lần [migrate] sau thử lại.
+     */
+    private fun discardRetiredPrefs(app: Context): Boolean = try {
+        val deviceDir = context(app).dataDir
+        StoragePolicy.RETIRED_PREFS.map { name ->
+            val regular = StoragePolicy.deletePrefs(app.dataDir, name)
+            val device = deviceDir == app.dataDir || StoragePolicy.deletePrefs(deviceDir, name)
+            regular && device
+        }.all { it }
+    } catch (e: RuntimeException) {
+        Log.w(TAG, "Không dọn được kho đã bỏ", e)
+        false
     }
 
     /** Tệp kho cũ ở bộ nhớ thường (nơi Android đặt SharedPreferences: `shared_prefs/<tên>.xml` dưới thư mục dữ liệu). */

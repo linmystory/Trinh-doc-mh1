@@ -18,7 +18,6 @@ class ResourceTexts(private val context: Context) : TextProvider {
         S.SCRIPT_ERR_RULES_COUNT -> plural(R.plurals.script_err_rules_count, 1, args)
         S.SCRIPT_ERR_MESSAGE -> plural(R.plurals.script_err_message, 1, args)
         S.SCRIPT_ERR_PATTERN -> plural(R.plurals.script_err_pattern, 2, args)
-        S.LB_LIMITS -> plural(R.plurals.lb_limits, 1, args)
         S.GS_N_FINGERS -> plural(R.plurals.gs_n_fingers, 1, args)
         S.MN_LOCAL_DESC -> plural(R.plurals.mn_local_desc, 1, args)
         S.MN_ADD_FULL -> plural(R.plurals.mn_add_full, 1, args)
@@ -35,7 +34,6 @@ class ResourceTexts(private val context: Context) : TextProvider {
         S.SERVICE_DESCRIPTION -> R.string.service_description
         S.SERVICE_TOGGLE_HINT -> R.string.service_toggle_hint
         S.ACCESSIBILITY_SETTINGS_UNAVAILABLE -> R.string.accessibility_settings_unavailable
-        S.LABEL_EDITOR_TITLE -> R.string.label_editor_title
         S.SEARCH_TITLE -> R.string.search_title
         S.OVERLAY_TITLE -> R.string.overlay_title
         S.SP_PASSWORD_FIELD -> R.string.sp_password_field
@@ -105,10 +103,6 @@ class ResourceTexts(private val context: Context) : TextProvider {
         S.MSG_NOTHING_TO_REPEAT -> R.string.msg_nothing_to_repeat
         S.MSG_OPENING_SEARCH -> R.string.msg_opening_search
         S.MSG_OPENING_SETTINGS -> R.string.msg_opening_settings
-        S.MSG_LABEL_NOTHING -> R.string.msg_label_nothing
-        S.MSG_LABEL_NO_ID -> R.string.msg_label_no_id
-        S.MSG_LABEL_OPENING -> R.string.msg_label_opening
-        S.MSG_LABEL_FAILED -> R.string.msg_label_failed
         S.MSG_NOTHING_TO_READ -> R.string.msg_nothing_to_read
         S.MSG_CLIPBOARD_UNAVAILABLE -> R.string.msg_clipboard_unavailable
         S.MSG_COPIED -> R.string.msg_copied
@@ -148,7 +142,6 @@ class ResourceTexts(private val context: Context) : TextProvider {
         S.MENU_LONG_CLICK -> R.string.menu_long_click
         S.MENU_COPY -> R.string.menu_copy
         S.MENU_SPELL -> R.string.menu_spell
-        S.MENU_LABEL -> R.string.menu_label
         S.MENU_DESCRIBE -> R.string.menu_describe
         S.G_SWIPE_UP -> R.string.g_swipe_up
         S.G_SWIPE_DOWN -> R.string.g_swipe_down
@@ -210,7 +203,6 @@ class ResourceTexts(private val context: Context) : TextProvider {
         S.GA_LONG_CLICK -> R.string.ga_long_click
         S.GA_OCR_SCREEN -> R.string.ga_ocr_screen
         S.GA_DESCRIBE_FOCUSED -> R.string.ga_describe_focused
-        S.GA_LABEL_FOCUSED -> R.string.ga_label_focused
         S.PLUGIN_SKIPAD_NAME -> R.string.plugin_skipad_name
         S.PLUGIN_SKIPAD_DESC -> R.string.plugin_skipad_desc
         S.PLUGIN_SKIPAD_DONE -> R.string.plugin_skipad_done
@@ -231,8 +223,6 @@ class ResourceTexts(private val context: Context) : TextProvider {
         S.STORE_ERR_DIR -> R.string.store_err_dir
         S.HUB_CONTROL -> R.string.hub_control
         S.HUB_HELP -> R.string.hub_help
-        S.SEC_STATUS -> R.string.sec_status
-        S.SEC_STATUS_SUM -> R.string.sec_status_sum
         S.SEC_VOICE -> R.string.sec_voice
         S.SEC_VOICE_SUM -> R.string.sec_voice_sum
         S.SEC_FEEDBACK -> R.string.sec_feedback
@@ -243,8 +233,6 @@ class ResourceTexts(private val context: Context) : TextProvider {
         S.SEC_MENUS_GENERAL_SUM -> R.string.sec_menus_general_sum
         S.SEC_MENUS_QUICK -> R.string.sec_menus_quick
         S.SEC_MENUS_QUICK_SUM -> R.string.sec_menus_quick_sum
-        S.SEC_LABELS -> R.string.sec_labels
-        S.SEC_LABELS_SUM -> R.string.sec_labels_sum
         S.SEC_PLUGINS -> R.string.sec_plugins
         S.SEC_PLUGINS_SUM -> R.string.sec_plugins_sum
         S.SEC_HELP -> R.string.sec_help
@@ -296,7 +284,6 @@ class ResourceTexts(private val context: Context) : TextProvider {
         S.RD_UNLABELED_2 -> R.string.rd_unlabeled_2
         S.RD_UNLABELED_3 -> R.string.rd_unlabeled_3
         S.RD_UNLABELED_4 -> R.string.rd_unlabeled_4
-        S.RD_UNLABELED_5 -> R.string.rd_unlabeled_5
         S.RD_AI_HEAD -> R.string.rd_ai_head
         S.RD_AI_BODY -> R.string.rd_ai_body
         S.HP_TITLE -> R.string.hp_title
@@ -315,11 +302,6 @@ class ResourceTexts(private val context: Context) : TextProvider {
         S.MN_GLOBAL_HEAD -> R.string.mn_global_head
         S.MN_LOCAL_HEAD -> R.string.mn_local_head
         S.MN_LOCAL_EXTRA -> R.string.mn_local_extra
-        S.LB_TITLE -> R.string.lb_title
-        S.LB_INTRO -> R.string.lb_intro
-        S.LB_EMPTY -> R.string.lb_empty
-        S.LB_DELETE_DESC -> R.string.lb_delete_desc
-        S.LB_DELETE_THIS -> R.string.lb_delete_this
         S.GS_ONE_FINGER -> R.string.gs_one_finger
         S.GS_RESET -> R.string.gs_reset
         S.GS_TWO_STEP -> R.string.gs_two_step
@@ -337,10 +319,6 @@ class ResourceTexts(private val context: Context) : TextProvider {
         S.PL_INSTALLED -> R.string.pl_installed
         S.PL_ERROR -> R.string.pl_error
         S.PL_UNKNOWN -> R.string.pl_unknown
-        S.LE_ELEMENT -> R.string.le_element
-        S.LE_FIELD -> R.string.le_field
-        S.LE_SAVE -> R.string.le_save
-        S.LE_CLEAR -> R.string.le_clear
         S.SS_FIELD -> R.string.ss_field
         S.SS_FIND -> R.string.ss_find
         S.GRAN_PARAGRAPH -> R.string.gran_paragraph
@@ -663,7 +641,6 @@ class ResourceTexts(private val context: Context) : TextProvider {
         S.PERM_NAME_CONTACTS -> R.string.perm_name_contacts
         S.PERM_NAME_LOCATION -> R.string.perm_name_location
         S.PERM_LOCATION_HERE_RATIONALE -> R.string.perm_location_here_rationale
-        S.NT_EVENTS_HEAD -> R.string.nt_events_head
         S.RD_CALL_TITLE -> R.string.rd_call_title
         S.RD_CALL_DESC -> R.string.rd_call_desc
         S.RD_LOCATION_TITLE -> R.string.rd_location_title
@@ -708,13 +685,21 @@ class ResourceTexts(private val context: Context) : TextProvider {
         S.GS_SWIPE_PROFILE_CONTROLS -> R.string.gs_swipe_profile_controls
         S.HP_STD_HEAD -> R.string.hp_std_head
         S.HP_STD_BODY -> R.string.hp_std_body
-        S.HUB_START -> R.string.hub_start
         S.HUB_AUDIO -> R.string.hub_audio
         S.HUB_AUDIO_SUM -> R.string.hub_audio_sum
         S.HUB_CONTENT_SUM -> R.string.hub_content_sum
         S.HUB_CONTROL_SUM -> R.string.hub_control_sum
         S.HUB_TOOLS -> R.string.hub_tools
         S.HUB_TOOLS_SUM -> R.string.hub_tools_sum
+        S.SEC_BATTERY -> R.string.sec_battery
+        S.SEC_BATTERY_SUM -> R.string.sec_battery_sum
+        S.SEC_CAMERA -> R.string.sec_camera
+        S.SEC_CAMERA_SUM -> R.string.sec_camera_sum
+        S.SEC_CALLS -> R.string.sec_calls
+        S.SEC_CALLS_SUM -> R.string.sec_calls_sum
+        S.SEC_LOCATION -> R.string.sec_location
+        S.SEC_LOCATION_SUM -> R.string.sec_location_sum
+        S.ST_BATTERY_UNAVAILABLE -> R.string.st_battery_unavailable
         S.SEC_READ_ELEMENTS -> R.string.sec_read_elements
         S.SEC_READ_ELEMENTS_SUM -> R.string.sec_read_elements_sum
         S.SEC_FOCUS -> R.string.sec_focus

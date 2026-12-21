@@ -12,12 +12,6 @@ internal class IndexString(val id: Int, val isTitle: Boolean)
  * mặt ở đây, kể cả khi danh sách rỗng (SettingsUiSourceTest kiểm tra).
  */
 internal val SETTINGS_INDEX: Map<String, List<IndexString>> = mapOf(
-    "status" to listOf(
-        IndexString(R.string.st_service_title, true),
-        IndexString(R.string.st_restricted_head, true),
-        IndexString(R.string.st_stable_head, true),
-        IndexString(R.string.sec_perms, true),
-    ),
     "voice" to listOf(
         IndexString(R.string.vo_title, true),
         IndexString(R.string.vo_engine_head, true),
@@ -118,11 +112,6 @@ internal val SETTINGS_INDEX: Map<String, List<IndexString>> = mapOf(
         IndexString(R.string.nt_black_desc, false),
         IndexString(R.string.nt_white_title, true),
         IndexString(R.string.nt_white_desc, false),
-        IndexString(R.string.nt_events_head, true),
-        IndexString(R.string.rd_call_title, true),
-        IndexString(R.string.rd_call_desc, false),
-        IndexString(R.string.rd_location_title, true),
-        IndexString(R.string.rd_location_desc, false),
         IndexString(R.string.nt_log_head, true),
         IndexString(R.string.nt_log_body, false),
     ),
@@ -179,8 +168,29 @@ internal val SETTINGS_INDEX: Map<String, List<IndexString>> = mapOf(
         IndexString(R.string.rd_headset_title, true),
         IndexString(R.string.rd_headset_desc, false),
     ),
-    "labels" to listOf(
-        IndexString(R.string.lb_delete_desc, false),
+    // Bốn trang của "Công cụ và tiện ích" tách ra từ trang "Trạng thái và quyền" và trang Thông báo cũ (v2.37.0).
+    "battery" to listOf(
+        IndexString(R.string.st_stable_head, true),
+        IndexString(R.string.st_stable_body, false),
+        IndexString(R.string.st_battery_button, true),
+    ),
+    "camera" to listOf(
+        IndexString(R.string.sec_perms, true),
+        IndexString(R.string.perm_camera_rationale, false),
+        IndexString(R.string.cam_title, true),
+    ),
+    "calls" to listOf(
+        IndexString(R.string.rd_call_title, true),
+        IndexString(R.string.rd_call_desc, false),
+        IndexString(R.string.sec_perms, true),
+        IndexString(R.string.perm_name_caller, true),
+        IndexString(R.string.perm_name_contacts, true),
+    ),
+    "location" to listOf(
+        IndexString(R.string.rd_location_title, true),
+        IndexString(R.string.rd_location_desc, false),
+        IndexString(R.string.sec_perms, true),
+        IndexString(R.string.perm_name_location, true),
     ),
     "plugins" to listOf(
         IndexString(R.string.pl_title, true),

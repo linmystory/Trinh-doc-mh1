@@ -5,7 +5,6 @@
     <string name="service_description">通过可自定义的手势朗读屏幕内容，低延迟处理后台事件，并支持基于脚本的插件系统。</string>
     <string name="service_toggle_hint">点按开关打开无障碍设置，选择“%1$s”，然后开启或关闭该服务。</string>
     <string name="accessibility_settings_unavailable">无法在此设备上打开无障碍设置。请手动打开：设置 → 无障碍。</string>
-    <string name="label_editor_title">为元素添加标签</string>
     <string name="search_title">在屏幕上查找文字</string>
     <string name="overlay_title">读屏焦点框</string>
     <string name="sp_password_field">密码输入框</string>
@@ -75,10 +74,6 @@
     <string name="msg_nothing_to_repeat">没有可重复的内容</string>
     <string name="msg_opening_search">正在打开查找</string>
     <string name="msg_opening_settings">正在打开设置</string>
-    <string name="msg_label_nothing">未选择要标记的元素</string>
-    <string name="msg_label_no_id">此元素没有标识符，无法添加标签</string>
-    <string name="msg_label_opening">正在打开标签编辑器</string>
-    <string name="msg_label_failed">无法打开标签编辑器</string>
     <string name="msg_nothing_to_read">屏幕上没有可朗读的内容</string>
     <string name="msg_clipboard_unavailable">无法访问剪贴板</string>
     <string name="msg_copied">已复制</string>
@@ -118,7 +113,6 @@
     <string name="menu_long_click">长按</string>
     <string name="menu_copy">复制文字</string>
     <string name="menu_spell">逐字朗读</string>
-    <string name="menu_label">添加或编辑标签</string>
     <string name="menu_describe">描述图片</string>
     <string name="g_swipe_up">向上滑动</string>
     <string name="g_swipe_down">向下滑动</string>
@@ -180,7 +174,6 @@
     <string name="ga_long_click">长按所选元素</string>
     <string name="ga_ocr_screen">朗读屏幕文字（OCR）</string>
     <string name="ga_describe_focused">描述所选元素的图片</string>
-    <string name="ga_label_focused">为所选元素添加标签</string>
     <string name="plugin_skipad_name">跳过广告</string>
     <string name="plugin_skipad_desc">在当前屏幕上查找并点按广告的“跳过”按钮。</string>
     <string name="plugin_skipad_done">已跳过广告</string>
@@ -199,10 +192,8 @@
     <string name="store_err_builtin_id">id“%1$s”与内置插件冲突</string>
     <string name="store_err_save">无法保存脚本</string>
     <string name="store_err_dir">无法创建存储文件夹</string>
-    <string name="hub_control">控制</string>
+    <string name="hub_control">自定义操作</string>
     <string name="hub_help">帮助</string>
-    <string name="sec_status">状态与权限</string>
-    <string name="sec_status_sum">开启服务、电池、权限</string>
     <string name="sec_voice">语音（TTS）</string>
     <string name="sec_voice_sum">语速、音调、TTS 引擎、语言</string>
     <string name="sec_feedback">声音与振动</string>
@@ -213,8 +204,6 @@
     <string name="sec_menus_general_sum">打开方式及其全部功能，按分组列出</string>
     <string name="sec_menus_quick">快捷操作菜单</string>
     <string name="sec_menus_quick_sum">你自己的元素菜单：添加、删除、调整顺序或替换功能</string>
-    <string name="sec_labels">我的标签</string>
-    <string name="sec_labels_sum">您为按钮设置的标签</string>
     <string name="sec_plugins">插件与脚本</string>
     <string name="sec_plugins_sum">开关、加载 JSON 脚本</string>
     <string name="sec_help">指南与限制</string>
@@ -263,12 +252,11 @@
     <string name="rd_unlabeled_head">无标签元素</string>
     <string name="rd_unlabeled_intro">当应用未给按钮设置标签时，读屏按以下顺序处理，无需截屏：</string>
     <string name="rd_unlabeled_1">1. 应用自带的标签（描述、文字、关联标签、工具提示）。</string>
-    <string name="rd_unlabeled_2">2. 您自己设置的标签（见“我的标签”）。</string>
-    <string name="rd_unlabeled_3">3. 按钮内部子元素的文字。</string>
-    <string name="rd_unlabeled_4">4. 根据技术名称推测，例如“btn_close”读作“关闭”，并提示“推测的标签”。</string>
-    <string name="rd_unlabeled_5">5. 都没有：读作“按钮，无标签”，您仍可点按。</string>
+    <string name="rd_unlabeled_2">2. 按钮内部子元素的文字。</string>
+    <string name="rd_unlabeled_3">3. 根据技术名称推测，例如“btn_close”读作“关闭”，并提示“推测的标签”。</string>
+    <string name="rd_unlabeled_4">4. 都没有：读作“按钮，无标签”，您仍可点按。</string>
     <string name="rd_ai_head">可分配给手势的功能</string>
-    <string name="rd_ai_body">打开“自定义手势”进行分配：朗读屏幕文字（OCR）、描述所选元素的图片、为所选元素添加标签。前两项会截取屏幕，并在手机本地处理。</string>
+    <string name="rd_ai_body">打开“自定义手势”进行分配：朗读屏幕文字（OCR）和描述所选元素的图片。两项都会截取屏幕，并在手机本地处理。</string>
     <string name="hp_title">指南与限制</string>
     <string name="hp_basic_head">基本用法</string>
     <string name="hp_basic_1">用一根手指触摸屏幕即可听到该元素。向右/向左滑动切换元素。在任意位置双击即可点按刚听到的元素。</string>
@@ -285,11 +273,6 @@
     <string name="mn_global_head">通用菜单</string>
     <string name="mn_local_head">元素菜单</string>
     <string name="mn_local_extra">末尾会加入应用自己的操作。文本编辑项仅在输入框中显示。</string>
-    <string name="lb_title">我的标签</string>
-    <string name="lb_intro">为应用忘记命名的按钮添加标签：选中该按钮，然后使用分配给“为所选元素添加标签”的手势（见“自定义手势”）。每次打开应用都会记住该按钮的标签。</string>
-    <string name="lb_empty">还没有标签。</string>
-    <string name="lb_delete_desc">删除标签 %1$s</string>
-    <string name="lb_delete_this">删除此标签</string>
     <string name="gs_one_finger">单指</string>
     <string name="gs_reset">恢复默认设置</string>
     <string name="gs_two_step">（两步）</string>
@@ -307,10 +290,6 @@
     <string name="pl_installed">已安装插件：%1$s</string>
     <string name="pl_error">错误：%1$s</string>
     <string name="pl_unknown">未知</string>
-    <string name="le_element">按钮：%1$s</string>
-    <string name="le_field">将朗读的标签</string>
-    <string name="le_save">保存标签</string>
-    <string name="le_clear">删除标签</string>
     <string name="ss_field">要查找的文字（无需输入重音符号）</string>
     <string name="ss_find">查找</string>
     <string name="gran_paragraph">段落</string>
@@ -543,8 +522,8 @@
     <string name="hub_content">朗读的内容</string>
     <string name="rd_g_hints">提示与详细程度</string>
     <string name="sec_touch_typing">触摸与输入</string>
-    <string name="sec_notif">通知与事件</string>
-    <string name="sec_notif_sum">通知、来电者、位置</string>
+    <string name="sec_notif">通知</string>
+    <string name="sec_notif_sum">通知、朗读时机、屏蔽关键词</string>
     <string name="nt_quiet_head">在以下情况不自动朗读</string>
     <string name="nt_finger_title">手指正在触摸屏幕</string>
     <string name="nt_finger_desc">触摸屏幕时跳过，以免打断你的探索。</string>
@@ -560,7 +539,7 @@
     <string name="nt_white_desc">每行一个词或短语。包含其中任何一个的通知始终朗读，即使通知朗读已关闭或处于安静情形，但息屏时除外。永不朗读列表优先。</string>
     <string name="sec_backup">备份与恢复</string>
     <string name="sec_backup_sum">将全部设置保存到文件或从文件恢复</string>
-    <string name="bk_intro">将设置、手势、按应用手势、自定义元素菜单和自定义标签保存为文本文件，存放位置由你选择。不包括扩展、错误日志和语音引擎选择。</string>
+    <string name="bk_intro">将设置、手势、按应用手势和自定义元素菜单保存为文本文件，存放位置由你选择。不包括扩展、错误日志和语音引擎选择。</string>
     <string name="bk_export">将设置保存到文件</string>
     <string name="bk_import">从文件恢复设置</string>
     <string name="bk_confirm_title">恢复设置？</string>
@@ -633,7 +612,6 @@
     <string name="perm_name_contacts">从通讯录读取来电者姓名</string>
     <string name="perm_name_location">报告我的位置</string>
     <string name="perm_location_here_rationale">为了报告您所在的位置，应用只在您要求时才向手机请求位置。把位置转换成地址由手机自带的定位服务完成，它可能通过互联网联系其提供商。</string>
-    <string name="nt_events_head">来电和位置</string>
     <string name="rd_call_title">播报来电</string>
     <string name="rd_call_desc">手机响铃时读出来电者。需要查看手机状态和通话号码的权限。随后会可选地询问读取通讯录的权限：允许则读出通讯录中的姓名而不是号码，否则只读号码。默认关闭。</string>
     <string name="rd_location_title">允许报告我的位置</string>
@@ -644,7 +622,7 @@
     <string name="msg_call_incoming">有来电</string>
     <string name="msg_call_from">来电：%1$s</string>
     <string name="msg_call_hidden">来电：未知或隐藏号码</string>
-    <string name="msg_loc_off">报告位置功能已关闭。请在“通知与事件”中开启。</string>
+    <string name="msg_loc_off">报告位置功能已关闭。请在“工具与插件”的“位置”中开启。</string>
     <string name="msg_loc_no_perm">未授予位置权限</string>
     <string name="msg_loc_searching">正在定位</string>
     <string name="msg_loc_failed">无法获取位置。请确认已开启定位，走到窗边或室外后再试。</string>
@@ -659,7 +637,7 @@
     <string name="msg_restore_none">没有可恢复的内容</string>
     <string name="msg_restore_not_empty">输入框已有文字，因此未恢复以免覆盖</string>
     <string name="hp_more_head">来电、位置和清除输入框</string>
-    <string name="hp_more_body">来电按号码播报，若您同时允许读取通讯录则按通讯录姓名播报（只有一个开关，默认关闭；权限仅在您开启时才询问）。“报告我当前位置”（Alt+G，或您分配的手势）会读出地址及精度，需先在“通知与事件”中开启。清除所选输入框的全部文字是 Alt+X，若输入框仍为空，Alt+Shift+X 可恢复刚清除的内容。密码框永远不会被清除或记住。</string>
+    <string name="hp_more_body">来电按号码播报，若您同时允许读取通讯录则按通讯录姓名播报（只有一个开关，位于“工具与插件”的“通话”中，默认关闭；权限仅在您开启时才询问）。“报告我当前位置”（Alt+G，或您分配的手势）会读出地址及精度，需先在“工具与插件”的“位置”中开启。清除所选输入框的全部文字是 Alt+X，若输入框仍为空，Alt+Shift+X 可恢复刚清除的内容。密码框永远不会被清除或记住。</string>
     <string name="hp_voice_head">双语音引擎</string>
     <string name="hp_voice_body">在“语音”中选择“两个引擎”，一个引擎朗读应用语言（例如越南语），另一个朗读第二语言（例如英语）。混合两种语言的文本会按词或按句拆分并依次朗读，不会重叠。“切换语音模式”手势可在一个和两个引擎之间快速切换。语言检测只是估计：专有名词和很短的词可能会用错误的声音朗读。</string>
     <string name="rd_diag_copy_failed">无法复制日志</string>
@@ -678,13 +656,21 @@
     <string name="gs_swipe_profile_controls">切换阅读控制项和翻页（默认）</string>
     <string name="hp_std_head">默认手势</string>
     <string name="hp_std_body">先向上再向左滑动：主屏幕。先向下再向左滑动：返回。先向左再向上滑动：最近使用的应用。先向右再向下滑动：通知。先向下再向右滑动：通用菜单。先向上再向右滑动：元素菜单。先向左再向下滑动：在屏幕上查找文字。双指单击：停止朗读。双指双击：播放或暂停音乐或视频。双指三击：从所选元素开始朗读。三指单击：通用菜单。三指双击：复制所选元素的文字。三指三击：粘贴到输入框。三指双击并按住：剪切输入框中的文字。三指向下或向上滑动：切换阅读控制项。所有手势都可以在“自定义手势”中重新分配，也可以在那里恢复默认设置。</string>
-    <string name="hub_start">开始使用</string>
-    <string name="hub_audio">语音与声音</string>
+    <string name="hub_audio">TTS 工具与提示音</string>
     <string name="hub_audio_sum">朗读语音、提示音、振动</string>
     <string name="hub_content_sum">元素、焦点、通知</string>
     <string name="hub_control_sum">手势、菜单、输入、实体按键</string>
-    <string name="hub_tools">工具</string>
-    <string name="hub_tools_sum">标签、插件、备份、日志</string>
+    <string name="hub_tools">工具与插件</string>
+    <string name="hub_tools_sum">电池、相机、通话、位置、翻译、插件、备份、日志</string>
+    <string name="sec_battery">电池优化</string>
+    <string name="sec_battery_sum">让服务稳定运行，避免为省电被自动关闭</string>
+    <string name="sec_camera">相机</string>
+    <string name="sec_camera_sum">相机权限，用于识别文字、物体和颜色</string>
+    <string name="sec_calls">通话</string>
+    <string name="sec_calls_sum">播报来电，电话和通讯录权限</string>
+    <string name="sec_location">位置</string>
+    <string name="sec_location_sum">报告我当前位置，位置权限</string>
+    <string name="st_battery_unavailable">无法在此设备上打开电池优化设置。请在手机“设置”中手动打开。</string>
     <string name="sec_read_elements">元素朗读方式</string>
     <string name="sec_read_elements_sum">表情符号、无标签图片、提示、详细程度</string>
     <string name="sec_focus">焦点</string>
@@ -921,7 +907,7 @@
     <string name="ga_translate_screen">翻译整个屏幕</string>
     <string name="msg_tr_on">已开启自动翻译</string>
     <string name="msg_tr_off">已关闭自动翻译</string>
-    <string name="msg_tr_need_setup">翻译尚未就绪。请打开设置里的自动翻译，下载语言包或允许云端 AI</string>
+    <string name="msg_tr_need_setup">翻译尚未就绪。请打开设置里“工具与插件”中的自动翻译，下载语言包或允许云端 AI</string>
     <string name="msg_tr_working">正在翻译</string>
     <string name="msg_tr_nothing">没有可翻译的内容</string>
     <string name="msg_tr_failed">无法翻译</string>
@@ -993,9 +979,6 @@
     <plurals name="script_err_pattern">
         <item quantity="other">%1$s 最长 %2$d 个字符</item>
     </plurals>
-    <plurals name="lb_limits">
-        <item quantity="other">只有带内部标识符的按钮才能添加标签。最多 %1$d 个标签。</item>
-    </plurals>
     <plurals name="gs_n_fingers">
         <item quantity="other">%1$d 指</item>
     </plurals>
@@ -1006,6 +989,6 @@
         <item quantity="other">菜单已有%1$d项功能，已达上限。请删除或替换一项后再添加。</item>
     </plurals>
     <plurals name="hp_menus_body">
-        <item quantity="other">通用菜单包含应用的全部功能，分为若干分组。元素菜单是你自己的列表，最多%1$d项功能：可在“控制”中的“快捷操作菜单”里添加、删除、调整顺序或替换。每个菜单都用你为它指定的手势打开。菜单打开时，向右或向左滑动可切换项目，也可以触摸屏幕并滑动手指逐项听读；双击即可选择。</item>
+        <item quantity="other">通用菜单包含应用的全部功能，分为若干分组。元素菜单是你自己的列表，最多%1$d项功能：可在“自定义操作”中的“快捷操作菜单”里添加、删除、调整顺序或替换。每个菜单都用你为它指定的手势打开。菜单打开时，向右或向左滑动可切换项目，也可以触摸屏幕并滑动手指逐项听读；双击即可选择。</item>
     </plurals>
 </resources>

@@ -21,6 +21,12 @@ CHARS = dict(zip(_SIMPLE, _TRAD))
 _SIMPLE2, _TRAD2 = "线绪钥铃云", "線緒鑰鈴雲"
 assert len(_SIMPLE2) == len(_TRAD2)
 CHARS.update(zip(_SIMPLE2, _TRAD2))
+# Bổ sung (2.37.0): rà bằng OpenCC (chỉ dùng để kiểm tra, không đóng gói) thấy còn sót các ký tự giản thể dưới đây trong
+# bản zh-Hant (màu sắc, camera, cuộc gọi, khóa màn hình...). Chọn dạng dùng ở Đài Loan: 账 -> 帳 (帳號, 帳戶), không phải 賬.
+_SIMPLE3 = "余况扰询纬颜挂锁补释书侧张倾画红黄绿蓝浅吗摄产费扫维邮荐账"
+_TRAD3 = "餘況擾詢緯顏掛鎖補釋書側張傾畫紅黃綠藍淺嗎攝產費掃維郵薦帳"
+assert len(_SIMPLE3) == len(_TRAD3), "bảng ký tự giản/phồn (bổ sung 2.37.0) lệch độ dài"
+CHARS.update(zip(_SIMPLE3, _TRAD3))
 def to_trad(s):
     for a, b in PHRASES:
         s = s.replace(a, b)

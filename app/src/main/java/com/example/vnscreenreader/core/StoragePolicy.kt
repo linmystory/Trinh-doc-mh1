@@ -9,9 +9,10 @@ import java.io.IOException
  * Ứng dụng có hai nơi lưu, chọn theo CHỦ ĐÍCH của dữ liệu chứ không theo thói quen:
  * - **Bảo vệ theo thiết bị** (device-protected, [DEVICE_PROTECTED]): mở được ngay khi máy khởi động xong, TRƯỚC khi người dùng nhập mã mở khóa
  *   lần đầu. Chỉ để những gì dịch vụ đọc cần lúc đó: tốc độ/giọng/độ chi tiết và cử chỉ, để trình đọc đọc đúng ý người dùng ngay ở màn hình nhập mã.
- * - **Thường** (credential-protected, [CREDENTIAL_PROTECTED]): chỉ mở được SAU khi mở khóa. Nhãn tùy chỉnh (tên gói + nhãn người dùng tự đặt, cho biết
- *   họ dùng ứng dụng nào) và trạng thái tiện ích (đi cùng script do người dùng nạp, vốn ở bộ nhớ này) không cần cho màn hình nhập mã nên không có lý do
- *   để lộ ra khi máy còn khóa. Bản 2.25.0 và 2.26.0 từng để TẤT CẢ ở bộ nhớ bảo vệ theo thiết bị; [DeviceStorage] chuyển hai kho này về lại.
+ * - **Thường** (credential-protected, [CREDENTIAL_PROTECTED]): chỉ mở được SAU khi mở khóa. Trạng thái tiện ích (đi cùng script do người dùng nạp, vốn ở
+ *   bộ nhớ này) và cài đặt AI đám mây (có khóa API đã mã hóa) không cần cho màn hình nhập mã nên không có lý do để lộ ra khi máy còn khóa. Bản 2.25.0
+ *   và 2.26.0 từng để TẤT CẢ ở bộ nhớ bảo vệ theo thiết bị; [DeviceStorage] chuyển các kho này về lại. (Kho nhãn tùy chỉnh từng ở nhóm này đã bỏ cùng chức
+ *   năng "Nhãn của tôi" ở 2.37.0: xem [RETIRED_PREFS].)
  *
  * Mọi tệp SharedPreferences PHẢI có tên ở đây: kho thường mà dịch vụ mở lúc khởi động thì Android ném IllegalStateException và phiên đọc không dựng
  * được. Bài kiểm thử `DirectBootSourceTest` quét mã nguồn để giữ điều này (kho nào khai báo `PREFS_NAME` mà thiếu ở đây, hoặc ai gọi
@@ -32,7 +33,13 @@ object StoragePolicy {
     val PREFS_NAMES: List<String> = BackupSchema.FILES + PLUGIN_PREFS + CLOUD_PREFS
 
     /** Kho chỉ mở được sau khi mở khóa (bộ nhớ thường). Chỉ thêm vào đây khi dịch vụ KHÔNG cần đọc nó lúc máy còn khóa. */
-    val CREDENTIAL_PROTECTED: List<String> = listOf(BackupSchema.LABELS, PLUGIN_PREFS, CLOUD_PREFS)
+    val CREDENTIAL_PROTECTED: List<String> = listOf(PLUGIN_PREFS, CLOUD_PREFS)
+
+    /**
+     * Kho của chức năng đã gỡ: KHÔNG thuộc [PREFS_NAMES] (không ai mở nữa) nhưng bản cũ có thể đã để tệp lại ở cả hai bộ nhớ. [DeviceStorage.migrate] xóa chúng
+     * (nhãn cho biết người dùng từng dùng ứng dụng nào nên không nên để dữ liệu mồ côi nằm lại). Chạy lại bao nhiêu lần cũng không đổi kết quả.
+     */
+    val RETIRED_PREFS: List<String> = listOf(BackupSchema.RETIRED_LABELS_FILE)
 
     /** Kho mở được cả lúc máy còn khóa (bộ nhớ bảo vệ theo thiết bị): mọi kho còn lại, nên kho MỚI mặc định an toàn cho dịch vụ. */
     val DEVICE_PROTECTED: List<String> = PREFS_NAMES.filter { it !in CREDENTIAL_PROTECTED }

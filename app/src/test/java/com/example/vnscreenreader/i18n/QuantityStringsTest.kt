@@ -19,7 +19,7 @@ class QuantityStringsTest {
         "mn_msg_moved", "mn_msg_added", "mn_msg_removed", "mn_counter",
         // 2.33.0: vị trí trong hộp thông báo ("3 trên 12") và trạng thái từ điển phát âm ("Quy tắc đang dùng: N. Dòng bị bỏ qua: M": số đứng sau dấu hai chấm).
         "msg_notif_position", "vo_pron_status")
-    private val convertedToPlurals = listOf("sp_state_percent", "script_err_depth", "script_err_rules_count", "lb_limits")
+    private val convertedToPlurals = listOf("sp_state_percent", "script_err_depth", "script_err_rules_count")
 
     private fun resDir(): File? =
         listOf(File("src/main/res"), File("app/src/main/res")).firstOrNull { it.isDirectory }

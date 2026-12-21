@@ -6,14 +6,11 @@ package com.example.vnscreenreader.core
  * Thứ tự khai báo ở đây KHÔNG phải thứ tự hiển thị: thứ tự hiển thị là thứ tự trong [SettingsMenu.pages].
  */
 enum class SettingsPage(val key: String) {
-    STATUS("status"),
     VOICE("voice"),
     FEEDBACK("feedback"),
     READ_ELEMENTS("read_elements"),
     FOCUS("focus"),
     NOTIFICATIONS("notifications"),
-    /** Dịch chữ nước ngoài sang ngôn ngữ người dùng chọn khi đọc (v2.36.0). */
-    TRANSLATION("translation"),
     GESTURES("gestures"),
     APP_GESTURES("appgestures"),
     /** Trình đơn chung: cách mở và danh sách mọi chức năng, chia nhóm (chỉ xem). */
@@ -22,7 +19,21 @@ enum class SettingsPage(val key: String) {
     MENUS_QUICK("menus_quick"),
     TOUCH_TYPING("touch_typing"),
     HARDWARE_KEYS("hardware_keys"),
-    LABELS("labels"),
+
+    /** Tối ưu hóa pin: giữ dịch vụ chạy lâu dài (v2.37.0; trước đây là một phần của trang "Trạng thái và quyền"). */
+    BATTERY("battery"),
+
+    /** Camera: quyền dùng camera cho nhận diện chữ, vật thể và màu (v2.37.0; trước đây là một dòng ở phần "Quyền"). */
+    CAMERA("camera"),
+
+    /** Cuộc gọi: công tắc đọc người gọi đến cùng quyền điện thoại và danh bạ (v2.37.0; trước đây nằm ở trang Thông báo). */
+    CALLS("calls"),
+
+    /** Vị trí: công tắc nói vị trí của tôi cùng quyền vị trí (v2.37.0; trước đây nằm ở trang Thông báo). */
+    LOCATION("location"),
+
+    /** Dịch chữ nước ngoài sang ngôn ngữ người dùng chọn khi đọc (v2.36.0; từ v2.37.0 nằm trong "Công cụ và tiện ích"). */
+    TRANSLATION("translation"),
     PLUGINS("plugins"),
     BACKUP("backup"),
     LOG("log"),
@@ -31,12 +42,11 @@ enum class SettingsPage(val key: String) {
 
 /**
  * Một menu: nhóm các trang cùng chủ đề, theo đúng thứ tự hiển thị. Danh sách chính chỉ hiện các menu; mở một menu mới thấy
- * các trang con của nó.
+ * các trang con của nó. Công tắc bật trình đọc màn hình KHÔNG thuộc menu nào: nó nằm thẳng ở đầu danh sách chính (xem AppRoot).
  */
 enum class SettingsMenu(val key: String, val pages: List<SettingsPage>) {
-    START("hub_start", listOf(SettingsPage.STATUS)),
     AUDIO("hub_audio", listOf(SettingsPage.VOICE, SettingsPage.FEEDBACK)),
-    CONTENT("hub_content", listOf(SettingsPage.READ_ELEMENTS, SettingsPage.FOCUS, SettingsPage.NOTIFICATIONS, SettingsPage.TRANSLATION)),
+    CONTENT("hub_content", listOf(SettingsPage.READ_ELEMENTS, SettingsPage.FOCUS, SettingsPage.NOTIFICATIONS)),
     CONTROL(
         "hub_control",
         listOf(
@@ -48,7 +58,19 @@ enum class SettingsMenu(val key: String, val pages: List<SettingsPage>) {
             SettingsPage.HARDWARE_KEYS,
         ),
     ),
-    TOOLS("hub_tools", listOf(SettingsPage.LABELS, SettingsPage.PLUGINS, SettingsPage.BACKUP, SettingsPage.LOG)),
+    TOOLS(
+        "hub_tools",
+        listOf(
+            SettingsPage.BATTERY,
+            SettingsPage.CAMERA,
+            SettingsPage.CALLS,
+            SettingsPage.LOCATION,
+            SettingsPage.TRANSLATION,
+            SettingsPage.PLUGINS,
+            SettingsPage.BACKUP,
+            SettingsPage.LOG,
+        ),
+    ),
     HELP("hub_help", listOf(SettingsPage.HELP));
 
     /** Menu chỉ có một trang thì mở thẳng trang đó, không bắt người dùng qua một danh sách một mục. */
@@ -57,7 +79,7 @@ enum class SettingsMenu(val key: String, val pages: List<SettingsPage>) {
 
 /** Nơi người dùng đang đứng trong cây cài đặt. */
 sealed interface SettingsDestination {
-    /** Danh sách chính (các menu). */
+    /** Danh sách chính (công tắc bật trình đọc, ô tìm kiếm và các menu). */
     data object Root : SettingsDestination
 
     /** Danh sách trang con của một menu (chỉ dùng cho menu có từ hai trang trở lên). */
@@ -73,13 +95,16 @@ sealed interface SettingsDestination {
  */
 object SettingsNav {
     /**
-     * Khóa của các trang ở bản trước mà nay đã tách, gộp hoặc bỏ: "Chi tiết đọc" (reading) tách thành nhiều trang, lấy trang
-     * đầu; "Quyền" (permissions) đã gộp vào "Trạng thái và quyền"; "Kiểm tra cử chỉ" (gesturetest) đã bỏ, về trang Cử chỉ;
-     * "Trình đơn nhanh" (menus) tách thành hai trang riêng, về trang chỉnh được (hành động nhanh) vì đó là phần người dùng hay vào.
+     * Khóa của các trang ở bản trước mà nay đã tách hoặc đổi chỗ: "Chi tiết đọc" (reading) tách thành nhiều trang, lấy trang
+     * đầu; "Kiểm tra cử chỉ" (gesturetest) đã bỏ, về trang Cử chỉ; "Trình đơn nhanh" (menus) tách thành hai trang riêng, về trang
+     * chỉnh được (hành động nhanh) vì đó là phần người dùng hay vào.
+     *
+     * KHÔNG có ở đây (và nay về danh sách chính, như mọi khóa lạ): "status" và "permissions" (trang "Trạng thái và quyền" đã giải thể
+     * ở v2.37.0: công tắc bật trình đọc lên danh sách chính, pin/camera/cuộc gọi/vị trí sang "Công cụ và tiện ích") và "labels"
+     * (chức năng "Nhãn của tôi" đã gỡ). Danh sách chính chính là nơi có công tắc bật trình đọc nên là chỗ hợp lý nhất để rơi về.
      */
     private val LEGACY_PAGE_KEYS: Map<String, SettingsPage> = mapOf(
         "reading" to SettingsPage.READ_ELEMENTS,
-        "permissions" to SettingsPage.STATUS,
         "gesturetest" to SettingsPage.GESTURES,
         "menus" to SettingsPage.MENUS_QUICK,
     )

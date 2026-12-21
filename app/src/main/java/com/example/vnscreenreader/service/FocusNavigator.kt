@@ -8,7 +8,6 @@ import android.view.accessibility.AccessibilityNodeInfo
 import com.example.vnscreenreader.core.AutoOcrPolicy
 import com.example.vnscreenreader.core.CaretMath
 import com.example.vnscreenreader.core.CaretMove
-import com.example.vnscreenreader.core.CustomLabelStore
 import com.example.vnscreenreader.core.ScreenPart
 import com.example.vnscreenreader.core.ScrollContinuation
 import com.example.vnscreenreader.core.ScrollEdge
@@ -65,7 +64,6 @@ import com.example.vnscreenreader.core.t
 class FocusNavigator(
     private val service: AccessibilityService,
     private val overlay: HighlightOverlay,
-    private val customLabels: CustomLabelStore,
     private val feedback: Feedback = Feedback.None,
     private val speak: (text: String, interrupt: Boolean) -> Unit,
 ) {
@@ -291,7 +289,6 @@ class FocusNavigator(
         val snapshot = node.toSnapshot()
         val resolved = LabelResolver.resolve(
             node = snapshot,
-            customLabel = { customLabels.find(snapshot.packageName, snapshot.viewId) },
             mergedChildren = { NodeCollector.mergedLabel(node) },
         )
         val label = if (resolved.isPassword || resolved.isEditable || resolved.labelIsGuess) null else SpeechTextBuilder.labelOf(resolved)

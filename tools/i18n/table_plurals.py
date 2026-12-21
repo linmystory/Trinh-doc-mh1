@@ -69,7 +69,7 @@ def mk(n):
     }
 
 def mk_more(n):
-    """Danh từ bổ sung: phần trăm, cấp (độ sâu), nhãn."""
+    """Danh từ bổ sung: phần trăm, cấp (độ sâu)."""
     return {
         "percent": {
             "en": {"one": f"{n} percent", "other": f"{n} percent"},
@@ -89,16 +89,6 @@ def mk_more(n):
             "ar": {"zero": f"{n} مستويات", "one": "مستوى واحد", "two": "مستويان", "few": f"{n} مستويات",
                    "many": f"{n} مستوى", "other": f"{n} مستوى"},
             "zh": {"other": f"{n} 层"},
-        },
-        "label": {
-            "en": {"one": f"{n} label", "other": f"{n} labels"},
-            "vi": {"other": f"{n} nhãn"},
-            "fr": {"one": f"{n} étiquette", "many": f"{n} étiquettes", "other": f"{n} étiquettes"},
-            "es": {"one": f"{n} etiqueta", "many": f"{n} de etiquetas", "other": f"{n} etiquetas"},
-            "ru": {"one": f"{n} подписи", "few": f"{n} подписей", "many": f"{n} подписей", "other": f"{n} подписи"},
-            "ar": {"zero": f"{n} تسميات", "one": "تسمية واحدة", "two": "تسميتان", "few": f"{n} تسميات",
-                   "many": f"{n} تسمية", "other": f"{n} تسمية"},
-            "zh": {"other": f"{n} 个标签"},
         },
     }
 
@@ -147,14 +137,6 @@ PLURALS = {
         "fr": "rules doit contenir de 1 à {N}", "es": "rules debe tener entre 1 y {N}",
         "ru": "rules должно содержать от 1 до {N}", "ar": "يجب أن تحتوي rules على عنصر واحد إلى {N}",
         "zh": "rules 必须包含 1 到 {N}"}, n1["item"])),
-    "lb_limits": (1, join({
-        "en": "Only buttons with an internal identifier can be labeled. At most {N}.",
-        "vi": "Chỉ nút có mã định danh nội bộ mới gắn được. Tối đa {N}.",
-        "fr": "Seuls les boutons ayant un identifiant interne peuvent être étiquetés. {N} au maximum.",
-        "es": "Solo se pueden etiquetar botones con un identificador interno. Máximo {N}.",
-        "ru": "Подписать можно только кнопки с внутренним идентификатором. Не более {N}.",
-        "ar": "يمكن تسمية الأزرار ذات المعرّف الداخلي فقط. الحد الأقصى {N}.",
-        "zh": "只有带内部标识符的按钮才能添加标签。最多 {N}。"}, m1["label"])),
     "menu_opening": (2, join({
         "en": "%1$s, {N}.", "vi": "%1$s, {N}.", "fr": "%1$s, {N}.", "es": "%1$s, {N}.", "ru": "%1$s, {N}.",
         "ar": "%1$s، {N}.", "zh": "%1$s，共{N}。"}, n2["item"])),
@@ -194,13 +176,13 @@ PLURALS = {
         "zh": "菜单已有{N}，已达上限。请删除或替换一项后再添加。"},
         {**m1f["function"], "ar": m1f["function_upto"]["ar"]})),
     "hp_menus_body": (1, join({
-        "en": "The general menu has every function of the app, split into groups. The element menu is your own list of up to {N}: add, remove, reorder or replace them in Controls, Quick action menu. Each menu opens with the gesture you assign to it. While a menu is open, swipe right or left to move between items, or touch the screen and slide a finger to hear each item; double-tap to choose.",
-        "vi": "Trình đơn chung có đủ mọi chức năng của ứng dụng, chia thành các nhóm. Trình đơn phần tử là danh sách riêng của bạn, tối đa {N}: thêm, xóa, đổi thứ tự hoặc thay chức năng tại Điều khiển, Trình đơn hành động nhanh. Mỗi trình đơn mở bằng cử chỉ bạn gán cho nó. Khi trình đơn đang mở, vuốt phải hoặc trái để chuyển mục, hoặc chạm và lướt ngón tay trên màn hình để nghe từng mục; chạm hai lần để chọn.",
-        "fr": "Le menu général contient toutes les fonctions de l'application, réparties en groupes. Le menu de l'élément est votre propre liste de {N} au maximum : ajoutez, retirez, réordonnez ou remplacez-les dans Commandes, Menu d'actions rapides. Chaque menu s'ouvre avec le geste que vous lui attribuez. Lorsqu'un menu est ouvert, balayez vers la droite ou la gauche pour changer d'élément, ou touchez l'écran et faites glisser un doigt pour entendre chaque élément ; appuyez deux fois pour choisir.",
-        "es": "El menú general contiene todas las funciones de la aplicación, repartidas en grupos. El menú del elemento es su propia lista de hasta {N}: añada, quite, reordene o reemplace funciones en Controles, Menú de acciones rápidas. Cada menú se abre con el gesto que usted le asigne. Con un menú abierto, deslice a la derecha o a la izquierda para cambiar de elemento, o toque la pantalla y deslice un dedo para oír cada elemento; pulse dos veces para elegir.",
-        "ru": "Общее меню содержит все функции приложения, разделённые на группы. Меню элемента — ваш собственный список не более чем из {N}: добавляйте, удаляйте, меняйте порядок или заменяйте функции в разделе «Управление», «Меню быстрых действий». Каждое меню открывается жестом, который вы ему назначите. Когда меню открыто, проводите пальцем вправо или влево, чтобы переходить между пунктами, или коснитесь экрана и водите пальцем, чтобы услышать каждый пункт; дважды коснитесь, чтобы выбрать.",
-        "ar": "تحتوي القائمة العامة على جميع وظائف التطبيق موزعة على مجموعات. أما قائمة العنصر فهي قائمتك الخاصة بما لا يزيد على {N}: أضف الوظائف أو أزلها أو أعد ترتيبها أو استبدلها من «التحكم» ثم «قائمة الإجراءات السريعة». تُفتح كل قائمة بالإيماءة التي تعيّنها لها. عند فتح قائمة، اسحب لليمين أو لليسار للانتقال بين العناصر، أو المس الشاشة وحرّك إصبعك لسماع كل عنصر؛ وانقر مرتين للاختيار.",
-        "zh": "通用菜单包含应用的全部功能，分为若干分组。元素菜单是你自己的列表，最多{N}：可在“控制”中的“快捷操作菜单”里添加、删除、调整顺序或替换。每个菜单都用你为它指定的手势打开。菜单打开时，向右或向左滑动可切换项目，也可以触摸屏幕并滑动手指逐项听读；双击即可选择。"}, m1f["function_upto"])),
+        "en": "The general menu has every function of the app, split into groups. The element menu is your own list of up to {N}: add, remove, reorder or replace them in Custom actions, Quick action menu. Each menu opens with the gesture you assign to it. While a menu is open, swipe right or left to move between items, or touch the screen and slide a finger to hear each item; double-tap to choose.",
+        "vi": "Trình đơn chung có đủ mọi chức năng của ứng dụng, chia thành các nhóm. Trình đơn phần tử là danh sách riêng của bạn, tối đa {N}: thêm, xóa, đổi thứ tự hoặc thay chức năng tại Hành động tùy chỉnh, Trình đơn hành động nhanh. Mỗi trình đơn mở bằng cử chỉ bạn gán cho nó. Khi trình đơn đang mở, vuốt phải hoặc trái để chuyển mục, hoặc chạm và lướt ngón tay trên màn hình để nghe từng mục; chạm hai lần để chọn.",
+        "fr": "Le menu général contient toutes les fonctions de l'application, réparties en groupes. Le menu de l'élément est votre propre liste de {N} au maximum : ajoutez, retirez, réordonnez ou remplacez-les dans Actions personnalisées, Menu d'actions rapides. Chaque menu s'ouvre avec le geste que vous lui attribuez. Lorsqu'un menu est ouvert, balayez vers la droite ou la gauche pour changer d'élément, ou touchez l'écran et faites glisser un doigt pour entendre chaque élément ; appuyez deux fois pour choisir.",
+        "es": "El menú general contiene todas las funciones de la aplicación, repartidas en grupos. El menú del elemento es su propia lista de hasta {N}: añada, quite, reordene o reemplace funciones en Acciones personalizadas, Menú de acciones rápidas. Cada menú se abre con el gesto que usted le asigne. Con un menú abierto, deslice a la derecha o a la izquierda para cambiar de elemento, o toque la pantalla y deslice un dedo para oír cada elemento; pulse dos veces para elegir.",
+        "ru": "Общее меню содержит все функции приложения, разделённые на группы. Меню элемента — ваш собственный список не более чем из {N}: добавляйте, удаляйте, меняйте порядок или заменяйте функции в разделе «Пользовательские действия», «Меню быстрых действий». Каждое меню открывается жестом, который вы ему назначите. Когда меню открыто, проводите пальцем вправо или влево, чтобы переходить между пунктами, или коснитесь экрана и водите пальцем, чтобы услышать каждый пункт; дважды коснитесь, чтобы выбрать.",
+        "ar": "تحتوي القائمة العامة على جميع وظائف التطبيق موزعة على مجموعات. أما قائمة العنصر فهي قائمتك الخاصة بما لا يزيد على {N}: أضف الوظائف أو أزلها أو أعد ترتيبها أو استبدلها من «إجراءات مخصصة» ثم «قائمة الإجراءات السريعة». تُفتح كل قائمة بالإيماءة التي تعيّنها لها. عند فتح قائمة، اسحب لليمين أو لليسار للانتقال بين العناصر، أو المس الشاشة وحرّك إصبعك لسماع كل عنصر؛ وانقر مرتين للاختيار.",
+        "zh": "通用菜单包含应用的全部功能，分为若干分组。元素菜单是你自己的列表，最多{N}：可在“自定义操作”中的“快捷操作菜单”里添加、删除、调整顺序或替换。每个菜单都用你为它指定的手势打开。菜单打开时，向右或向左滑动可切换项目，也可以触摸屏幕并滑动手指逐项听读；双击即可选择。"}, m1f["function_upto"])),
     "notif_burst": (2, {
         "en": {"one": "New notification from %1$s: %2$d. Latest: %3$s", "other": "New notifications from %1$s: %2$d. Latest: %3$s"},
         "vi": {"other": "%2$d thông báo mới từ %1$s, mới nhất: %3$s"},

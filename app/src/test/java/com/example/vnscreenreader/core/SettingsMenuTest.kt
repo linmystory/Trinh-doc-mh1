@@ -15,6 +15,12 @@ class SettingsMenuTest {
         "reading", "labels", "permissions", "log", "backup", "plugins", "help",
     )
 
+    /**
+     * Khóa của hai trang đã gỡ ở 2.37.0 ("Trạng thái và quyền" giải thể, "Nhãn của tôi" bỏ hẳn). Khóa còn nằm trong trạng thái đã lưu
+     * thì về danh sách chính, nơi có công tắc bật trình đọc, thay vì sập hay mở nhầm một trang khác.
+     */
+    private val retiredKeys = setOf("status", "permissions", "labels", "hub_start")
+
     // ---------- cấu trúc cây ----------
 
     @Test
@@ -31,11 +37,30 @@ class SettingsMenuTest {
     }
 
     @Test
-    fun designHasSixMenusAndEighteenPages() {
-        assertEquals(6, SettingsMenu.entries.size)
-        // Bản 2.23.0 bỏ trang "Kiểm tra cử chỉ" (16); bản 2.29.0 tách "Trình đơn nhanh" thành hai trang (17); bản 2.36.0 thêm "Dịch tự động" (18).
-        assertEquals(18, SettingsPage.entries.size)
-        assertEquals(18, SettingsMenu.entries.sumOf { it.pages.size })
+    fun designHasFiveMenusAndTwentyPages() {
+        assertEquals(5, SettingsMenu.entries.size)
+        // Bản 2.23.0 bỏ trang "Kiểm tra cử chỉ" (16); 2.29.0 tách "Trình đơn nhanh" thành hai trang (17); 2.36.0 thêm "Dịch tự động" (18);
+        // 2.37.0 bỏ "Trạng thái và quyền" và "Nhãn của tôi" (16) rồi thêm Pin, Camera, Cuộc gọi, Vị trí (20).
+        assertEquals(20, SettingsPage.entries.size)
+        assertEquals(20, SettingsMenu.entries.sumOf { it.pages.size })
+    }
+
+    @Test
+    fun theRetiredPagesAndTheStartMenuAreGone() {
+        val pageKeys = SettingsPage.entries.map { it.key }.toSet()
+        val menuKeys = SettingsMenu.entries.map { it.key }.toSet()
+        assertTrue(pageKeys.intersect(retiredKeys).isEmpty())
+        assertTrue(menuKeys.intersect(retiredKeys).isEmpty())
+    }
+
+    @Test
+    fun batteryCameraCallsLocationAndTranslationLiveInTheToolsMenu() {
+        val inTools = listOf(SettingsPage.BATTERY, SettingsPage.CAMERA, SettingsPage.CALLS, SettingsPage.LOCATION, SettingsPage.TRANSLATION)
+        inTools.forEach { assertEquals("${it.key} phải ở Công cụ và tiện ích", SettingsMenu.TOOLS, SettingsNav.menuOf(it)) }
+        // Đúng thứ tự người dùng yêu cầu: pin, camera, cuộc gọi, vị trí, dịch tự động rồi mới tới tiện ích, sao lưu, nhật ký.
+        assertEquals(inTools, SettingsMenu.TOOLS.pages.take(inTools.size))
+        // "Nội dung được đọc" không còn trang dịch.
+        assertTrue(SettingsPage.TRANSLATION !in SettingsMenu.CONTENT.pages)
     }
 
     @Test
@@ -43,11 +68,10 @@ class SettingsMenuTest {
         // Thứ tự này là thứ tự người dùng nghe khi vuốt: đổi thì phải đổi cả README (bảng "mục cũ → vị trí mới").
         val actual = SettingsMenu.entries.associate { menu -> menu.key to menu.pages.map { it.key } }
         val expected = linkedMapOf(
-            "hub_start" to listOf("status"),
             "hub_audio" to listOf("voice", "feedback"),
-            "hub_content" to listOf("read_elements", "focus", "notifications", "translation"),
+            "hub_content" to listOf("read_elements", "focus", "notifications"),
             "hub_control" to listOf("gestures", "appgestures", "menus_general", "menus_quick", "touch_typing", "hardware_keys"),
-            "hub_tools" to listOf("labels", "plugins", "backup", "log"),
+            "hub_tools" to listOf("battery", "camera", "calls", "location", "translation", "plugins", "backup", "log"),
             "hub_help" to listOf("help"),
         )
         assertEquals(expected.toList(), actual.toList())
@@ -65,27 +89,29 @@ class SettingsMenuTest {
     @Test
     fun onlyTheSinglePageMenusOpenDirectly() {
         assertEquals(
-            setOf(SettingsMenu.START, SettingsMenu.HELP),
+            setOf(SettingsMenu.HELP),
             SettingsMenu.entries.filter { it.directPage != null }.toSet(),
         )
-        assertSame(SettingsPage.STATUS, SettingsMenu.START.directPage)
+        assertSame(SettingsPage.HELP, SettingsMenu.HELP.directPage)
         assertNull(SettingsMenu.CONTROL.directPage)
+        assertNull(SettingsMenu.TOOLS.directPage)
     }
 
     // ---------- khóa đã lưu ----------
 
     @Test
-    fun everyKeyFromTheFlatListStillOpensAPage() {
-        flatListKeys.forEach { key ->
+    fun everyKeyFromTheFlatListStillOpensAPageExceptTheRetiredOnes() {
+        flatListKeys.filter { it !in retiredKeys }.forEach { key ->
             val destination = SettingsNav.resolve(key)
             assertTrue("khóa cũ '$key' không mở được trang nào", destination is SettingsDestination.Page)
         }
+        // Khóa của trang đã gỡ về danh sách chính (nơi có công tắc bật trình đọc), không phải một trang khác.
+        retiredKeys.forEach { assertEquals("khóa đã gỡ '$it'", SettingsDestination.Root, SettingsNav.resolve(it)) }
     }
 
     @Test
     fun splitAndMergedPagesMapToTheirNewHomes() {
         assertEquals(SettingsDestination.Page(SettingsPage.READ_ELEMENTS), SettingsNav.resolve("reading"))
-        assertEquals(SettingsDestination.Page(SettingsPage.STATUS), SettingsNav.resolve("permissions"))
         // Các trang còn nguyên khóa cũ.
         assertEquals(SettingsDestination.Page(SettingsPage.NOTIFICATIONS), SettingsNav.resolve("notifications"))
         assertEquals(SettingsDestination.Page(SettingsPage.LOG), SettingsNav.resolve("log"))
@@ -97,7 +123,7 @@ class SettingsMenuTest {
         // Trang "Trình đơn nhanh" đã tách làm hai: khóa cũ còn nằm trong trạng thái đã lưu phải mở trang chỉnh được.
         assertEquals(SettingsDestination.Page(SettingsPage.MENUS_QUICK), SettingsNav.resolve("menus"))
         assertEquals(SettingsPage.MENUS_QUICK, SettingsNav.pageForKey("menus"))
-        // Hai trang mới nằm cạnh nhau trong menu Điều khiển, đúng thứ tự: chung rồi hành động nhanh.
+        // Hai trang mới nằm cạnh nhau trong menu Hành động tùy chỉnh, đúng thứ tự: chung rồi hành động nhanh.
         val pages = SettingsMenu.CONTROL.pages
         assertEquals(pages.indexOf(SettingsPage.MENUS_GENERAL) + 1, pages.indexOf(SettingsPage.MENUS_QUICK))
         assertEquals(SettingsMenu.CONTROL, SettingsNav.menuOf(SettingsPage.MENUS_GENERAL))
@@ -125,7 +151,6 @@ class SettingsMenuTest {
 
     @Test
     fun aSavedKeyOfASinglePageMenuResolvesToItsPage() {
-        assertEquals(SettingsDestination.Page(SettingsPage.STATUS), SettingsNav.resolve("hub_start"))
         assertEquals(SettingsDestination.Page(SettingsPage.HELP), SettingsNav.resolve("hub_help"))
         assertEquals(SettingsDestination.Menu(SettingsMenu.CONTROL), SettingsNav.resolve("hub_control"))
     }
@@ -136,7 +161,7 @@ class SettingsMenuTest {
     fun openingAMenuShowsItsListUnlessItHasOnePage() {
         assertEquals(SettingsDestination.Menu(SettingsMenu.CONTROL), SettingsNav.open(SettingsMenu.CONTROL))
         assertEquals(SettingsDestination.Menu(SettingsMenu.AUDIO), SettingsNav.open(SettingsMenu.AUDIO))
-        assertEquals(SettingsDestination.Page(SettingsPage.STATUS), SettingsNav.open(SettingsMenu.START))
+        assertEquals(SettingsDestination.Menu(SettingsMenu.TOOLS), SettingsNav.open(SettingsMenu.TOOLS))
         assertEquals(SettingsDestination.Page(SettingsPage.HELP), SettingsNav.open(SettingsMenu.HELP))
     }
 
@@ -151,7 +176,6 @@ class SettingsMenuTest {
 
     @Test
     fun backFromAPageOfASinglePageMenuSkipsTheMenu() {
-        assertEquals(SettingsDestination.Root, SettingsNav.back(SettingsDestination.Page(SettingsPage.STATUS)))
         assertEquals(SettingsDestination.Root, SettingsNav.back(SettingsDestination.Page(SettingsPage.HELP)))
     }
 
@@ -182,8 +206,8 @@ class SettingsMenuTest {
 
     @Test
     fun wideLayoutAlwaysHasAPageToShow() {
-        assertEquals(SettingsPage.STATUS, SettingsNav.defaultPage)
-        assertEquals(SettingsPage.STATUS, SettingsNav.pageForWide(SettingsDestination.Root))
+        assertEquals(SettingsPage.VOICE, SettingsNav.defaultPage)
+        assertEquals(SettingsPage.VOICE, SettingsNav.pageForWide(SettingsDestination.Root))
         assertEquals(SettingsPage.GESTURES, SettingsNav.pageForWide(SettingsDestination.Menu(SettingsMenu.CONTROL)))
         assertEquals(SettingsPage.FOCUS, SettingsNav.pageForWide(SettingsDestination.Page(SettingsPage.FOCUS)))
         SettingsMenu.entries.forEach { assertNotNull(SettingsNav.pageForWide(SettingsNav.open(it))) }

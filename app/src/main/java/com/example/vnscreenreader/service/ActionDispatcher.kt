@@ -72,7 +72,6 @@ internal class ActionDispatcher(
             GestureAction.OCR_SCREEN -> ai.ocrScreen()
             GestureAction.DESCRIBE_FOCUSED -> ai.describeFocused()
             GestureAction.OCR_FOCUSED -> ai.ocrFocused()
-            GestureAction.LABEL_FOCUSED -> editLabel()
             GestureAction.OPEN_GLOBAL_MENU -> openMenu(MenuKind.GLOBAL)
             GestureAction.OPEN_LOCAL_MENU -> openMenu(MenuKind.LOCAL)
             GestureAction.READ_FROM_TOP -> readScreen(fromCurrent = false)
@@ -162,35 +161,6 @@ internal class ActionDispatcher(
             ActivateOutcome.CLICKED, ActivateOutcome.CLICKED_NEARBY, ActivateOutcome.TAPPED -> return
         }
         speech.speak(message, true)
-    }
-
-    /**
-     * Mở màn hình gắn nhãn cho phần tử đang chọn. Gọi Activity bằng tên lớp (chuỗi) để lớp điều phối không phụ
-     * thuộc tầng giao diện. Dịch vụ trợ năng được phép mở Activity từ nền.
-     */
-    private fun editLabel() {
-        val node = navigator.current()
-        if (node == null) {
-            speech.speak(t(S.MSG_LABEL_NOTHING), true)
-            return
-        }
-        val viewId = node.viewIdResourceName
-        val pkg = node.packageName?.toString()
-        if (viewId.isNullOrEmpty() || pkg.isNullOrEmpty()) {
-            speech.speak(t(S.MSG_LABEL_NO_ID), true)
-            return
-        }
-        val intent = Intent()
-            .setClassName(service.packageName, LABEL_EDITOR_CLASS)
-            .putExtra(EXTRA_PACKAGE, pkg)
-            .putExtra(EXTRA_VIEW_ID, viewId)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        try {
-            service.startActivity(intent)
-            speech.speak(t(S.MSG_LABEL_OPENING), true)
-        } catch (e: ActivityNotFoundException) {
-            speech.speak(t(S.MSG_LABEL_FAILED), true)
-        }
     }
 
     private fun readScreen(fromCurrent: Boolean) {
@@ -567,9 +537,6 @@ internal class ActionDispatcher(
     }
 
     companion object {
-        const val LABEL_EDITOR_CLASS = "com.example.vnscreenreader.LabelEditorActivity"
-        const val EXTRA_PACKAGE = "extra_package"
-        const val EXTRA_VIEW_ID = "extra_view_id"
         const val SEARCH_ACTIVITY_CLASS = "com.example.vnscreenreader.ScreenSearchActivity"
         const val CAMERA_ACTIVITY_CLASS = "com.example.vnscreenreader.camera.CameraActivity"
         const val MAIN_ACTIVITY_CLASS = "com.example.vnscreenreader.MainActivity"

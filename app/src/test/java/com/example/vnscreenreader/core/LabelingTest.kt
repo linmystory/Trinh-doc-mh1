@@ -34,48 +34,13 @@ class UnlabeledNamerTest {
     }
 }
 
-class CustomLabelsTest {
-    @Test
-    fun setFindRemove() {
-        val labels = CustomLabels().with("com.app", "com.app:id/x", "  Gửi tin  ")
-        assertEquals("Gửi tin", labels.find("com.app", "com.app:id/x"))
-        assertNull(labels.find("other", "com.app:id/x"))
-        assertNull(labels.without("com.app", "com.app:id/x").find("com.app", "com.app:id/x"))
-    }
-
-    @Test
-    fun blankLabel_removesExisting() {
-        val labels = CustomLabels().with("p", "v", "a").with("p", "v", "   ")
-        assertEquals(0, labels.size)
-    }
-
-    @Test
-    fun serializeParse_roundTrips_andIgnoresGarbage() {
-        val labels = CustomLabels().with("p1", "v1", "Một").with("p2", "v2", "Hai")
-        assertEquals(labels.entries(), CustomLabels.parse(labels.serialize()).entries())
-        assertEquals(0, CustomLabels.parse("không phải json").size)
-        assertEquals(0, CustomLabels.parse(null).size)
-        assertEquals(0, CustomLabels.parse("""{"khongcodauphancach":"x","p|v":""}""").size)
-    }
-
-    @Test
-    fun longLabel_isTruncated_andCapacityIsBounded() {
-        val long = CustomLabels().with("p", "v", "x".repeat(500))
-        assertEquals(CustomLabels.MAX_LABEL_LENGTH, long.find("p", "v")!!.length)
-        var full = CustomLabels()
-        repeat(CustomLabels.MAX_LABELS) { full = full.with("p", "v$it", "a") }
-        assertEquals(CustomLabels.MAX_LABELS, full.with("p", "extra", "b").size)
-        assertEquals("c", full.with("p", "v0", "c").find("p", "v0")) // sửa nhãn có sẵn vẫn được
-    }
-}
-
 class LabelResolverTest {
     private val bare = NodeSnapshot(className = "android.widget.ImageButton", isClickable = true, viewId = "a:id/btn_close", packageName = "a")
 
     @Test
     fun appLabelWins_andNothingElseIsComputed() {
         val node = bare.copy(contentDescription = "Đóng cửa sổ")
-        val out = LabelResolver.resolve(node, { error("không được gọi") }, { error("không được gọi") })
+        val out = LabelResolver.resolve(node) { error("không được gọi") }
         assertEquals(node, out)
     }
 
@@ -86,10 +51,9 @@ class LabelResolverTest {
     }
 
     @Test
-    fun priority_custom_thenChildren_thenGuess() {
-        assertEquals("Nút của tôi", LabelResolver.resolve(bare, { "Nút của tôi" }, { "Con" }).text)
-        assertEquals("Con", LabelResolver.resolve(bare, { null }, { "Con" }).text)
-        val guessed = LabelResolver.resolve(bare, { null }, { "" })
+    fun priority_children_thenGuess() {
+        assertEquals("Con", LabelResolver.resolve(bare) { "Con" }.text)
+        val guessed = LabelResolver.resolve(bare) { "" }
         assertEquals("đóng", guessed.text)
         assertTrue(guessed.labelIsGuess)
         assertEquals("đóng, nút, nhãn đoán", SpeechTextBuilder.buildNodeDescription(guessed))
@@ -98,9 +62,9 @@ class LabelResolverTest {
     @Test
     fun noInformation_staysUnlabeled_andPasswordIsUntouched() {
         val none = bare.copy(viewId = "a:id/zzz")
-        assertEquals(none, LabelResolver.resolve(none, { null }, { "" }))
+        assertEquals(none, LabelResolver.resolve(none) { "" })
         assertEquals("Nút không có nhãn", SpeechTextBuilder.buildNodeDescription(none))
         val pw = NodeSnapshot(isPassword = true, viewId = "a:id/btn_close")
-        assertEquals(pw, LabelResolver.resolve(pw, { "x" }, { "y" }))
+        assertEquals(pw, LabelResolver.resolve(pw) { "y" })
     }
 }

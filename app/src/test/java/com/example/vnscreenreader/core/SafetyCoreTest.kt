@@ -66,16 +66,15 @@ class AutoOcrAndScriptTest {
     ) = NodeSnapshot(text = text, contentDescription = desc, className = cls, isPassword = password, isEditable = editable)
 
     @Test fun eligibleOnlyForUnlabeledImageWhenEnabled() {
-        assertTrue(AutoOcrPolicy.eligible(true, image(), hasCustomLabel = false, hasMergedChildLabel = false))
-        assertFalse(AutoOcrPolicy.eligible(false, image(), false, false)) // công tắc tắt
-        assertFalse(AutoOcrPolicy.eligible(true, image(desc = "Logo"), false, false))
-        assertFalse(AutoOcrPolicy.eligible(true, image(text = "OK"), false, false))
-        assertFalse(AutoOcrPolicy.eligible(true, image(), hasCustomLabel = true, hasMergedChildLabel = false))
-        assertFalse(AutoOcrPolicy.eligible(true, image(), hasCustomLabel = false, hasMergedChildLabel = true))
-        assertFalse(AutoOcrPolicy.eligible(true, image(password = true), false, false))
-        assertFalse(AutoOcrPolicy.eligible(true, image(editable = true), false, false))
-        assertFalse(AutoOcrPolicy.eligible(true, image(cls = "android.widget.TextView"), false, false))
-        assertTrue(AutoOcrPolicy.eligible(true, image(cls = "android.widget.ImageButton"), false, false))
+        assertTrue(AutoOcrPolicy.eligible(true, image(), hasMergedChildLabel = false))
+        assertFalse(AutoOcrPolicy.eligible(false, image(), false)) // công tắc tắt
+        assertFalse(AutoOcrPolicy.eligible(true, image(desc = "Logo"), false))
+        assertFalse(AutoOcrPolicy.eligible(true, image(text = "OK"), false))
+        assertFalse(AutoOcrPolicy.eligible(true, image(), hasMergedChildLabel = true))
+        assertFalse(AutoOcrPolicy.eligible(true, image(password = true), false))
+        assertFalse(AutoOcrPolicy.eligible(true, image(editable = true), false))
+        assertFalse(AutoOcrPolicy.eligible(true, image(cls = "android.widget.TextView"), false))
+        assertTrue(AutoOcrPolicy.eligible(true, image(cls = "android.widget.ImageButton"), false))
     }
 
     @Test fun defaultSettingIsOff() {

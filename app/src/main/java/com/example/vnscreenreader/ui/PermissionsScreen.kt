@@ -10,20 +10,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.example.vnscreenreader.R
-import com.example.vnscreenreader.core.PermissionFeatures
+import com.example.vnscreenreader.core.PermissionFeature
 import com.example.vnscreenreader.core.PermissionFlow
 import com.example.vnscreenreader.core.t
 
 /**
- * Phần "Quyền" nằm cuối trang "Trạng thái và quyền" (trước đây là một mục riêng): mỗi tính năng một dòng (tên, trạng thái)
- * và một nút mở đúng màn hình quyền của ứng dụng. Trạng thái được làm mới khi quay lại từ Cài đặt hệ thống. Hiện phần này
- * KHÔNG bao giờ tự xin quyền. Hàm chỉ thêm các thành phần vào cột của trang gọi nó (không tự cuộn), nên phải gọi bên trong
- * [ScreenColumn].
+ * Phần "Quyền" của một trang tính năng (Camera, Cuộc gọi, Vị trí; trước đây là một phần chung ở cuối trang "Trạng thái và quyền"): mỗi quyền của
+ * [features] một dòng (tên, trạng thái) và một nút mở đúng màn hình quyền của ứng dụng. Trạng thái được làm mới khi quay lại từ Cài đặt hệ
+ * thống. Phần này KHÔNG bao giờ tự xin quyền (việc xin quyền nằm ở công tắc của tính năng, qua [rememberPermissionRequest]). Hàm chỉ thêm các
+ * thành phần vào cột của trang gọi nó (không tự cuộn), nên phải gọi bên trong [ScreenColumn].
  */
 @Composable
-fun PermissionsSection() {
+fun PermissionsSection(features: List<PermissionFeature>) {
     val context = LocalContext.current
-    val features = PermissionFeatures.all
     var granted by remember { mutableStateOf(features.associate { it.id to context.isGranted(it.permissions) }) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         granted = features.associate { it.id to context.isGranted(it.permissions) }

@@ -36,7 +36,6 @@ import com.example.vnscreenreader.ai.mlkit.MlKitLanguageDetector
 import com.example.vnscreenreader.ai.mlkit.MlKitTextRecognizer
 import com.example.vnscreenreader.ai.mlkit.MlKitTranslationEngine
 import com.example.vnscreenreader.camera.CloudSettingsStore
-import com.example.vnscreenreader.core.CustomLabelStore
 import com.example.vnscreenreader.core.CoalescingReceiver
 import com.example.vnscreenreader.core.DeviceStorage
 import com.example.vnscreenreader.core.DictationGate
@@ -131,7 +130,6 @@ internal class ReaderSession(private val service: AccessibilityService) {
     private val settings = SettingsRepository(service)
     private val gestureStore = GestureMappingStore(service)
     private val menuLayoutStore = MenuLayoutStore(service)
-    private val customLabels = CustomLabelStore(service)
     private val feedback = DeviceFeedback(service, settings)
     private val speech = SpeechEngine(service, settings.speechRate, settings.pitch, settings.ttsEngine)
     private val overlay = HighlightOverlay(service)
@@ -141,7 +139,7 @@ internal class ReaderSession(private val service: AccessibilityService) {
     init {
         speech.planner = { text -> if (settings.speakEmoji) EmojiText.plan(text) else SpeechPlan.single(text) }
     }
-    private val navigator = FocusNavigator(service, overlay, customLabels, feedback) { text, interrupt -> speech.speak(text, interrupt) }
+    private val navigator = FocusNavigator(service, overlay, feedback) { text, interrupt -> speech.speak(text, interrupt) }
     private val ai = AiAssistant(
         capture = ScreenCapture(service),
         overlay = overlay,
@@ -443,13 +441,11 @@ internal class ReaderSession(private val service: AccessibilityService) {
     }
 
     /**
-     * Gọi trên luồng chính khi máy vừa mở khóa lần đầu sau khi khởi động (dịch vụ đã chạy từ lúc còn khóa). Gắn kho nhãn tùy chỉnh (nằm ở bộ nhớ thường,
-     * lúc khóa chưa mở được nên phần tử được đọc như khi chưa có nhãn nào), rồi cho giọng đọc nối lại engine đã chọn nếu lúc khóa phải đọc tạm bằng
-     * engine hệ thống và kiểm tra lại giọng của ngôn ngữ.
+     * Gọi trên luồng chính khi máy vừa mở khóa lần đầu sau khi khởi động (dịch vụ đã chạy từ lúc còn khóa): cho giọng đọc nối lại engine đã chọn
+     * nếu lúc khóa phải đọc tạm bằng engine hệ thống và kiểm tra lại giọng của ngôn ngữ.
      */
     fun onUserUnlocked() {
-        val labelsBound = customLabels.bind()
-        Diag.log("UNLOCK") { "user unlocked: labels bound=$labelsBound, reconnect voice if needed" }
+        Diag.log("UNLOCK") { "user unlocked, reconnect voice if needed" }
         speech.onUserUnlocked()
     }
 
@@ -551,7 +547,6 @@ internal class ReaderSession(private val service: AccessibilityService) {
         val eligible = AutoOcrPolicy.eligible(
             enabled = true,
             node = snapshot,
-            hasCustomLabel = !customLabels.find(snapshot.packageName, snapshot.viewId).isNullOrBlank(),
             hasMergedChildLabel = NodeCollector.mergedLabel(node, everything = true).isNotBlank(),
         )
         val bounds = android.graphics.Rect().also { node.getBoundsInScreen(it) }
@@ -1133,7 +1128,6 @@ internal class ReaderSession(private val service: AccessibilityService) {
         languageDetector.close()
         ai.close()
         feedback.close()
-        customLabels.close()
         overlay.detach()
         menuOverlay.release()
         speech.onVoiceStatus = null

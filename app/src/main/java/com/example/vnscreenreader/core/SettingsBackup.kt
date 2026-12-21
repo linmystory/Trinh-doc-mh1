@@ -15,12 +15,17 @@ object BackupSchema {
     const val SETTINGS = "screen_reader_prefs"
     const val GESTURES = "gesture_prefs"
     const val APP_GESTURES = "app_gesture_prefs"
-    const val LABELS = "custom_labels"
+
+    /**
+     * Tên kho nhãn tùy chỉnh của chức năng "Nhãn của tôi" (đã gỡ ở v2.37.0). KHÔNG còn trong [FILES]: không xuất, không nhập. Chỉ giữ tên để (1) tệp sao lưu
+     * của bản cũ còn dòng của kho này thì bỏ qua lặng lẽ ([isRetired]) và (2) dọn tệp còn sót lại trên máy ([StoragePolicy.RETIRED_PREFS]).
+     */
+    const val RETIRED_LABELS_FILE = "custom_labels"
 
     /** Bố cục trình đơn phần tử do người dùng sắp xếp (MenuLayoutStore giữ đúng tên tệp và khóa này; có bài test so khớp). */
     const val MENU_LAYOUT = "menu_layout_prefs"
 
-    val FILES: List<String> = listOf(SETTINGS, GESTURES, APP_GESTURES, LABELS, MENU_LAYOUT)
+    val FILES: List<String> = listOf(SETTINGS, GESTURES, APP_GESTURES, MENU_LAYOUT)
 
     private val EXACT: Map<String, Map<String, Char>> = mapOf(
         SETTINGS to mapOf(
@@ -41,7 +46,6 @@ object BackupSchema {
             "diagnostics_enabled" to 'b',
         ),
         GESTURES to mapOf("gesture_mapping" to 's'),
-        LABELS to mapOf("labels_json" to 's'),
         MENU_LAYOUT to mapOf("local_actions" to 's'),
     )
 
@@ -49,8 +53,9 @@ object BackupSchema {
      * Khóa đã bị bỏ khỏi ứng dụng nhưng còn nằm trong tệp sao lưu của bản cũ: khi nhập thì lặng lẽ bỏ qua và KHÔNG tính vào số mục "bị bỏ
      * qua" (không có gì hỏng để báo). Khi xuất thì không còn được ghi ra vì đã khỏi [EXACT].
      *  - screen_reader_prefs / announce_screen: công tắc báo bật/tắt màn hình; từ bản 2.24.0 tính năng này luôn bật.
+     *  - custom_labels / labels_json: nhãn tùy chỉnh của chức năng "Nhãn của tôi"; đã gỡ ở bản 2.37.0.
      */
-    private val RETIRED: Set<Pair<String, String>> = setOf(SETTINGS to "announce_screen")
+    private val RETIRED: Set<Pair<String, String>> = setOf(SETTINGS to "announce_screen", RETIRED_LABELS_FILE to "labels_json")
 
     private const val APP_GESTURE_PREFIX = "ov_"
     private const val APP_TAP_PREFIX = "tap_"

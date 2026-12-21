@@ -11,7 +11,6 @@ B = [
 ("menu_long_click","Long press","Nhấn giữ","Appui long","Pulsación larga","Нажать и удерживать","ضغط مطوّل","长按"),
 ("menu_copy","Copy text","Sao chép chữ","Copier le texte","Copiar texto","Копировать текст","نسخ النص","复制文字"),
 ("menu_spell","Read character by character","Đọc từng ký tự","Lire caractère par caractère","Leer carácter por carácter","Читать по символам","القراءة حرفًا حرفًا","逐字朗读"),
-("menu_label","Add or edit label","Gắn hoặc sửa nhãn","Ajouter ou modifier l'étiquette","Añadir o editar etiqueta","Добавить или изменить подпись","إضافة تسمية أو تعديلها","添加或编辑标签"),
 ("menu_describe","Describe image","Mô tả hình ảnh","Décrire l'image","Describir la imagen","Описать изображение","وصف الصورة","描述图片"),
 
 # ---- Gesture names
@@ -77,7 +76,6 @@ B = [
 ("ga_long_click","Long-press the selected element","Nhấn giữ phần tử đang chọn","Appui long sur l'élément sélectionné","Pulsación larga en el elemento seleccionado","Нажать и удерживать выбранный элемент","ضغط مطوّل على العنصر المحدد","长按所选元素"),
 ("ga_ocr_screen","Read text on screen (OCR)","Đọc chữ trên màn hình (OCR)","Lire le texte à l'écran (OCR)","Leer texto en pantalla (OCR)","Читать текст на экране (OCR)","قراءة النص على الشاشة (OCR)","朗读屏幕文字（OCR）"),
 ("ga_describe_focused","Describe image of the selected element","Mô tả hình ảnh của phần tử đang chọn","Décrire l'image de l'élément sélectionné","Describir la imagen del elemento seleccionado","Описать изображение выбранного элемента","وصف صورة العنصر المحدد","描述所选元素的图片"),
-("ga_label_focused","Label the selected element","Gắn nhãn cho phần tử đang chọn","Étiqueter l'élément sélectionné","Etiquetar el elemento seleccionado","Подписать выбранный элемент","تسمية العنصر المحدد","为所选元素添加标签"),
 
 # ---- Plugins / scripts
 ("plugin_skipad_name","Skip ads","Bỏ qua quảng cáo","Passer les publicités","Omitir anuncios","Пропуск рекламы","تخطي الإعلانات","跳过广告"),

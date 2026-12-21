@@ -3,12 +3,12 @@ package com.example.vnscreenreader.ui
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
-import android.os.PowerManager
 import android.provider.Settings
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Switch
@@ -36,11 +36,18 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import com.example.vnscreenreader.R
 import com.example.vnscreenreader.core.AccessibilityStatus
 
+/**
+ * Công tắc "bật trình đọc màn hình" nằm thẳng ở đầu danh sách chính (từ v2.37.0; trước đây ở trang "Trạng thái và quyền" trong menu "Bắt đầu").
+ * Chạm vào công tắc mở Cài đặt Hỗ trợ tiếp cận của hệ thống, nơi người dùng bật hoặc tắt dịch vụ thật sự; trạng thái bật/tắt đọc lại mỗi khi
+ * quay về từ màn hình đó. Kèm lời nhắc dùng một trình đọc một lúc, cảnh báo khi một trình đọc khác đang bật, và (chỉ khi dịch vụ còn tắt) lưu ý
+ * công tắc bị hệ thống làm mờ với ứng dụng cài ngoài Google Play: khi đã bật rồi thì các lưu ý đó không còn ích gì nên danh sách chính gọn lại.
+ *
+ * Hàm chỉ thêm MỘT khối vào cột của nơi gọi nó (danh sách chính), không tự cuộn.
+ */
 @Composable
-fun StatusScreen() {
+fun ServiceToggleSection() {
     val context = LocalContext.current
     var serviceEnabled by remember { mutableStateOf(AccessibilityStatus.isServiceEnabled(context)) }
-    var ignoringBattery by remember { mutableStateOf(isIgnoringBatteryOptimizations(context)) }
     var otherReaderOn by remember { mutableStateOf(AccessibilityStatus.isOtherReaderEnabled(context)) }
     var message by remember { mutableStateOf<String?>(null) }
     val unavailableText = stringResource(R.string.accessibility_settings_unavailable)
@@ -50,11 +57,10 @@ fun StatusScreen() {
     // Cập nhật khi quay lại từ màn hình Cài đặt hệ thống.
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         serviceEnabled = AccessibilityStatus.isServiceEnabled(context)
-        ignoringBattery = isIgnoringBatteryOptimizations(context)
         otherReaderOn = AccessibilityStatus.isOtherReaderEnabled(context)
     }
 
-    ScreenColumn(stringResource(R.string.sec_status)) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -63,7 +69,7 @@ fun StatusScreen() {
                     value = serviceEnabled,
                     role = Role.Switch,
                     onValueChange = {
-                        message = if (openSettings(context, Settings.ACTION_ACCESSIBILITY_SETTINGS)) null else unavailableText
+                        message = if (openSystemSettings(context, Settings.ACTION_ACCESSIBILITY_SETTINGS)) null else unavailableText
                     },
                 )
                 .semantics { stateDescription = if (serviceEnabled) onText else offText },
@@ -90,28 +96,19 @@ fun StatusScreen() {
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
         }
-
-        SectionHeading(stringResource(R.string.st_restricted_head))
-        BodyText(stringResource(R.string.st_restricted_body, stringResource(R.string.app_name)))
-        BodyText(stringResource(R.string.st_other_reader))
-
-        SectionHeading(stringResource(R.string.st_stable_head))
-        BodyText(stringResource(R.string.st_stable_body))
-        BodyText(stringResource(if (ignoringBattery) R.string.st_battery_unrestricted else R.string.st_battery_optimized))
-        PrimaryButton(stringResource(R.string.st_battery_button)) {
-            message = if (openSettings(context, Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) null else unavailableText
+        if (!serviceEnabled) {
+            SectionHeading(stringResource(R.string.st_restricted_head))
+            BodyText(stringResource(R.string.st_restricted_body, stringResource(R.string.app_name)))
+            BodyText(stringResource(R.string.st_other_reader))
         }
-
-        // Quyền theo từng tính năng (trước đây là một mục riêng ở danh sách chính).
-        PermissionsSection()
     }
 }
 
-private fun isIgnoringBatteryOptimizations(context: Context): Boolean =
-    context.getSystemService(PowerManager::class.java)?.isIgnoringBatteryOptimizations(context.packageName) == true
-
-/** @return false nếu thiết bị không có màn hình cài đặt đó (một số ROM/TV). */
-private fun openSettings(context: Context, action: String): Boolean =
+/**
+ * Mở màn hình cài đặt hệ thống theo [action].
+ * @return false nếu thiết bị không có màn hình cài đặt đó (một số ROM/TV).
+ */
+internal fun openSystemSettings(context: Context, action: String): Boolean =
     try {
         // Không dùng NEW_TASK để nút Back quay về đúng màn hình này.
         context.startActivity(Intent(action))

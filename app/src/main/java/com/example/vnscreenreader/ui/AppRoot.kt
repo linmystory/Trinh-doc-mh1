@@ -140,8 +140,9 @@ private fun BackRow(text: String, onClick: () -> Unit) {
 }
 
 /**
- * Danh sách chính. Ô tìm kiếm luôn có; khi đang tìm thì hiện các TRANG khớp (mở thẳng trang). Khi không tìm: màn hình hẹp
- * hiện sáu menu, màn hình rộng hiện cả cây (tên menu làm tiêu đề, dưới là các trang của nó).
+ * Danh sách chính. Đầu danh sách là công tắc bật trình đọc màn hình ([ServiceToggleSection]) rồi ô tìm kiếm; cả hai luôn có. Khi đang tìm
+ * thì hiện các TRANG khớp (mở thẳng trang). Khi không tìm: màn hình hẹp hiện năm menu, màn hình rộng hiện cả cây (tên menu làm
+ * tiêu đề, dưới là các trang của nó).
  */
 @Composable
 private fun RootList(
@@ -162,6 +163,7 @@ private fun RootList(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(stringResource(R.string.app_name), color = HighContrastYellow, fontSize = 28.sp, modifier = Modifier.padding(bottom = 4.dp))
+        ServiceToggleSection()
         OutlinedTextField(
             value = query,
             onValueChange = { query = it.take(MAX_QUERY_CHARS) },
@@ -243,7 +245,6 @@ private fun NavCard(title: String, summary: String, isSelected: Boolean, onClick
 /** Chữ tên menu, tên và tóm tắt trang là chuỗi riêng; hàm `when` đầy đủ nên thêm menu/trang mới mà quên chuỗi sẽ không biên dịch. */
 @StringRes
 private fun SettingsMenu.titleRes(): Int = when (this) {
-    SettingsMenu.START -> R.string.hub_start
     SettingsMenu.AUDIO -> R.string.hub_audio
     SettingsMenu.CONTENT -> R.string.hub_content
     SettingsMenu.CONTROL -> R.string.hub_control
@@ -254,7 +255,6 @@ private fun SettingsMenu.titleRes(): Int = when (this) {
 /** Menu chỉ có một trang mở thẳng trang đó nên mượn tóm tắt của chính trang. */
 @StringRes
 private fun SettingsMenu.summaryRes(): Int = when (this) {
-    SettingsMenu.START -> R.string.sec_status_sum
     SettingsMenu.AUDIO -> R.string.hub_audio_sum
     SettingsMenu.CONTENT -> R.string.hub_content_sum
     SettingsMenu.CONTROL -> R.string.hub_control_sum
@@ -264,20 +264,22 @@ private fun SettingsMenu.summaryRes(): Int = when (this) {
 
 @StringRes
 private fun SettingsPage.titleRes(): Int = when (this) {
-    SettingsPage.STATUS -> R.string.sec_status
     SettingsPage.VOICE -> R.string.sec_voice
     SettingsPage.FEEDBACK -> R.string.sec_feedback
     SettingsPage.READ_ELEMENTS -> R.string.sec_read_elements
     SettingsPage.FOCUS -> R.string.sec_focus
     SettingsPage.NOTIFICATIONS -> R.string.sec_notif
-    SettingsPage.TRANSLATION -> R.string.sec_translate
     SettingsPage.GESTURES -> R.string.sec_gestures
     SettingsPage.APP_GESTURES -> R.string.sec_appgest
     SettingsPage.MENUS_GENERAL -> R.string.sec_menus_general
     SettingsPage.MENUS_QUICK -> R.string.sec_menus_quick
     SettingsPage.TOUCH_TYPING -> R.string.sec_touch_typing
     SettingsPage.HARDWARE_KEYS -> R.string.sec_hw_keys
-    SettingsPage.LABELS -> R.string.sec_labels
+    SettingsPage.BATTERY -> R.string.sec_battery
+    SettingsPage.CAMERA -> R.string.sec_camera
+    SettingsPage.CALLS -> R.string.sec_calls
+    SettingsPage.LOCATION -> R.string.sec_location
+    SettingsPage.TRANSLATION -> R.string.sec_translate
     SettingsPage.PLUGINS -> R.string.sec_plugins
     SettingsPage.BACKUP -> R.string.sec_backup
     SettingsPage.LOG -> R.string.sec_log
@@ -286,27 +288,29 @@ private fun SettingsPage.titleRes(): Int = when (this) {
 
 @StringRes
 private fun SettingsPage.summaryRes(): Int = when (this) {
-    SettingsPage.STATUS -> R.string.sec_status_sum
     SettingsPage.VOICE -> R.string.sec_voice_sum
     SettingsPage.FEEDBACK -> R.string.sec_feedback_sum
     SettingsPage.READ_ELEMENTS -> R.string.sec_read_elements_sum
     SettingsPage.FOCUS -> R.string.sec_focus_sum
     SettingsPage.NOTIFICATIONS -> R.string.sec_notif_sum
-    SettingsPage.TRANSLATION -> R.string.sec_translate_sum
     SettingsPage.GESTURES -> R.string.sec_gestures_sum
     SettingsPage.APP_GESTURES -> R.string.sec_appgest_sum
     SettingsPage.MENUS_GENERAL -> R.string.sec_menus_general_sum
     SettingsPage.MENUS_QUICK -> R.string.sec_menus_quick_sum
     SettingsPage.TOUCH_TYPING -> R.string.sec_touch_typing_sum
     SettingsPage.HARDWARE_KEYS -> R.string.sec_hw_keys_sum
-    SettingsPage.LABELS -> R.string.sec_labels_sum
+    SettingsPage.BATTERY -> R.string.sec_battery_sum
+    SettingsPage.CAMERA -> R.string.sec_camera_sum
+    SettingsPage.CALLS -> R.string.sec_calls_sum
+    SettingsPage.LOCATION -> R.string.sec_location_sum
+    SettingsPage.TRANSLATION -> R.string.sec_translate_sum
     SettingsPage.PLUGINS -> R.string.sec_plugins_sum
     SettingsPage.BACKUP -> R.string.sec_backup_sum
     SettingsPage.LOG -> R.string.sec_log_sum
     SettingsPage.HELP -> R.string.sec_help_sum
 }
 
-/** Chỉ mục tìm kiếm theo TRANG: tên trang, tóm tắt, tên menu chứa trang (gõ "Điều khiển" ra mọi trang của menu) và các chuỗi trong [SETTINGS_INDEX]. */
+/** Chỉ mục tìm kiếm theo TRANG: tên trang, tóm tắt, tên menu chứa trang (gõ "Hành động tùy chỉnh" ra mọi trang của menu) và các chuỗi trong [SETTINGS_INDEX]. */
 private fun buildSearchIndex(context: Context): List<SearchEntry> = SettingsPage.entries.flatMap { page ->
     val menuTitle = context.getString(SettingsNav.menuOf(page).titleRes())
     buildList {
@@ -320,20 +324,22 @@ private fun buildSearchIndex(context: Context): List<SearchEntry> = SettingsPage
 @Composable
 private fun PageContent(page: SettingsPage) {
     when (page) {
-        SettingsPage.STATUS -> StatusScreen()
         SettingsPage.VOICE -> VoiceScreen()
         SettingsPage.FEEDBACK -> FeedbackScreen()
         SettingsPage.READ_ELEMENTS -> ReadElementsScreen()
         SettingsPage.FOCUS -> FocusScreen()
         SettingsPage.NOTIFICATIONS -> NotificationScreen()
-        SettingsPage.TRANSLATION -> TranslationScreen()
         SettingsPage.GESTURES -> GestureSettingsScreen()
         SettingsPage.APP_GESTURES -> AppGesturesScreen()
         SettingsPage.MENUS_GENERAL -> GeneralMenuScreen()
         SettingsPage.MENUS_QUICK -> QuickMenuScreen()
         SettingsPage.TOUCH_TYPING -> TouchTypingScreen()
         SettingsPage.HARDWARE_KEYS -> HardwareKeysScreen()
-        SettingsPage.LABELS -> LabelsScreen()
+        SettingsPage.BATTERY -> BatteryScreen()
+        SettingsPage.CAMERA -> CameraScreen()
+        SettingsPage.CALLS -> CallsScreen()
+        SettingsPage.LOCATION -> LocationScreen()
+        SettingsPage.TRANSLATION -> TranslationScreen()
         SettingsPage.PLUGINS -> PluginManagerScreen()
         SettingsPage.BACKUP -> BackupScreen()
         SettingsPage.LOG -> LogScreen()

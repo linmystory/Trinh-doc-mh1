@@ -15,37 +15,36 @@ class MenuLayoutTest {
     private val default = MenuLayout.DEFAULT
 
     @Test
-    fun defaultIsTheTwelveItemsOfEarlierVersions() {
+    fun defaultIsTheElevenItemsOfEarlierVersionsWithoutTheRetiredLabelItem() {
+        // Từ 2.37.0 mục "Gắn hoặc sửa nhãn" đã gỡ: các mục còn lại giữ nguyên thứ tự của các bản trước.
         assertEquals(
             listOf(
                 GestureAction.ACTIVATE, GestureAction.LONG_CLICK_FOCUSED, GestureAction.UNIT_NEXT, GestureAction.UNIT_PREVIOUS,
                 GestureAction.CYCLE_GRANULARITY, GestureAction.COPY_UNIT, GestureAction.COPY_FOCUSED, GestureAction.SPELL_FOCUSED,
-                GestureAction.LABEL_FOCUSED, GestureAction.DESCRIBE_FOCUSED, GestureAction.OCR_FOCUSED, GestureAction.DESCRIBE_TECHNICAL,
+                GestureAction.DESCRIBE_FOCUSED, GestureAction.OCR_FOCUSED, GestureAction.DESCRIBE_TECHNICAL,
             ),
             default.actions,
         )
         assertFalse(default.isCustomized)
         assertNull(default.serialize())
-        assertEquals(12, MenuLayout.MAX_ITEMS)
-        assertEquals(MenuLayout.MAX_ITEMS, default.actions.size)
-        assertTrue(default.isFull)
+        assertEquals(12, MenuLayout.MAX_ITEMS) // giới hạn không đổi: mặc định còn dư một chỗ
+        assertEquals(11, default.actions.size)
+        assertFalse(default.isFull)
         assertTrue(MenuLayout.DEFAULT_ACTIONS.all { MenuCatalog.isAvailable(it) })
     }
 
     @Test
     fun addAppendsAtTheEnd_andRefusesWhenFullDuplicateOrNotInTheCatalog() {
-        assertSame(default, default.add(GestureAction.HOME)) // đã đủ 12
-        val eleven = default.remove(GestureAction.DESCRIBE_TECHNICAL)
-        assertEquals(11, eleven.actions.size)
-        assertFalse(eleven.isFull)
-        val twelve = eleven.add(GestureAction.HOME)
+        assertFalse(default.isFull) // mặc định 11 mục, còn một chỗ trống
+        val twelve = default.add(GestureAction.HOME)
         assertEquals(GestureAction.HOME, twelve.actions.last())
         assertEquals(12, twelve.actions.size)
         assertTrue(twelve.isFull)
-        assertSame(twelve, twelve.add(GestureAction.VOLUME_RAISE)) // lại đủ
-        assertSame(eleven, eleven.add(GestureAction.ACTIVATE)) // đã có
-        assertSame(eleven, eleven.add(GestureAction.BACK)) // bị loại khỏi danh mục
-        assertSame(eleven, eleven.add(GestureAction.NONE))
+        assertSame(twelve, twelve.add(GestureAction.VOLUME_RAISE)) // đã đủ 12
+        assertEquals(default, twelve.remove(GestureAction.HOME)) // bỏ mục vừa thêm là về đúng mặc định
+        assertSame(default, default.add(GestureAction.ACTIVATE)) // đã có
+        assertSame(default, default.add(GestureAction.BACK)) // bị loại khỏi danh mục
+        assertSame(default, default.add(GestureAction.NONE))
     }
 
     @Test
@@ -96,7 +95,7 @@ class MenuLayoutTest {
         val old = default.actions[3]
         val replaced = default.replace(old, GestureAction.HOME)
         assertEquals(GestureAction.HOME, replaced.actions[3])
-        assertEquals(12, replaced.actions.size)
+        assertEquals(default.actions.size, replaced.actions.size)
         assertTrue(replaced.isCustomized)
         assertFalse(old in replaced.actions)
         assertSame(default, default.replace(old, default.actions[0])) // đã có trong danh sách
@@ -108,7 +107,7 @@ class MenuLayoutTest {
     @Test
     fun positionIsOneBasedAndZeroWhenAbsent() {
         assertEquals(1, default.positionOf(default.actions.first()))
-        assertEquals(12, default.positionOf(default.actions.last()))
+        assertEquals(default.actions.size, default.positionOf(default.actions.last()))
         assertEquals(0, default.positionOf(GestureAction.HOME))
     }
 
@@ -198,6 +197,18 @@ class MenuLayoutTest {
     }
 
     @Test
+    fun aSavedLayoutWithTheRetiredLabelItemKeepsTheRestInOrder() {
+        // Người dùng đã tùy chỉnh trình đơn ở bản cũ (có LABEL_FOCUSED): tên đã gỡ bị bỏ qua, các mục còn lại giữ thứ tự.
+        val saved = MenuLayout.parse("SPELL_FOCUSED,LABEL_FOCUSED,HOME,ACTIVATE")
+        assertEquals(listOf(GestureAction.SPELL_FOCUSED, GestureAction.HOME, GestureAction.ACTIVATE), saved.actions)
+        // Chuỗi chỉ gồm tên đã gỡ thì về mặc định, không để trình đơn rỗng.
+        assertSame(MenuLayout.DEFAULT, MenuLayout.parse("LABEL_FOCUSED"))
+        // Bản lưu đủ 12 mục cũ (đã đổi thứ tự) vẫn đọc được: còn 11 mục.
+        val oldTwelve = "LABEL_FOCUSED," + MenuLayout.DEFAULT_ACTIONS.reversed().joinToString(",") { it.name }
+        assertEquals(MenuLayout.DEFAULT_ACTIONS.reversed(), MenuLayout.parse(oldTwelve).actions)
+    }
+
+    @Test
     fun aLayoutEqualToTheDefaultIsNotCustomized() {
         assertSame(MenuLayout.DEFAULT, MenuLayout.of(MenuLayout.DEFAULT_ACTIONS))
         assertSame(MenuLayout.DEFAULT, MenuLayout.parse(MenuLayout.DEFAULT_ACTIONS.joinToString(",") { it.name }))
@@ -227,13 +238,13 @@ class MenuLayoutTest {
 class LocalMenuLayoutTest {
 
     @Test
-    fun defaultLayoutGivesTheSameMenuAsEarlierVersions() {
+    fun defaultLayoutGivesTheMenuOfEarlierVersionsWithoutTheLabelItem() {
         val items = Menus.local(emptyList())
         assertEquals(MenuLayout.DEFAULT_ACTIONS, items.map { it.action })
         assertEquals(
             listOf(
                 "Nhấn", "Nhấn giữ", "Đơn vị kế tiếp", "Đơn vị trước", "Đổi đơn vị đọc", "Sao chép đơn vị",
-                "Sao chép chữ", "Đọc từng ký tự", "Gắn hoặc sửa nhãn", "Mô tả hình ảnh", "Đọc chữ trong ảnh", "Thông tin kỹ thuật",
+                "Sao chép chữ", "Đọc từng ký tự", "Mô tả hình ảnh", "Đọc chữ trong ảnh", "Thông tin kỹ thuật",
             ),
             items.map { it.label },
         )
@@ -268,7 +279,7 @@ class LocalMenuLayoutTest {
         assertEquals(listOf(GestureAction.DESCRIBE_FOCUSED, GestureAction.OCR_FOCUSED), image.take(2).map { it.action })
         assertEquals(MenuLayout.DEFAULT_ACTIONS.size, image.size)
         // Đã tùy chỉnh: thứ tự của người dùng được giữ nguyên, kể cả với ảnh.
-        val custom = MenuLayout.DEFAULT.moveToTop(GestureAction.LABEL_FOCUSED)
+        val custom = MenuLayout.DEFAULT.moveToTop(GestureAction.SPELL_FOCUSED)
         assertEquals(custom.actions, Menus.local(emptyList(), imageLike = true, layout = custom).map { it.action })
     }
 
