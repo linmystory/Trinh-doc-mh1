@@ -46,8 +46,11 @@ object StoragePolicy {
 
     fun isCredentialProtected(name: String): Boolean = name in CREDENTIAL_PROTECTED
 
-    /** Thư mục nhật ký lỗi và tệp nhật ký chẩn đoán, tính từ thư mục `files` của bộ nhớ bảo vệ theo thiết bị. */
+    /** Thư mục nhật ký lỗi và nhật ký hoạt động, tính từ thư mục `files` của bộ nhớ bảo vệ theo thiết bị. */
     const val CRASH_DIR = "crash_logs"
+    const val LOG_DIR = "app_logs"
+
+    /** Tên tệp nhật ký của bản 2.37.0 trở về trước; chỉ còn dùng để xóa khi nâng cấp. */
     const val DIAG_FILE = "diag.log"
 
     /** Nơi Android đặt tệp SharedPreferences dưới thư mục dữ liệu (`shared_prefs/<tên>.xml`); dùng để nhận ra kho còn ở chỗ cũ chưa chuyển. */

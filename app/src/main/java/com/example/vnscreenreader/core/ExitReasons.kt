@@ -58,7 +58,7 @@ object ExitReasons {
 
 /**
  * Ghi lý do các lần tiến trình bị kết thúc gần đây vào nhật ký chẩn đoán lúc tiến trình khởi động (thẻ EXIT). Chạy trên luồng nền riêng vì phải hỏi hệ thống;
- * không bao giờ ném lỗi và không làm chậm việc khởi động. Mốc "đã ghi tới đâu" nằm trong một tệp nhỏ cạnh tệp nhật ký (bộ nhớ bảo vệ theo thiết bị, mở được cả lúc còn khóa)
+ * không bao giờ ném lỗi và không làm chậm việc khởi động. Mốc "đã ghi tới đâu" nằm trong một tệp nhỏ ở thư mục `files` của bộ nhớ bảo vệ theo thiết bị (mở được cả lúc còn khóa)
  * để mỗi lần kết thúc chỉ ghi một lần.
  */
 object ExitReasonLog {
@@ -77,7 +77,7 @@ object ExitReasonLog {
         try {
             BootTrace.attach(app)
             val manager = app.getSystemService(ActivityManager::class.java) ?: return
-            val marker = File(DeviceStorage.diagFile(app).absoluteFile.parentFile, MARKER_NAME)
+            val marker = File(DeviceStorage.filesDir(app), MARKER_NAME)
             val exits = manager.getHistoricalProcessExitReasons(app.packageName, 0, MAX_ENTRIES)
             val fresh = ExitReasons.newerThan(exits.map { it.timestamp }, readMarker(marker), MAX_ENTRIES)
             for (index in fresh) {

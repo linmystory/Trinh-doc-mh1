@@ -107,7 +107,7 @@ fun BackupScreen() {
 private fun exportTo(context: Context, uri: Uri): String = try {
     val entries = SettingsBackupIO.collect(context)
     val bytes = BackupCodec.encode(entries).toByteArray(Charsets.UTF_8)
-    val out = context.contentResolver.openOutputStream(uri)
+    val out = openForOverwrite(context, uri)
     if (out == null) {
         context.getString(R.string.bk_io_failed)
     } else {

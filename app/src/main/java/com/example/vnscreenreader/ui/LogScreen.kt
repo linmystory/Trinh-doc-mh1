@@ -6,15 +6,20 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.Modifier
@@ -30,14 +35,22 @@ import com.example.vnscreenreader.CrashLogger
 import com.example.vnscreenreader.R
 import com.example.vnscreenreader.core.Diag
 import com.example.vnscreenreader.core.SettingsRepository
+import java.io.IOException
+import java.time.LocalDateTime
+import java.time.OffsetDateTime
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** Số ký tự tối đa hiện trên màn hình (giữ giao diện nhẹ) và khi chia sẻ (đủ chứa toàn bộ nhật ký, xem CrashLogLimits). */
 private const val VIEW_MAX_CHARS = 20_000
 private const val SHARE_MAX_CHARS = 90_000
 
 /**
- * Số ký tự nhật ký chẩn đoán chép vào clipboard: đoạn CUỐI (mới nhất) cộng các dòng QUAN TRỌNG cũ hơn (khởi động, mở khóa, giọng đọc, treo; xem [Diag.textForCopy]),
- * để dòng vòng đời không bị hàng trăm dòng cử chỉ đẩy mất. Khung chat nhận tối đa khoảng 20.000 ký tự khi dán và khi quá dài thì giữ phần ĐẦU, bỏ phần CUỐI,
+ * Số ký tự nhật ký hoạt động chép vào clipboard: đoạn CUỐI (mới nhất) cộng các bản ghi QUAN TRỌNG cũ hơn (lỗi, khởi động, mở khóa, giọng đọc, treo; xem
+ * [Diag.digest]), để dòng vòng đời và lỗi không bị hàng trăm dòng cử chỉ đẩy mất. Khung chat nhận tối đa khoảng 20.000 ký tự khi dán và khi quá dài thì giữ phần ĐẦU, bỏ phần CUỐI,
  * tức là bỏ đúng phần vừa thao tác; nên chép vừa dưới giới hạn đó để gửi đi không mất dòng mới nhất.
  */
 private const val DIAG_COPY_MAX_CHARS = 18_000
@@ -46,7 +59,7 @@ private const val DIAG_COPY_MAX_CHARS = 18_000
  * Trang "Nhật ký và hỗ trợ", gồm hai phần cùng mục đích là nhờ người khác tìm lỗi giúp:
  *  - Nhật ký lỗi: bật/tắt ghi, xem, chia sẻ (hộp chia sẻ của hệ thống, gửi dạng văn bản nên không cần quyền hay tệp công
  *    khai) và xóa (có hỏi lại). Chỉ nằm trong bộ nhớ riêng của ứng dụng.
- *  - Nhật ký chẩn đoán: bật/tắt, sao chép và xóa (trước đây nằm lẫn trong màn Đọc nội dung, dưới tiêu đề "Phím").
+ *  - Nhật ký hoạt động: bật/tắt, xem dung lượng, lưu thành tệp zip qua hộp thoại lưu của hệ thống (không cần quyền), chép bản rút gọn và xóa.
  */
 @Composable
 fun LogScreen() {
@@ -60,7 +73,18 @@ fun LogScreen() {
     var status by remember { mutableStateOf<String?>(null) }
     val clearedText = stringResource(R.string.log_cleared)
     var diagOn by remember { mutableStateOf(settings.diagnosticsEnabled) }
-    var diagLines by remember { mutableIntStateOf(Diag.lineCount()) }
+    var diagKb by remember { mutableIntStateOf(0) }
+    var zipStatus by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+    val zipSavedText = stringResource(R.string.log_zip_saved)
+    val zipFailedText = stringResource(R.string.log_zip_failed)
+    // Hộp thoại lưu của hệ thống: người dùng tự chọn nơi lưu, ứng dụng chỉ ghi vào đúng tệp đó.
+    val zipLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri: Uri? ->
+        if (uri != null) {
+            scope.launch { zipStatus = if (withContext(Dispatchers.IO) { saveZip(context, uri) }) zipSavedText else zipFailedText }
+        }
+    }
+    LaunchedEffect(Unit) { diagKb = withContext(Dispatchers.IO) { kilobytes(Diag.sizeBytes()) } }
     val diagCopiedText = stringResource(R.string.rd_diag_copied)
     val diagCopyFailedText = stringResource(R.string.rd_diag_copy_failed)
     val diagClearedText = stringResource(R.string.rd_diag_cleared)
@@ -104,23 +128,37 @@ fun LogScreen() {
             onCheckedChange = {
                 diagOn = it
                 settings.diagnosticsEnabled = it
+                Diag.enabled = it
             },
         )
-        BodyText(stringResource(R.string.rd_diag_lines, diagLines))
-        PrimaryButton(stringResource(R.string.rd_diag_copy)) {
-            val copied = try {
-                val clipboard = context.getSystemService(ClipboardManager::class.java)
-                clipboard?.setPrimaryClip(ClipData.newPlainText("vnscreenreader-diag", Diag.textForCopy(DIAG_COPY_MAX_CHARS)))
-                clipboard != null
-            } catch (e: RuntimeException) {
-                false // clipboard từ chối (quá lớn, bị hệ thống chặn...): báo thật, không sập
+        BodyText(stringResource(R.string.log_size, diagKb))
+        PrimaryButton(stringResource(R.string.log_zip_save)) {
+            zipStatus = null
+            try {
+                zipLauncher.launch(zipFileName())
+            } catch (e: ActivityNotFoundException) {
+                zipStatus = zipFailedText // máy không có trình chọn tệp
             }
-            diagLines = Diag.lineCount()
-            Toast.makeText(context, if (copied) diagCopiedText else diagCopyFailedText, Toast.LENGTH_SHORT).show()
+        }
+        zipStatus?.let {
+            Text(text = it, color = Color.White, fontSize = 18.sp, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+        }
+        PrimaryButton(stringResource(R.string.rd_diag_copy)) {
+            scope.launch {
+                val text = withContext(Dispatchers.IO) { Diag.digest(DIAG_COPY_MAX_CHARS) }
+                val copied = try {
+                    val clipboard = context.getSystemService(ClipboardManager::class.java)
+                    clipboard?.setPrimaryClip(ClipData.newPlainText("vnscreenreader-diag", text))
+                    clipboard != null
+                } catch (e: RuntimeException) {
+                    false // clipboard từ chối (quá lớn, bị hệ thống chặn...): báo thật, không sập
+                }
+                Toast.makeText(context, if (copied) diagCopiedText else diagCopyFailedText, Toast.LENGTH_SHORT).show()
+            }
         }
         PrimaryButton(stringResource(R.string.rd_diag_clear)) {
             Diag.clear()
-            diagLines = 0
+            diagKb = 0
             Toast.makeText(context, diagClearedText, Toast.LENGTH_SHORT).show()
         }
     }
@@ -142,6 +180,28 @@ fun LogScreen() {
             dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.ui_cancel), fontSize = 18.sp) } },
         )
     }
+}
+
+private fun kilobytes(bytes: Long): Int = ((bytes + 1023) / 1024).toInt()
+
+private fun zipFileName(): String =
+    "vnscreenreader-log-${DateTimeFormatter.ofPattern("yyyyMMdd-HHmm", Locale.ROOT).format(LocalDateTime.now())}.zip"
+
+/** Nén nhật ký hoạt động, báo cáo lỗi và thông tin máy vào tệp người dùng vừa chọn; false nếu không ghi được. Chạy ngoài luồng chính. */
+private fun saveZip(context: Context, uri: Uri): Boolean = try {
+    val reports = CrashLogger.store(context).readAll(SHARE_MAX_CHARS)
+    val info = "${CrashLogger.appInfo()}\nsaved: ${OffsetDateTime.now()}\ndropped lines: ${Diag.droppedCount}\n"
+    val out = openForOverwrite(context, uri)
+    if (out == null) {
+        false
+    } else {
+        out.use { Diag.exportZip(it, listOf("thong-tin.txt" to info, "bao-cao-loi.txt" to reports)) }
+        true
+    }
+} catch (e: IOException) {
+    false
+} catch (e: RuntimeException) { // gồm SecurityException và lỗi lạ từ nhà cung cấp tài liệu
+    false
 }
 
 private fun shareLog(context: Context, text: String) {

@@ -1,29 +1,17 @@
 package com.example.vnscreenreader.core
 
 import java.io.File
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-import java.util.concurrent.Executor
-import java.util.concurrent.Executors
+import java.io.IOException
+import java.io.OutputStream
 
-/** Định dạng một dòng nhật ký. Thuần hàm. KHÔNG bao giờ nhận nội dung chữ trên màn hình, chỉ siêu dữ liệu (lớp, vùng, hành động). */
+/** Định dạng và lọc chữ cho nhật ký hoạt động. Thuần hàm. KHÔNG bao giờ nhận nội dung chữ trên màn hình, chỉ siêu dữ liệu. */
 object DiagFormat {
-    private const val MAX_LINE = 400
     private const val MAX_MESSAGE = 120
     private const val MAX_FRAMES = 4
 
-    fun line(timeMs: Long, tag: String, msg: String): String {
-        val time = SimpleDateFormat("MM-dd HH:mm:ss.SSS", Locale.ROOT).format(Date(timeMs))
-        val clean = msg.replace('\n', ' ').replace('\r', ' ')
-        val body = if (clean.length > MAX_LINE) clean.take(MAX_LINE) + "…" else clean
-        return "$time $tag $body"
-    }
-
     /**
      * Mô tả một lỗi trên MỘT dòng: tên lớp, thông điệp (cắt [MAX_MESSAGE] ký tự), vài khung ngăn xếp đầu dạng `Lớp.hàm(tệp:dòng)` và tên lớp của nguyên nhân.
-     * Để nhật ký chẩn đoán tự cho biết lỗi nào làm phiên đọc chết lúc máy còn khóa, không cần ai mở màn hình "Nhật ký lỗi". Chỉ có tên kỹ thuật và thông điệp
-     * của chính lỗi, không có nội dung màn hình.
+     * Ngăn xếp đầy đủ được ghi bằng [Diag.error]; hàm này dành cho dòng tóm tắt.
      */
     fun exception(error: Throwable): String {
         val out = StringBuilder(error.javaClass.name)
@@ -48,59 +36,6 @@ object DiagFormat {
         return stack.take(max).joinToString(" < ") { frame(it) }
     }
 
-    /** Độ dài phần thời gian "MM-dd HH:mm:ss.SSS" ở đầu mỗi dòng do [line] tạo. */
-    private const val STAMP_LENGTH = 18
-
-    /**
-     * Thẻ của một dòng nhật ký do [line] tạo (`MM-dd HH:mm:ss.SSS THẺ nội dung`); null nếu dòng không đúng khuôn (không có thẻ, thời gian sai dạng...).
-     */
-    fun tagOf(line: String): String? {
-        if (line.length <= STAMP_LENGTH + 1 || line[STAMP_LENGTH] != ' ') return null
-        if (line[2] != '-' || line[5] != ' ' || line[8] != ':' || line[11] != ':' || line[14] != '.') return null
-        val end = line.indexOf(' ', STAMP_LENGTH + 1).let { if (it < 0) line.length else it }
-        return line.substring(STAMP_LENGTH + 1, end).takeIf { it.isNotEmpty() }
-    }
-
-    /**
-     * Thẻ "ít dòng nhưng quyết định": vòng đời tiến trình/dịch vụ/phiên, mở khóa, giọng đọc, lỗi, treo, lý do tiến trình bị kết thúc. Các thẻ ồn (cử chỉ, di chuyển, thu thập,
-     * rê tay...) KHÔNG nằm ở đây: chúng chiếm hết tệp nhật ký chỉ sau ít phút dùng và đẩy mất dòng vòng đời, nên dòng [IMPORTANT_TAGS] còn được ghi thêm vào một tệp
-     * riêng giữ lâu hơn ([Diag]).
-     */
-    val IMPORTANT_TAGS: Set<String> = setOf(
-        "APP", "BOOT", "SERVICE", "START", "SESSION", "UNLOCK", "LOCKED_BOOT", "SCREEN", "TTS", "MIC", "ERROR", "CRASH", "STALL", "EXIT",
-    )
-
-    fun isImportantLine(line: String): Boolean = tagOf(line) in IMPORTANT_TAGS
-
-    private const val EVENTS_HEADER = "# lifecycle: important events older than the recent window"
-    private const val RECENT_HEADER = "# recent: all tags, newest last"
-
-    /**
-     * Gộp nhật ký để chép qua clipboard trong [maxChars] ký tự: phần MỚI NHẤT của toàn bộ nhật ký ([all]) cộng các dòng QUAN TRỌNG cũ hơn ([events], tệp riêng giữ được hàng
-     * giờ, hàng ngày) mà phần mới nhất không còn chứa. Nhờ vậy dòng khởi động/mở khóa/giọng đọc không bị hàng trăm dòng cử chỉ đẩy mất như khi chỉ lấy đoạn cuối.
-     * Không có dòng quan trọng nào cũ hơn thì trả đúng đoạn cuối của [all] (như [tail]). Kết quả không bao giờ dài hơn [maxChars].
-     */
-    fun compose(events: String, all: String, maxChars: Int): String {
-        val recentFull = tail(all, maxChars)
-        val eventLines = events.lineSequence().filter { it.isNotEmpty() }.toList()
-        if (eventLines.isEmpty()) return recentFull
-        val recentFullSet = recentFull.lineSequence().toHashSet()
-        if (eventLines.all { it in recentFullSet }) return recentFull
-        // Có dòng quan trọng cũ hơn: nhường chỗ cho chúng bằng cách thu hẹp phần mới nhất.
-        val headersLength = EVENTS_HEADER.length + 1 + RECENT_HEADER.length + 1
-        // Tính bằng Long: maxChars lớn (ví dụ Int.MAX_VALUE khi muốn chép hết) nhân 60 sẽ tràn số Int và cho đoạn mới nhất rỗng.
-        val recent = tail(all, (maxChars.toLong() * RECENT_SHARE_PERCENT / 100).toInt())
-        val recentSet = recent.lineSequence().toHashSet()
-        val older = eventLines.filter { it !in recentSet }
-        val budget = maxChars - headersLength - recent.length
-        val olderText = tail(older.joinToString(separator = "\n", postfix = "\n"), budget)
-        if (olderText.isBlank()) return recentFull // không đủ chỗ cho dòng cũ nào (chỉ còn dấu xuống dòng): không in phần sự kiện rỗng
-        return EVENTS_HEADER + "\n" + olderText + RECENT_HEADER + "\n" + recent
-    }
-
-    /** Phần trăm ngân sách dành cho đoạn mới nhất khi còn dòng quan trọng cũ cần chép. */
-    private const val RECENT_SHARE_PERCENT = 60
-
     /**
      * Giữ tối đa [maxChars] ký tự CUỐI của [text] và bỏ dòng bị cắt dở ở đầu (chỉ khi phía sau còn dòng đầy đủ).
      * Dùng khi chép nhật ký qua clipboard vì clipboard đi qua Binder nên có giới hạn dung lượng.
@@ -113,180 +48,153 @@ object DiagFormat {
         val firstBreak = kept.indexOf('\n')
         return if (firstBreak in 0 until kept.length - 1) kept.substring(firstBreak + 1) else kept
     }
-}
 
-/**
- * Tệp nhật ký có giới hạn dung lượng: vượt [maxBytes] thì giữ nửa cuối (cắt ở ranh giới dòng). Chỉ ghi nối thêm nên
- * rẻ; an toàn đa luồng nhờ khóa. Độ phức tạp ghi O(1) phân bổ; cắt O(maxBytes) hiếm khi xảy ra.
- */
-class DiagFile(private val file: File, private val maxBytes: Long = 256_000L) {
+    private val HEADER = Regex("""^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3}(?:Z|[+-]\d\d:\d\d) ([DIWEF])/(.*?): """)
 
-    @Synchronized
-    fun append(line: String) {
-        file.parentFile?.mkdirs()
-        file.appendText(line + "\n", Charsets.UTF_8)
-        if (file.length() > maxBytes) trim()
+    /** Thẻ "ít dòng nhưng quyết định": vòng đời tiến trình/dịch vụ/phiên, mở khóa, giọng đọc, treo, lý do tiến trình bị kết thúc. */
+    private val KEY_TAGS = setOf("APP", "BOOT", "SERVICE", "START", "SESSION", "UNLOCK", "LOCKED_BOOT", "SCREEN", "TTS", "MIC", "STALL", "EXIT")
+
+    /** null: không phải dòng đầu của bản ghi (dòng ngăn xếp nối tiếp); true: bản ghi quan trọng (cảnh báo, lỗi, vòng đời); false: bản ghi thường. */
+    fun isKeyHeader(line: String): Boolean? {
+        val match = HEADER.find(line) ?: return null
+        val level = match.groupValues[1]
+        return level == "W" || level == "E" || level == "F" || match.groupValues[2] in KEY_TAGS
     }
 
-    /** Ghi nối nhiều dòng bằng MỘT lần ghi tệp (dùng khi đổ các dòng đã dồn trong bộ nhớ sang tệp). */
-    @Synchronized
-    fun appendAll(lines: List<String>) {
-        if (lines.isEmpty()) return
-        file.parentFile?.mkdirs()
-        file.appendText(lines.joinToString(separator = "\n", postfix = "\n"), Charsets.UTF_8)
-        if (file.length() > maxBytes) trim()
-    }
+    private const val EVENTS_HEADER = "# lifecycle and errors older than the recent window"
+    private const val RECENT_HEADER = "# recent: all tags, newest last"
 
-    @Synchronized
-    fun readAll(): String = if (file.exists()) file.readText(Charsets.UTF_8) else ""
-
-    @Synchronized
-    fun lineCount(): Int = if (file.exists()) file.useLines { it.count() } else 0
-
-    @Synchronized
-    fun clear() {
-        if (file.exists()) file.delete()
-    }
-
-    /** Giữ nửa cuối theo BYTE (tệp UTF-8: tiếng Việt nhiều byte mỗi ký tự), cắt ở ranh giới dòng. */
-    private fun trim() {
-        val bytes = file.readBytes()
-        val cut = bytes.size - (maxBytes / 2).toInt()
-        if (cut <= 0) return
-        var i = cut
-        while (i < bytes.size && bytes[i] != NEWLINE) i++ // 0x0A không bao giờ nằm giữa một ký tự UTF-8 nhiều byte
-        file.writeBytes(if (i >= bytes.size) ByteArray(0) else bytes.copyOfRange(i + 1, bytes.size))
-    }
-
-    private companion object {
-        const val NEWLINE: Byte = 0x0A
-    }
-}
-
-/**
- * Hàng nhận dòng nhật ký, tách khỏi [Diag] (đối tượng toàn cục) để kiểm thử bằng JVM.
- *
- * Vì sao cần: tiến trình có thể dậy lúc máy vừa khởi động (còn khóa) rất lâu trước khi có ai gắn tệp nhật ký; dòng ghi trước lúc đó mà bị bỏ thì không bao giờ
- * biết giai đoạn khởi động đã xảy ra gì. Nên chưa có tệp thì dòng được GIỮ trong bộ nhớ (tối đa [maxEarly], bỏ dòng cũ nhất) và đổ sang tệp, đúng thứ tự,
- * ngay khi tệp được gắn. Ghi tệp chạy trên [executor] (một luồng) nên không làm chậm nơi gọi.
- */
-class DiagChannel(private val executor: Executor, private val maxEarly: Int = DEFAULT_MAX_EARLY) {
-
-    private val lock = Any()
-    private var sink: DiagFile? = null // chỉ truy cập khi giữ [lock]
-    private var eventsSink: DiagFile? = null // tệp riêng cho dòng quan trọng (xem [DiagFormat.IMPORTANT_TAGS]); chỉ truy cập khi giữ [lock]
-    private val early = ArrayDeque<String>() // chỉ truy cập khi giữ [lock]
+    /** Phần trăm ngân sách dành cho đoạn mới nhất khi còn bản ghi quan trọng cũ cần chép. */
+    private const val RECENT_SHARE_PERCENT = 60
 
     /**
-     * Gắn tệp nếu CHƯA có (lần gắn đầu thắng, lần sau bỏ qua và không gọi [factory]). Các dòng đã dồn được xếp vào hàng ghi TRƯỚC mọi dòng đến sau đó
-     * (cùng giữ [lock]) nên thứ tự trong tệp giữ nguyên.
-     *
-     * [events] (tùy chọn) là tệp thứ hai chỉ nhận các dòng quan trọng ([DiagFormat.isImportantLine]). Nó được gắn CÙNG LÚC với tệp chính để các dòng dồn từ giây đầu của
-     * tiến trình cũng vào được; gắn riêng ở lần gọi sau thì không còn dòng dồn nào để đổ.
+     * Gộp để chép trong [maxChars] ký tự: đoạn MỚI NHẤT của [recent] cộng các bản ghi quan trọng cũ hơn trong [keyRecords] mà đoạn đó không còn chứa,
+     * nhờ vậy lỗi và dòng khởi động/giọng đọc không bị hàng trăm dòng cử chỉ đẩy mất. Kết quả không bao giờ dài hơn [maxChars].
      */
-    fun attachIfAbsent(events: (() -> DiagFile)? = null, factory: () -> DiagFile) {
-        synchronized(lock) {
-            if (sink != null) {
-                if (events != null && eventsSink == null) eventsSink = events()
-                return
+    fun compose(keyRecords: String, recent: String, maxChars: Int): String {
+        val full = tail(recent, maxChars)
+        val records = splitRecords(keyRecords)
+        if (records.isEmpty()) return full
+        val fullLines = full.lineSequence().toHashSet()
+        if (records.all { it.first() in fullLines }) return full
+        // Tính bằng Long: maxChars lớn (Int.MAX_VALUE khi muốn chép hết) nhân 60 sẽ tràn số Int.
+        val newest = tail(recent, (maxChars.toLong() * RECENT_SHARE_PERCENT / 100).toInt())
+        val newestLines = newest.lineSequence().toHashSet()
+        var budget = maxChars - (EVENTS_HEADER.length + RECENT_HEADER.length + 2) - newest.length
+        val picked = ArrayDeque<String>()
+        for (record in records.asReversed()) {
+            if (record.first() in newestLines) continue
+            val text = record.joinToString("\n")
+            if (text.length + 1 > budget) break
+            picked.addFirst(text)
+            budget -= text.length + 1
+        }
+        if (picked.isEmpty()) return full
+        return buildString {
+            append(EVENTS_HEADER).append('\n')
+            picked.forEach { append(it).append('\n') }
+            append(RECENT_HEADER).append('\n')
+            append(newest)
+        }
+    }
+
+    /** Tách thành các bản ghi: dòng đầu (khớp khuôn) cùng các dòng nối tiếp của nó. */
+    private fun splitRecords(text: String): List<List<String>> {
+        val records = ArrayList<MutableList<String>>()
+        for (line in text.lineSequence()) {
+            if (line.isEmpty()) continue
+            if (isKeyHeader(line) != null) records.add(mutableListOf(line)) else records.lastOrNull()?.add(line)
+        }
+        return records
+    }
+}
+
+/** Gom bản ghi quan trọng khi đi qua cả kho: chỉ giữ những bản mới nhất vừa [budget] ký tự, mỗi bản tối đa [traceLines] dòng ngăn xếp. */
+class KeyRecords(private val budget: Int, private val traceLines: Int = 8) {
+    private val done = ArrayDeque<String>()
+    private var doneLength = 0L
+    private var current: StringBuilder? = null
+    private var continuation = 0
+
+    fun offer(line: String) {
+        when (DiagFormat.isKeyHeader(line)) {
+            true -> {
+                seal()
+                current = StringBuilder(line)
+                continuation = 0
             }
-            val file = factory()
-            sink = file
-            val important = if (events != null && eventsSink == null) events().also { eventsSink = it } else eventsSink
-            if (early.isEmpty()) return
-            val pending = early.toList()
-            early.clear()
-            executor.execute {
-                runCatching { file.appendAll(pending) }
-                if (important != null) runCatching { important.appendAll(pending.filter { DiagFormat.isImportantLine(it) }) }
+            false -> seal()
+            null -> {
+                val record = current ?: return
+                if (continuation < traceLines) {
+                    record.append('\n').append(line)
+                } else if (continuation == traceLines) {
+                    record.append("\n    …")
+                }
+                continuation++
             }
         }
     }
 
-    /** Thêm một dòng: có tệp thì ghi nền (dòng quan trọng còn vào tệp riêng); chưa có thì giữ trong bộ nhớ. */
-    fun post(line: String) {
-        synchronized(lock) {
-            val file = sink
-            if (file == null) {
-                remember(line)
-                return
-            }
-            val important = if (eventsSink != null && DiagFormat.isImportantLine(line)) eventsSink else null
-            executor.execute {
-                runCatching { file.append(line) }
-                if (important != null) runCatching { important.append(line) }
-            }
-        }
+    /** Các bản ghi giữ được, cũ trước, ngăn nhau bằng xuống dòng. */
+    fun finish(): String {
+        seal()
+        return done.joinToString("\n")
     }
 
-    /**
-     * Như [post] nhưng ghi NGAY trên luồng gọi: dành cho khoảnh khắc tiến trình sắp chết (luồng nền không kịp chạy). Chưa có tệp thì chỉ giữ trong bộ nhớ.
-     * Không ném lỗi.
-     */
-    fun postNow(line: String) {
-        val (file, important) = synchronized(lock) {
-            val current = sink
-            if (current == null) remember(line)
-            current to (if (eventsSink != null && DiagFormat.isImportantLine(line)) eventsSink else null)
-        }
-        if (file == null) return
-        runCatching { file.append(line) }
-        if (important != null) runCatching { important.append(line) }
-    }
-
-    /** Tệp đang gắn, hoặc null. */
-    fun file(): DiagFile? = synchronized(lock) { sink }
-
-    /** Tệp dòng quan trọng đang gắn, hoặc null. */
-    fun eventsFile(): DiagFile? = synchronized(lock) { eventsSink }
-
-    /** Số dòng đang giữ trong bộ nhớ chờ tệp (cho kiểm thử). */
-    fun pendingCount(): Int = synchronized(lock) { early.size }
-
-    private fun remember(line: String) {
-        if (maxEarly <= 0) return
-        while (early.size >= maxEarly) early.removeFirst()
-        early.addLast(line)
-    }
-
-    companion object {
-        /** Đủ cho cả một lần khởi động (vài chục dòng); bị giới hạn để một tiến trình không bao giờ gắn tệp cũng không phình bộ nhớ. */
-        const val DEFAULT_MAX_EARLY = 200
+    private fun seal() {
+        val record = current ?: return
+        current = null
+        done.addLast(record.toString())
+        doneLength += record.length + 1
+        while (done.size > 1 && doneLength > budget) doneLength -= done.removeFirst().length + 1
     }
 }
 
 /**
- * Nhật ký chẩn đoán tự động (mặc định BẬT, tắt được trong Cài đặt). Ghi trên luồng nền riêng nên không làm chậm
- * thao tác; thông điệp chỉ được tạo khi đang bật. Không có mạng: nhật ký nằm trong bộ nhớ riêng của ứng dụng,
- * người dùng tự sao chép để gửi đi. Dòng ghi trước khi gắn tệp được giữ trong bộ nhớ rồi đổ sang tệp ([DiagChannel]).
+ * Nhật ký hoạt động tự động (mặc định BẬT, tắt được trong Cài đặt). Ghi trên luồng nền riêng vào bộ nhớ riêng của ứng dụng, tối đa 15 MB
+ * ([RotatingLogStore]); thông điệp chỉ được tạo khi đang bật và được che dữ liệu nhạy cảm trước khi ghi. Không gửi đi đâu: người dùng tự chép
+ * hoặc lưu tệp zip. Dòng ghi trước khi gắn thư mục được giữ trong bộ nhớ rồi ghi ra sau.
  */
 object Diag {
     @Volatile var enabled: Boolean = true
 
-    private val channel = DiagChannel(Executors.newSingleThreadExecutor { r -> Thread(r, "diag-log").apply { isDaemon = true } })
+    private val logger = RotatingLogger()
 
-    /** Dung lượng tối đa của tệp dòng quan trọng: nhỏ vì chỉ có vài dòng mỗi lần khởi động/mở khóa, đủ giữ nhiều ngày. */
-    private const val EVENTS_MAX_BYTES = 96_000L
-
-    /** Tên tệp dòng quan trọng nằm cạnh tệp nhật ký chính, suy ra từ tên của nó (`diag.log` → `diag_events.log`). */
-    fun eventsFileFor(file: File): File {
-        val dot = file.name.lastIndexOf('.')
-        val name = if (dot > 0) file.name.substring(0, dot) + "_events" + file.name.substring(dot) else file.name + "_events"
-        return File(file.absoluteFile.parentFile, name)
+    /** Gắn thư mục nhật ký (lần đầu thắng, gọi lại vô hại) và dọn hai tệp nhật ký của bản cũ. */
+    fun init(dir: File) = logger.attachIfAbsent {
+        removeLegacyLogs(dir)
+        RotatingLogStore(dir)
     }
 
-    /** Gắn tệp nhật ký và tệp dòng quan trọng (lần đầu thắng). Gọi lại vô hại. */
-    fun init(file: File) = channel.attachIfAbsent(events = { DiagFile(eventsFileFor(file), EVENTS_MAX_BYTES) }) { DiagFile(file) }
-
-    fun log(tag: String, msg: () -> String) {
-        if (!enabled) return
-        channel.post(DiagFormat.line(System.currentTimeMillis(), tag, message(msg)))
+    /** Bản 2.37.0 trở về trước ghi `diag.log` và `diag_events.log` ở thư mục cha: không còn ai đọc nên xóa cho khỏi chiếm chỗ. */
+    internal fun removeLegacyLogs(dir: File) {
+        val parent = dir.absoluteFile.parentFile ?: return
+        for (name in listOf(StoragePolicy.DIAG_FILE, "diag_events.log")) FileMigration.deleteQuietly(File(parent, name))
     }
 
-    /** Như [log] nhưng ghi ngay trên luồng gọi (lỗi sập: luồng nền không kịp chạy trước khi tiến trình chết). */
-    fun logNow(tag: String, msg: () -> String) {
+    fun levelFor(tag: String): LogLevel = when (tag) {
+        "CRASH" -> LogLevel.FATAL
+        "ERROR" -> LogLevel.ERROR
+        "STALL", "EXIT", "NET" -> LogLevel.WARN
+        else -> LogLevel.INFO
+    }
+
+    fun log(tag: String, level: LogLevel = levelFor(tag), msg: () -> String) {
         if (!enabled) return
-        channel.postNow(DiagFormat.line(System.currentTimeMillis(), tag, message(msg)))
+        logger.log(level, tag, message(msg))
+    }
+
+    /** Lỗi đã bắt được: ghi kèm toàn bộ ngăn xếp. [tag] mô tả việc đang làm khi lỗi xảy ra. */
+    fun error(tag: String, error: Throwable) {
+        if (!enabled) return
+        logger.exception(LogLevel.ERROR, tag, error, "ngoại lệ")
+    }
+
+    /** Lỗi không ai bắt: ghi ngay trên luồng đang sập. */
+    fun fatal(thread: Thread, error: Throwable) {
+        if (!enabled) return
+        logger.fatal(thread.name, error)
     }
 
     /** Tạo thông điệp; việc tạo thông điệp hỏng không được làm hỏng nơi ghi nhật ký (đường rê tay, đường lỗi). */
@@ -296,48 +204,24 @@ object Diag {
         "log message failed: ${e.javaClass.simpleName}"
     }
 
-    /**
-     * Toàn bộ nhật ký, hoặc [maxChars] ký tự CUỐI (cắt ở ranh giới dòng) khi cần chép qua clipboard: clipboard đi qua
-     * Binder nên có giới hạn dung lượng. Lỗi đọc tệp trả chuỗi rỗng, không ném ra giao diện.
-     */
-    fun text(maxChars: Int = Int.MAX_VALUE): String = try {
-        DiagFormat.tail(channel.file()?.readAll().orEmpty(), maxChars)
-    } catch (e: java.io.IOException) {
-        ""
+    fun flush(): Boolean = logger.flush()
+
+    /** Số byte nhật ký đang giữ. Đọc đĩa: gọi ngoài luồng giao diện. */
+    fun sizeBytes(): Long = try {
+        logger.sizeBytes()
     } catch (e: RuntimeException) {
-        ""
+        0L
     }
 
-    /**
-     * Nhật ký để chép qua clipboard trong [maxChars] ký tự: đoạn MỚI NHẤT của toàn bộ nhật ký cộng các dòng quan trọng cũ hơn (khởi động, mở khóa, giọng đọc, treo...) từ tệp
-     * riêng, xem [DiagFormat.compose]. Lỗi đọc tệp trả chuỗi rỗng, không ném ra giao diện.
-     */
-    fun textForCopy(maxChars: Int): String = try {
-        DiagFormat.compose(channel.eventsFile()?.readAll().orEmpty(), channel.file()?.readAll().orEmpty(), maxChars)
-    } catch (e: java.io.IOException) {
-        ""
-    } catch (e: RuntimeException) {
-        ""
-    }
+    /** Bản rút gọn để chép qua clipboard (xem [RotatingLogger.digest]). Đọc đĩa: gọi ngoài luồng giao diện. */
+    fun digest(maxChars: Int): String = logger.digest(maxChars)
 
-    fun lineCount(): Int = try {
-        channel.file()?.lineCount() ?: 0
-    } catch (e: java.io.IOException) {
-        0
-    } catch (e: RuntimeException) {
-        0
-    }
+    fun clear() = logger.clear()
 
-    fun clear() {
-        try {
-            channel.file()?.clear()
-        } catch (e: RuntimeException) {
-            // Xóa không được thì thôi: tệp vẫn bị giới hạn dung lượng nên không phình vô hạn.
-        }
-        try {
-            channel.eventsFile()?.clear()
-        } catch (e: RuntimeException) {
-            // Như trên.
-        }
-    }
+    /** Xem [RotatingLogger.exportZip]. */
+    @Throws(IOException::class)
+    fun exportZip(out: OutputStream, extras: List<Pair<String, String>>) = logger.exportZip(out, extras)
+
+    /** Số dòng bị bỏ (xem [RotatingLogger.droppedCount]). */
+    val droppedCount: Long get() = logger.droppedCount
 }

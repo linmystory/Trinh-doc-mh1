@@ -603,7 +603,7 @@ internal class ReaderSession(private val service: AccessibilityService) {
      */
     fun start() {
         // Nhật ký ở bộ nhớ bảo vệ theo thiết bị: ghi được cả khi dịch vụ khởi động lúc máy chưa mở khóa (xem [DeviceStorage]).
-        guardMain("khởi tạo nhật ký") { Diag.init(DeviceStorage.diagFile(service)) }
+        guardMain("khởi tạo nhật ký") { Diag.init(DeviceStorage.logDir(service)) }
         Diag.log("START") {
             "app ${appVersionText()} Android ${android.os.Build.VERSION.SDK_INT} ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL} " +
                 "unlocked=${DeviceStorage.isUnlocked(service)}"

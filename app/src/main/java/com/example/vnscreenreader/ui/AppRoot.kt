@@ -22,6 +22,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,6 +43,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.vnscreenreader.R
+import com.example.vnscreenreader.core.Diag
 import com.example.vnscreenreader.core.SearchEntry
 import com.example.vnscreenreader.core.SettingsDestination
 import com.example.vnscreenreader.core.SettingsMenu
@@ -69,6 +71,8 @@ private const val MAX_QUERY_CHARS = 80
 fun AppRoot() {
     var navKey by rememberSaveable { mutableStateOf<String?>(null) }
     val destination = SettingsNav.resolve(navKey)
+    // Đổi trang vào nhật ký hoạt động: chỉ khóa trang do ứng dụng đặt, không có nội dung người dùng nhập.
+    LaunchedEffect(navKey) { Diag.log("NAV") { "settings ${navKey ?: "root"}" } }
     // Chiều rộng cửa sổ (dp) lấy từ LocalWindowInfo: đúng cả khi chia đôi màn hình/đổi cỡ cửa sổ (khuyến nghị của lint).
     val density = LocalDensity.current
     val windowWidthDp = with(density) { LocalWindowInfo.current.containerSize.width.toDp().value }

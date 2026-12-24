@@ -1,6 +1,7 @@
 package com.example.vnscreenreader.camera
 
 import com.example.vnscreenreader.core.Diag
+import com.example.vnscreenreader.core.LogLevel
 import com.example.vnscreenreader.vision.AnswerOutcome
 import com.example.vnscreenreader.vision.CloudCodec
 import com.example.vnscreenreader.vision.CloudConfig
@@ -59,13 +60,13 @@ class CloudClient {
         var result = onceText(config, prompt, api)
         val failed = result as? TextOutcome.Failure
         if (config.provider == CloudProvider.GEMINI && api == GeminiApi.INTERACTIONS && failed != null && CloudCodec.shouldFallBack(failed.kind)) {
-            Diag.log("CLOUD") { "op=translate provider=${config.provider.id} api=${api.logName} result=${failed.kind.name.lowercase()} fallback=yes" }
+            Diag.log("CLOUD", LogLevel.WARN) { "op=translate provider=${config.provider.id} api=${api.logName} result=${failed.kind.name.lowercase()} fallback=yes" }
             api = GeminiApi.GENERATE_CONTENT
             result = onceText(config, prompt, api)
         }
         val ms = (System.nanoTime() - started) / 1_000_000
         val via = if (config.provider == CloudProvider.GEMINI) api.logName else "-"
-        Diag.log("CLOUD") { "op=translate provider=${config.provider.id} chars=${prompt.length} ms=$ms api=$via result=${resultName(result)}" }
+        Diag.log("CLOUD", levelFor(result is TextOutcome.Failure)) { "op=translate provider=${config.provider.id} chars=${prompt.length} ms=$ms api=$via result=${resultName(result)}" }
         return result
     }
 
@@ -120,9 +121,12 @@ class CloudClient {
             else -> ModelListOutcome.Success(models)
         }
         val ms = (System.nanoTime() - started) / 1_000_000
-        Diag.log("CLOUD") { "op=models provider=${provider.id} pages=${pages.size} ms=$ms result=${resultName(outcome)}" }
+        Diag.log("CLOUD", levelFor(outcome is ModelListOutcome.Failure)) { "op=models provider=${provider.id} pages=${pages.size} ms=$ms result=${resultName(outcome)}" }
         return outcome
     }
+
+    /** Yêu cầu mạng thất bại là cảnh báo (nằm trong bản rút gọn của nhật ký); thành công chỉ là thông tin. */
+    private fun levelFor(failed: Boolean): LogLevel = if (failed) LogLevel.WARN else LogLevel.INFO
 
     private fun resultName(outcome: ModelListOutcome): String = when (outcome) {
         is ModelListOutcome.Success -> "ok"
@@ -143,13 +147,13 @@ class CloudClient {
         var result = once(config, imageBase64, prompt, json, api)
         val failed = result as? TextOutcome.Failure
         if (config.provider == CloudProvider.GEMINI && api == GeminiApi.INTERACTIONS && failed != null && CloudCodec.shouldFallBack(failed.kind)) {
-            Diag.log("CLOUD") { "op=$op provider=${config.provider.id} api=${api.logName} result=${failed.kind.name.lowercase()} fallback=yes" }
+            Diag.log("CLOUD", LogLevel.WARN) { "op=$op provider=${config.provider.id} api=${api.logName} result=${failed.kind.name.lowercase()} fallback=yes" }
             api = GeminiApi.GENERATE_CONTENT
             result = once(config, imageBase64, prompt, json, api)
         }
         val ms = (System.nanoTime() - started) / 1_000_000
         val via = if (config.provider == CloudProvider.GEMINI) api.logName else "-"
-        Diag.log("CLOUD") { "op=$op provider=${config.provider.id} imageBytes=${jpeg.size} ms=$ms api=$via result=${resultName(result)}" }
+        Diag.log("CLOUD", levelFor(result is TextOutcome.Failure)) { "op=$op provider=${config.provider.id} imageBytes=${jpeg.size} ms=$ms api=$via result=${resultName(result)}" }
         return result
     }
 
@@ -216,7 +220,7 @@ class CloudClient {
             Raw(0, null, CloudFailure.OFFLINE)
         } catch (e: IOException) {
             // Gồm cả lỗi chứng chỉ TLS (cổng mạng chặn, máy chủ lạ) và kết nối bị ngắt: chỉ ghi tên lớp lỗi, không ghi thông điệp.
-            Diag.log("CLOUD") { "io failure: ${e.javaClass.simpleName}" }
+            Diag.log("CLOUD", LogLevel.WARN) { "io failure: ${e.javaClass.simpleName}" }
             Raw(0, null, CloudFailure.OFFLINE)
         } finally {
             connection.disconnect()

@@ -26,13 +26,52 @@ object CrashLogLimits {
 }
 
 /**
- * Che thông tin cá nhân có thể lọt vào thông điệp lỗi (thư điện tử, địa chỉ web, chuỗi số dài như số điện thoại/thẻ)
- * và cắt ngắn. Nhật ký không bao giờ cố ý ghi nội dung màn hình; đây là lớp phòng thủ cuối cho thông điệp của framework.
+ * Che thông tin nhạy cảm có thể lọt vào thông điệp ghi nhật ký (mật khẩu, mã xác thực, khóa/token, thư điện tử, địa chỉ web, chuỗi số dài như số điện
+ * thoại/thẻ) và cắt ngắn. Nhật ký không bao giờ cố ý ghi nội dung màn hình; đây là lớp phòng thủ cuối cho thông điệp của framework và nhà cung cấp.
+ * Che theo khuôn nên không thể bắt được mọi bí mật viết tự do.
  */
 object LogRedactor {
-    private val URL = Regex("""(?i)\b[a-z][a-z0-9+.-]*://\S+""")
-    private val EMAIL = Regex("""[\w.+-]+@[\w-]+(?:\.[\w-]+)+""")
-    private val LONG_DIGITS = Regex("""\d[\d\s.-]{4,}\d""")
+    // Lookbehind chặn việc bắt đầu khớp ở giữa một từ dài: không có nó, chuỗi 20 000 ký tự làm regex quay lui bậc hai (vài giây).
+    private val URL = Regex("""(?i)(?<![a-z0-9+.-])[a-z][a-z0-9+.-]*://\S+""")
+    private val EMAIL = Regex("""(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+""")
+
+    // Khóa/token nhận ra theo tiền tố công khai của nhà cung cấp, và JWT.
+    private val KNOWN_TOKEN = Regex(
+        """(?<![A-Za-z0-9_-])(?:sk-[A-Za-z0-9_-]{16,}|sk_(?:live|test)_[A-Za-z0-9]{16,}|AIza[0-9A-Za-z_-]{30,}|gh[pousr]_[A-Za-z0-9]{30,}""" +
+            """|github_pat_[A-Za-z0-9_]{40,}|xox[abposr]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}""" +
+            """|eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,})""",
+    )
+    private val AUTH_SCHEME = Regex("""(?<![\p{L}\p{N}])(bearer|basic)(\s+)([A-Za-z0-9._~+/=-]{8,})""", RegexOption.IGNORE_CASE)
+
+    // "tên = giá trị" hoặc "tên: giá trị", kể cả dạng JSON "password":"...". Không có "key" đứng một mình: nhật ký dùng key=true/false cho bàn phím.
+    private val NAMED_SECRET = Regex(
+        """(?<![\p{L}\p{N}_])(password|passwd|pwd|passcode|mật khẩu|mat khau|mã pin|ma pin|pin ?code|otp|mã xác (?:thực|nhận|minh)""" +
+            """|ma xac (?:thuc|nhan|minh)|client[_-]?secret|secret|access[_-]?token|refresh[_-]?token|token|api[_-]?key|authorization|cookie""" +
+            """|session[_-]?id|cvv|cvc)(["']?\s*[:=]\s*["']?)([^\s"',;&}]+)""",
+        RegexOption.IGNORE_CASE,
+    )
+    private val SPOKEN_PASSWORD = Regex(
+        """(?<![\p{L}\p{N}])(password|passcode|mật khẩu|mat khau)(\s+(?:của bạn\s+|mới\s+)?(?:là|is)\s+)(\S+)""",
+        RegexOption.IGNORE_CASE,
+    )
+
+    // Mã một lần trong câu thông báo ("Mã xác nhận của bạn là 4821"): 4–8 chữ số đứng sau cụm từ chỉ mã.
+    private val SPOKEN_CODE = Regex(
+        """(?<![\p{L}\p{N}])(otp|mã (?:otp|xác (?:nhận|thực|minh)|pin|bảo mật)|ma (?:otp|xac (?:nhan|thuc|minh))|verification code""" +
+            """|security code|passcode|pin code)(?![\p{L}\p{N}])([^0-9]{0,20}?)(?<!\d)(\d{4,8})(?!\d)""",
+        RegexOption.IGNORE_CASE,
+    )
+
+    // Chuỗi dài không khoảng trắng, trộn chữ và số: gần như chắc là khóa hoặc mã băm.
+    private val OPAQUE = Regex("""(?<![A-Za-z0-9+/_=-])[A-Za-z0-9+/_=-]{32,}""")
+
+    // Nhóm 1 (giữ nguyên) đứng trước để không che nhầm ngày giờ và số đo kỹ thuật (ms=..., bytes=...); còn lại, chuỗi từ 6 chữ số trở lên (có thể xen
+    // dấu cách, chấm, gạch ngang: số điện thoại, thẻ, mã xác thực...) bị che.
+    private val DIGITS = Regex(
+        """(\d{4}-\d\d-\d\d(?:[ T]\d\d:\d\d(?::\d\d(?:\.\d{1,3})?)?)?|\d\d-\d\d \d\d:\d\d:\d\d(?:\.\d{1,3})?""" +
+            """|(?<=(?:ms|chars|imageBytes|bytes|pid|gen|busyMs|elapsed|uptime|size|count|status|importance)=)\d+)""" +
+            """|\d[\d\s.-]{4,}\d""",
+    )
     private val SPACES = Regex("""\s+""")
 
     fun redact(raw: String?, maxChars: Int = CrashLogLimits.MAX_MESSAGE_CHARS): String {
@@ -40,11 +79,24 @@ object LogRedactor {
         var text = raw
         text = URL.replace(text, "<url>")
         text = EMAIL.replace(text, "<email>")
-        // Chuỗi từ 6 chữ số trở lên (có thể xen dấu cách, chấm, gạch ngang): số điện thoại, thẻ, mã xác thực...
-        text = LONG_DIGITS.replace(text) { m -> if (m.value.count { it.isDigit() } >= 6) "<num>" else m.value }
+        text = KNOWN_TOKEN.replace(text, "<secret>")
+        text = AUTH_SCHEME.replace(text) { m ->
+            if (looksRandom(m.groupValues[3])) "${m.groupValues[1]}${m.groupValues[2]}<secret>" else m.value
+        }
+        text = NAMED_SECRET.replace(text) { m -> "${m.groupValues[1]}${m.groupValues[2]}<secret>" }
+        text = SPOKEN_PASSWORD.replace(text) { m -> "${m.groupValues[1]}${m.groupValues[2]}<secret>" }
+        text = SPOKEN_CODE.replace(text) { m -> "${m.groupValues[1]}${m.groupValues[2]}<secret>" }
+        text = OPAQUE.replace(text) { m -> if (m.value.any(Char::isDigit) && m.value.any(Char::isLetter)) "<secret>" else m.value }
+        text = DIGITS.replace(text) { m ->
+            if (m.groups[1] == null && m.value.count(Char::isDigit) >= 6) "<num>" else m.value
+        }
         text = SPACES.replace(text, " ").trim()
         return if (text.length > maxChars) text.take(maxChars) + "…" else text
     }
+
+    /** "Basic authentication" là chữ thường; token thật có chữ số, chữ hoa giữa chừng hoặc rất dài. */
+    private fun looksRandom(value: String): Boolean =
+        value.length >= 20 || value.any(Char::isDigit) || value.drop(1).any(Char::isUpperCase)
 }
 
 /** Dựng nội dung văn bản của một báo cáo lỗi. Thuần hàm, không phụ thuộc Android. */
