@@ -404,19 +404,19 @@ class DirectBootSourceTest {
 
     @Test
     fun theLogFileIsAttachedFromTheDeviceProtectedFolderEverywhere() {
-        // Một tệp duy nhất ở bộ nhớ bảo vệ theo thiết bị: cùng tệp trước và sau khi mở khóa, nên dòng ghi lúc khóa không "mất" sau khi mở khóa.
+        // Một thư mục duy nhất ở bộ nhớ bảo vệ theo thiết bị: cùng chỗ trước và sau khi mở khóa, nên dòng ghi lúc khóa không "mất" sau khi mở khóa.
         val trace = source("BootTrace.kt")
         val session = source("ReaderSession.kt")
         assumeTrue(trace != null && session != null)
-        assertTrue(trace!!.contains("Diag.init(DeviceStorage.diagFile(app))"))
+        assertTrue(trace!!.contains("Diag.init(DeviceStorage.logDir(app))"))
         val switchAt = trace.indexOf("Diag.enabled = SettingsRepository(app).diagnosticsEnabled")
         // Phải có dòng này (nếu không, so sánh vị trí dưới đây đúng một cách vô nghĩa vì indexOf trả -1): người dùng tắt nhật ký thì không được ghi gì.
         assertTrue("BootTrace không còn áp công tắc nhật ký chẩn đoán của người dùng", switchAt >= 0)
         assertTrue("công tắc nhật ký của người dùng được áp TRƯỚC dòng đầu tiên", switchAt < trace.indexOf("Diag.init("))
-        assertTrue(session!!.contains("Diag.init(DeviceStorage.diagFile(service))"))
-        assertFalse("không tự ghép đường dẫn nhật ký ở nơi khác", session.contains("StoragePolicy.DIAG_FILE"))
+        assertTrue(session!!.contains("Diag.init(DeviceStorage.logDir(service))"))
+        assertFalse("không tự ghép đường dẫn nhật ký ở nơi khác", session.contains("StoragePolicy.DIAG_FILE") || session.contains("StoragePolicy.LOG_DIR"))
         val storage = source("DeviceStorage.kt")
-        assertTrue(storage!!.contains("fun diagFile(base: Context): File = File(filesDir(base), StoragePolicy.DIAG_FILE)"))
+        assertTrue(storage!!.contains("fun logDir(base: Context): File = File(filesDir(base), StoragePolicy.LOG_DIR)"))
         // BootTrace không bao giờ ném lỗi: đây là mã chạy đầu tiên của tiến trình.
         assertTrue(trace.contains("catch (e: RuntimeException)"))
         assertTrue(trace.contains("catch (e: LinkageError)"))
@@ -453,10 +453,10 @@ class DirectBootSourceTest {
     fun errorsReachTheDiagnosticLogAndNotOnlyTheErrorLog() {
         val crash = source("CrashLogger.kt")
         assumeTrue(crash != null)
-        // Người dùng chỉ chép MỘT nhật ký (chẩn đoán) mà vẫn thấy lỗi nào làm phiên đọc chết lúc máy còn khóa.
-        assertTrue(crash!!.contains("Diag.log(\"ERROR\") { \"\$tag: \${DiagFormat.exception(error)}\" }"))
+        // Người dùng chỉ lưu MỘT nhật ký hoạt động mà vẫn thấy lỗi nào làm phiên đọc chết lúc máy còn khóa (kèm toàn bộ ngăn xếp).
+        assertTrue(crash!!.contains("Diag.error(tag, error)"))
         // Lỗi sập: ghi NGAY (luồng nền không kịp chạy) và TRƯỚC khi chuyển cho bộ xử lý cũ, vì hệ thống sẽ giết tiến trình ngay sau đó.
-        val crashLine = crash.indexOf("Diag.logNow(\"CRASH\")")
+        val crashLine = crash.indexOf("Diag.fatal(thread, error)")
         assertTrue("không thấy dòng CRASH", crashLine >= 0)
         assertTrue(crashLine < crash.indexOf("previous?.uncaughtException"))
     }

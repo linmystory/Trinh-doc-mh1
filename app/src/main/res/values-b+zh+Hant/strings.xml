@@ -37,7 +37,7 @@
     <string name="sp_space">空格</string>
     <string name="sp_whitespace">空白</string>
     <string name="sp_newline">換行</string>
-    <string name="sp_tab">制表符</string>
+    <string name="sp_tab">製表符</string>
     <string name="sp_spell_more">, 以及更多</string>
     <string name="status_time_hm">現在是%1$d點%2$02d分</string>
     <string name="status_time_exact">現在是%1$d點整</string>
@@ -230,7 +230,7 @@
     <string name="vo_engine_head">文字轉語音（TTS）引擎</string>
     <string name="vo_system_default">系統預設</string>
     <string name="vo_engine_desc">TTS 引擎，當前為%1$s。點按可更改</string>
-    <string name="vo_engine_note">更換引擎會立即對正在運行的服務生效。應用程式只使用手機上已安裝的語音，不會透過網路發送文字。請在所選引擎中安裝您所用語言的語音。</string>
+    <string name="vo_engine_note">更換引擎會立即對運行中的服務生效。語音由您所選的引擎生成，是否使用網路取決於該引擎。請在其中安裝您所用語言的語音。</string>
     <string name="vo_test">試聽語音</string>
     <string name="vo_test_phrase">你好，這是朗讀語音。</string>
     <string name="vo_lang_head">應用程式語言</string>
@@ -262,9 +262,9 @@
     <string name="hp_basic_1">用一根手指觸控螢幕即可聽到該元素。向右/向左滑動切換元素。在任意位置雙擊即可點按剛聽到的元素。</string>
     <string name="hp_basic_2">大多數手勢都可以在“自訂手勢”中重新分配。</string>
     <string name="hp_perm_head">應用程式使用的權限</string>
-    <string name="hp_perm_body">只使用無障礙（由您自行開啟）和震動。應用程式不申請網路、通訊錄、位置、麥克風或儲存空間權限。從檔案加載指令碼使用系統檔案選擇器，無需儲存空間權限。</string>
+    <string name="hp_perm_body">無障礙由您自行開啟。自動授予：震動；網路（僅用於您開啟並同意的雲端 AI，以及下載翻譯語言包）；手機啟動完成通知，以便在鎖屏界面繼續朗讀。僅在使用相應功能時申請：相機；位置；電話狀態、通話記錄和通訊錄（用於播報來電人）。不申請麥克風或儲存空間權限：檔案透過系統檔案選擇器保存和開啟。</string>
     <string name="hp_limits_head">如實說明的限制</string>
-    <string name="hp_limit_ocr">OCR 使用 ML Kit 的拉丁文字識別器：拉丁文字識別良好，但文字較小或模糊時重音可能出錯，且不識別其他文字（中文、阿拉伯文、西裡爾文）。</string>
+    <string name="hp_limit_ocr">OCR 使用裝置上的 ML Kit 識別器：拉丁文字；當應用程式語言為中文時識別中文。文字較小或模糊時重音可能出錯；不識別阿拉伯文、西裡爾文等文字。</string>
     <string name="hp_limit_describe">“描述圖片”只列出識別到的物體（約 400 類，英文，盡可能翻譯），不會生成完整句子。</string>
     <string name="hp_limit_secure">Android 會在安全界面（密碼、銀行）阻止截屏。</string>
     <string name="hp_limit_edge">Android 不允許無障礙服務捕獲從螢幕邊緣滑動或手繪字符的手勢。</string>
@@ -374,13 +374,16 @@
     <string name="msg_swiped_next">已滑動到下一頁</string>
     <string name="msg_swiped_prev">已滑動到上一頁</string>
     <string name="img_hint">開啟元素選單以描述圖片或朗讀圖片中的文字。</string>
-    <string name="rd_diag_title">自動診斷日誌</string>
-    <string name="rd_diag_desc">自動記錄手勢、滾動和點擊嘗試（不含螢幕文字），便於排查問題。僅保存在本機，複製後發送。</string>
-    <string name="rd_diag_copy">複製日誌</string>
+    <string name="rd_diag_title">記錄活動日誌</string>
+    <string name="rd_diag_desc">記錄界面、導航、手勢和重要點擊、網路錯誤以及帶完整堆疊的崩潰（不含螢幕文字；密碼和驗證碼會被遮蓋）。僅保存在本機，最多 15 MB，最舊的部分會自動刪除。</string>
+    <string name="rd_diag_copy">複製精簡版</string>
     <string name="rd_diag_clear">清除日誌</string>
     <string name="rd_diag_copied">日誌已複製</string>
     <string name="rd_diag_cleared">日誌已清除</string>
-    <string name="rd_diag_lines">日誌行數：%1$d</string>
+    <string name="log_size">日誌大小：%1$d KB，上限 15 MB。</string>
+    <string name="log_zip_save">將日誌保存為 zip 檔案</string>
+    <string name="log_zip_saved">zip 檔案已保存</string>
+    <string name="log_zip_failed">無法保存 zip 檔案</string>
     <string name="g_f2_double_hold">雙指雙擊並按住</string>
     <string name="g_f2_triple_hold">雙指三擊並按住</string>
     <string name="g_f3_hold">三指按住</string>
@@ -457,9 +460,9 @@
     <string name="gs_f3_profile_title">三指滑動方案</string>
     <string name="gs_swipe_profile_textunits">按單位朗讀和翻頁</string>
     <string name="sec_log">日誌與支援</string>
-    <string name="sec_log_sum">可分享給技術支援的錯誤與診斷日誌</string>
+    <string name="sec_log_sum">可分享給技術支援的錯誤與活動日誌</string>
     <string name="log_enable_title">記錄錯誤日誌</string>
-    <string name="log_enable_desc">僅在應用程式的私有儲存空間中保存技術性錯誤資訊，不會保存到其他任何位置。最多保留 3 份崩潰報告和一份簡短的事件列表，總共約 70 KB。不會自動發送任何內容。</string>
+    <string name="log_enable_desc">僅在應用程式的私有儲存空間中保存技術性錯誤資訊。最多保留 3 份崩潰報告和一份簡短的事件列表，總共約 80 KB。不會自動發送；只有在您分享或保存為 zip 時才會離開手機。</string>
     <string name="log_summary">%1$d 個日誌檔案，已用 %2$d KB</string>
     <string name="log_empty">尚未記錄任何錯誤。</string>
     <string name="log_view">查看日誌</string>
@@ -472,7 +475,7 @@
     <string name="log_clear_msg">此操作無法撤銷。</string>
     <string name="log_clear_confirm">刪除</string>
     <string name="log_cleared">已刪除全部日誌。</string>
-    <string name="log_privacy_note">日誌不含螢幕內容，只有錯誤類型、代碼位置和應用程式版本。分享前請先檢查。</string>
+    <string name="log_privacy_note">日誌不記錄螢幕內容。系統錯誤資訊會在遮蓋敏感部分後保留，但遮蓋無法識別所有情況，分享前請先檢查。</string>
     <string name="msg_tts_voice_missing">尚未安裝 %1$s 的語音，朗讀可能不準確。請在文字轉語音設定中安裝語音數據。</string>
     <string name="vo_voice_missing_head">缺少語音數據</string>
     <string name="vo_voice_missing_body">語音引擎沒有應用程式語言的語音，文字可能會用不合適的聲音朗讀。請安裝語音數據來解決。</string>
@@ -536,7 +539,7 @@
     <string name="nt_black_title">永不朗讀的關鍵詞</string>
     <string name="nt_black_desc">每行一個詞或短語。包含其中任何一個的通知永遠不會朗讀。不區分大小寫和重音。</string>
     <string name="nt_white_title">始終朗讀的關鍵詞</string>
-    <string name="nt_white_desc">每行一個詞或短語。包含其中任何一個的通知始終朗讀，即使通知朗讀已關閉或處於安靜情形，但息屏時除外。永不朗讀列表優先。</string>
+    <string name="nt_white_desc">每行一個詞或短語。包含其中任何一個的通知始終朗讀，即使通知朗讀已關閉或處於安靜情形，但僅限“何時朗讀通知”中所選的螢幕狀態。永不朗讀列表優先。</string>
     <string name="sec_backup">備份與恢復</string>
     <string name="sec_backup_sum">將全部設定保存到檔案或從檔案恢復</string>
     <string name="bk_intro">將設定、手勢、按應用程式手勢和自訂元素選單保存為文本檔案，存放位置由你選擇。不包括擴展、錯誤日誌和語音引擎選擇。</string>
@@ -559,7 +562,7 @@
     <string name="msg_tts_fallback">所選語音引擎不可用，已改用預設引擎。</string>
     <string name="hp_keys_head">鍵盤與音量鍵</string>
     <string name="hp_keys_nav">按住 Alt（或 Windows/Search 鍵）再按：右或左方向鍵 = 下一個或上一個元素；下或上方向鍵 = 向前或向後滾動；Page Down 或 Page Up = 下一頁或上一頁；Home 或 End = 第一個或最後一個元素；回車或空格 = 激活；Shift+回車 = 長按；Shift+右或 Shift+左 = 按字符、詞或行移動；Shift+上 = 切換該單位；H 或 Shift+H = 下一個或上一個標題；K 或 Shift+K = 下一個或上一個鏈接。</string>
-    <string name="hp_keys_global">同樣配合 Alt：退格 = 返回，Shift+退格 = 主螢幕，R = 最近任務，N = 通知，Q = 快速設定，M = 全局選單，L = 局部選單，T = 從頭朗讀，Shift+T = 從當前元素朗讀，Z = 重複上一句，F = 搜索螢幕，S = 時間和電量，O = 用 OCR 讀屏，D = 描述當前元素，C = 複製其文字。單按 Ctrl 停止朗讀。</string>
+    <string name="hp_keys_global">同樣配合 Alt：退格 = 返回，Shift+退格 = 主螢幕，R = 最近任務，N = 通知，Q = 快速設定，M = 全局選單，L = 元素選單，T = 從頭朗讀，Shift+T = 從當前元素朗讀，Z = 重複上一句，F = 搜索螢幕，S = 時間和電量，O = 用 OCR 讀屏，D = 描述當前元素，C = 複製其文字。單按 Ctrl 停止朗讀。</string>
     <string name="ga_keys_pause">暫停或恢復鍵盤和音量鍵</string>
     <string name="ga_volume_app">為此應用程式關閉或開啟音量鍵導航</string>
     <string name="msg_keys_paused">已暫停鍵盤和音量鍵</string>
@@ -639,7 +642,7 @@
     <string name="hp_more_head">來電、位置和清除輸入框</string>
     <string name="hp_more_body">來電按號碼播報，若您同時允許讀取通訊錄則按通訊錄姓名播報（只有一個開關，位於“工具與外掛程式”的“通話”中，預設關閉；權限僅在您開啟時才詢問）。“報告我當前位置”（Alt+G，或您分配的手勢）會讀出地址及精度，需先在“工具與外掛程式”的“位置”中開啟。清除所選輸入框的全部文字是 Alt+X，若輸入框仍為空，Alt+Shift+X 可恢復剛清除的內容。密碼框永遠不會被清除或記住。</string>
     <string name="hp_voice_head">雙語音引擎</string>
-    <string name="hp_voice_body">在“語音”中選擇“兩個引擎”，一個引擎朗讀應用程式語言（例如越南語），另一個朗讀第二語言（例如英語）。混合兩種語言的文本會按詞或按句拆分並依次朗讀，不會重疊。“切換語音模式”手勢可在一個和兩個引擎之間快速切換。語言檢測只是估計：專有名詞和很短的詞可能會用錯誤的聲音朗讀。</string>
+    <string name="hp_voice_body">在“TTS 工具與提示音”中開啟“語音（TTS）”，選擇“雙引擎，各讀一種語言”，一個引擎朗讀應用程式語言（例如越南語），另一個朗讀第二語言（例如英語）。混合兩種語言的文本會按詞或按句拆分並依次朗讀，不會重疊。“切換語音引擎模式”手勢可在一個和兩個引擎之間快速切換。語言檢測只是估計：專有名詞和很短的詞可能會用錯誤的聲音朗讀。</string>
     <string name="rd_diag_copy_failed">無法複製日誌</string>
     <string name="hp_swipes_head">雙指或三指系統手勢</string>
     <string name="hp_swipes_body">雙指向上、向下、向左、向右滑動會像普通滑動一樣交給 Android 處理，與其他讀屏軟體一致：自動滾動內容或翻頁。開啟手勢導航時：雙指從底部邊緣向上滑動返回主螢幕（上滑並按住為最近使用的應用程式），雙指從左邊緣或右邊緣向內滑動為返回，雙指從頂部邊緣向下滑動為開啟通知。三指從底部邊緣向上滑動屬於 Android 的無障礙按鈕，因此三指朗讀手勢只有從更高的位置開始才有效。這些手勢無法重新分配。</string>
@@ -655,7 +658,7 @@
     <string name="msg_rate_set">語速百分之%1$d</string>
     <string name="gs_swipe_profile_controls">切換閱讀控制項和翻頁（預設）</string>
     <string name="hp_std_head">預設手勢</string>
-    <string name="hp_std_body">先向上再向左滑動：主螢幕。先向下再向左滑動：返回。先向左再向上滑動：最近使用的應用程式。先向右再向下滑動：通知。先向下再向右滑動：通用選單。先向上再向右滑動：元素選單。先向左再向下滑動：在螢幕上查找文字。雙指單擊：停止朗讀。雙指雙擊：播放或暫停音樂或影片。雙指三擊：從所選元素開始朗讀。三指單擊：通用選單。三指雙擊：複製所選元素的文字。三指三擊：貼上到輸入框。三指雙擊並按住：剪下輸入框中的文字。三指向下或向上滑動：切換閱讀控制項。所有手勢都可以在“自訂手勢”中重新分配，也可以在那裡恢復預設設定。</string>
+    <string name="hp_std_body">先向上再向左滑動：主螢幕。先向下再向左滑動：返回。先向左再向上滑動：最近使用的應用程式。先向右再向下滑動：通知。先向下再向右滑動：通用選單。先向上再向右滑動：元素選單。先向左再向下滑動：在螢幕上查找文字。雙指單擊：停止朗讀。雙指雙擊：播放或暫停音樂或影片。雙指三擊：從所選元素開始朗讀。三指單擊：通用選單。三指雙擊：複製所選元素的文字。三指三擊：貼上到輸入框。三指雙擊並按住：剪下輸入框中的文字。三指向下或向上滑動：切換閱讀控制項。雙擊並按住：長按所選元素。三指向左滑動：下一頁；向右滑動：上一頁。四指單擊：切換震動和聲音模式。四指雙擊：報告時間和電量。所有手勢都可以在“自訂手勢”中重新分配，也可以在那裡恢復預設設定。</string>
     <string name="hub_audio">TTS 工具與提示音</string>
     <string name="hub_audio_sum">朗讀語音、提示音、震動</string>
     <string name="hub_content_sum">元素、焦點、通知</string>
@@ -679,7 +682,7 @@
     <string name="sec_hw_keys">實體按鍵與耳機按鈕</string>
     <string name="sec_hw_keys_sum">外接鍵盤快捷鍵、音量鍵、耳機按鈕</string>
     <string name="log_errors_head">錯誤日誌</string>
-    <string name="log_diag_head">診斷日誌</string>
+    <string name="log_diag_head">活動日誌</string>
     <string name="ui_back_to_menu">‹ 返回%1$s</string>
     <string name="menu_group_reading">朗讀</string>
     <string name="menu_group_browse">快速瀏覽</string>
@@ -734,10 +737,10 @@
     <string name="msg_notif_oldest">沒有更早的通知</string>
     <string name="msg_notif_cleared">已清除通知記錄</string>
     <string name="nt_screen_title">何時朗讀通知</string>
-    <string name="nt_screen_desc">通知只在到達的那一刻朗讀，之後不會補讀。手機放在口袋裡或戴着耳機時，適合選擇螢幕關閉。</string>
-    <string name="nt_screen_on">僅在螢幕亮着時（預設）</string>
+    <string name="nt_screen_desc">通知只在到達的那一刻朗讀，之後不會補讀。手機放在口袋裡或戴著耳機時，適合選擇螢幕關閉。</string>
+    <string name="nt_screen_on">僅在螢幕亮著時（預設）</string>
     <string name="nt_screen_off">僅在螢幕關閉時</string>
-    <string name="nt_screen_both">螢幕亮着或關閉時都朗讀</string>
+    <string name="nt_screen_both">螢幕亮著或關閉時都朗讀</string>
     <string name="nt_log_head">通知記錄</string>
     <string name="nt_log_body">應用程式僅在內存中保存最近50條通知，包括沒有朗讀的通知，但與您的屏蔽列表匹配的除外。服務停止後這些記錄會消失。您可以在“自訂手勢”中為“重讀最近的通知”“更早的通知”“更新的通知”和“清除通知記錄”指定手勢，也可以從通用選單開啟。</string>
     <string name="vo_duck_title">朗讀時降低其他聲音</string>
@@ -834,7 +837,7 @@
     <string name="cloud_err_server">服務商出現問題。請稍後再試</string>
     <string name="cloud_err_blocked">服務商拒絕描述這張照片</string>
     <string name="cloud_err_empty">服務商沒有返回可用的描述</string>
-    <string name="cs_intro">可選功能，使用您自己的 API 金鑰。只有在您按下雲端 AI 按鈕時才會發送內容，預設每次都要確認。應用程式只能連接下面三家服務商的服務器。</string>
+    <string name="cs_intro">可選功能，使用您自己的 API 金鑰。只有在您按下雲端 AI 按鈕時（預設每次都要確認），或另外開啟雲端翻譯時（此時需要翻譯的文字會自動發送），才會發送文字或圖片。應用程式只能連接下面三家服務商的服務器，以及用於下載翻譯語言包的 dl.google.com。</string>
     <string name="cs_enable">開啟雲端 AI</string>
     <string name="cs_provider">服務商</string>
     <string name="cs_model">模型名稱</string>

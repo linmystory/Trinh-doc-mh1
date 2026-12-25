@@ -20,8 +20,8 @@ android {
         applicationId = "com.example.vnscreenreader"
         minSdk = 35 // Android 15+: bỏ mọi nhánh tương thích cũ; ngôn ngữ theo ứng dụng có sẵn trong hệ thống
         targetSdk = 36
-        versionCode = 82
-        versionName = "2.37.0"
+        versionCode = 83
+        versionName = "2.38.0"
     }
 
     // Ký bản release: chỉ khi đủ 4 biến môi trường (CI secrets / máy cá nhân). Khóa KHÔNG nằm trong repo.

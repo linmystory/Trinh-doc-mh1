@@ -230,7 +230,7 @@
     <string name="vo_engine_head">文字转语音（TTS）引擎</string>
     <string name="vo_system_default">系统默认</string>
     <string name="vo_engine_desc">TTS 引擎，当前为%1$s。点按可更改</string>
-    <string name="vo_engine_note">更换引擎会立即对正在运行的服务生效。应用只使用手机上已安装的语音，不会通过网络发送文字。请在所选引擎中安装您所用语言的语音。</string>
+    <string name="vo_engine_note">更换引擎会立即对运行中的服务生效。语音由您所选的引擎生成，是否使用网络取决于该引擎。请在其中安装您所用语言的语音。</string>
     <string name="vo_test">试听语音</string>
     <string name="vo_test_phrase">你好，这是朗读语音。</string>
     <string name="vo_lang_head">应用语言</string>
@@ -262,9 +262,9 @@
     <string name="hp_basic_1">用一根手指触摸屏幕即可听到该元素。向右/向左滑动切换元素。在任意位置双击即可点按刚听到的元素。</string>
     <string name="hp_basic_2">大多数手势都可以在“自定义手势”中重新分配。</string>
     <string name="hp_perm_head">应用使用的权限</string>
-    <string name="hp_perm_body">只使用无障碍（由您自行开启）和振动。应用不申请网络、通讯录、位置、麦克风或存储权限。从文件加载脚本使用系统文件选择器，无需存储权限。</string>
+    <string name="hp_perm_body">无障碍由您自行开启。自动授予：振动；网络（仅用于您开启并同意的云端 AI，以及下载翻译语言包）；手机启动完成通知，以便在锁屏界面继续朗读。仅在使用相应功能时申请：相机；位置；电话状态、通话记录和通讯录（用于播报来电人）。不申请麦克风或存储权限：文件通过系统文件选择器保存和打开。</string>
     <string name="hp_limits_head">如实说明的限制</string>
-    <string name="hp_limit_ocr">OCR 使用 ML Kit 的拉丁文字识别器：拉丁文字识别良好，但文字较小或模糊时重音可能出错，且不识别其他文字（中文、阿拉伯文、西里尔文）。</string>
+    <string name="hp_limit_ocr">OCR 使用设备上的 ML Kit 识别器：拉丁文字；当应用语言为中文时识别中文。文字较小或模糊时重音可能出错；不识别阿拉伯文、西里尔文等文字。</string>
     <string name="hp_limit_describe">“描述图片”只列出识别到的物体（约 400 类，英文，尽可能翻译），不会生成完整句子。</string>
     <string name="hp_limit_secure">Android 会在安全界面（密码、银行）阻止截屏。</string>
     <string name="hp_limit_edge">Android 不允许无障碍服务捕获从屏幕边缘滑动或手绘字符的手势。</string>
@@ -374,13 +374,16 @@
     <string name="msg_swiped_next">已滑动到下一页</string>
     <string name="msg_swiped_prev">已滑动到上一页</string>
     <string name="img_hint">打开元素菜单以描述图片或朗读图片中的文字。</string>
-    <string name="rd_diag_title">自动诊断日志</string>
-    <string name="rd_diag_desc">自动记录手势、滚动和点击尝试（不含屏幕文字），便于排查问题。仅保存在本机，复制后发送。</string>
-    <string name="rd_diag_copy">复制日志</string>
+    <string name="rd_diag_title">记录活动日志</string>
+    <string name="rd_diag_desc">记录界面、导航、手势和重要点击、网络错误以及带完整堆栈的崩溃（不含屏幕文字；密码和验证码会被遮盖）。仅保存在本机，最多 15 MB，最旧的部分会自动删除。</string>
+    <string name="rd_diag_copy">复制精简版</string>
     <string name="rd_diag_clear">清除日志</string>
     <string name="rd_diag_copied">日志已复制</string>
     <string name="rd_diag_cleared">日志已清除</string>
-    <string name="rd_diag_lines">日志行数：%1$d</string>
+    <string name="log_size">日志大小：%1$d KB，上限 15 MB。</string>
+    <string name="log_zip_save">将日志保存为 zip 文件</string>
+    <string name="log_zip_saved">zip 文件已保存</string>
+    <string name="log_zip_failed">无法保存 zip 文件</string>
     <string name="g_f2_double_hold">双指双击并按住</string>
     <string name="g_f2_triple_hold">双指三击并按住</string>
     <string name="g_f3_hold">三指按住</string>
@@ -457,9 +460,9 @@
     <string name="gs_f3_profile_title">三指滑动方案</string>
     <string name="gs_swipe_profile_textunits">按单位朗读和翻页</string>
     <string name="sec_log">日志与支持</string>
-    <string name="sec_log_sum">可分享给技术支持的错误与诊断日志</string>
+    <string name="sec_log_sum">可分享给技术支持的错误与活动日志</string>
     <string name="log_enable_title">记录错误日志</string>
-    <string name="log_enable_desc">仅在应用的私有存储中保存技术性错误信息，不会保存到其他任何位置。最多保留 3 份崩溃报告和一份简短的事件列表，总共约 70 KB。不会自动发送任何内容。</string>
+    <string name="log_enable_desc">仅在应用的私有存储中保存技术性错误信息。最多保留 3 份崩溃报告和一份简短的事件列表，总共约 80 KB。不会自动发送；只有在您分享或保存为 zip 时才会离开手机。</string>
     <string name="log_summary">%1$d 个日志文件，已用 %2$d KB</string>
     <string name="log_empty">尚未记录任何错误。</string>
     <string name="log_view">查看日志</string>
@@ -472,7 +475,7 @@
     <string name="log_clear_msg">此操作无法撤销。</string>
     <string name="log_clear_confirm">删除</string>
     <string name="log_cleared">已删除全部日志。</string>
-    <string name="log_privacy_note">日志不含屏幕内容，只有错误类型、代码位置和应用版本。分享前请先检查。</string>
+    <string name="log_privacy_note">日志不记录屏幕内容。系统错误信息会在遮盖敏感部分后保留，但遮盖无法识别所有情况，分享前请先检查。</string>
     <string name="msg_tts_voice_missing">尚未安装 %1$s 的语音，朗读可能不准确。请在文字转语音设置中安装语音数据。</string>
     <string name="vo_voice_missing_head">缺少语音数据</string>
     <string name="vo_voice_missing_body">语音引擎没有应用语言的语音，文字可能会用不合适的声音朗读。请安装语音数据来解决。</string>
@@ -536,7 +539,7 @@
     <string name="nt_black_title">永不朗读的关键词</string>
     <string name="nt_black_desc">每行一个词或短语。包含其中任何一个的通知永远不会朗读。不区分大小写和重音。</string>
     <string name="nt_white_title">始终朗读的关键词</string>
-    <string name="nt_white_desc">每行一个词或短语。包含其中任何一个的通知始终朗读，即使通知朗读已关闭或处于安静情形，但息屏时除外。永不朗读列表优先。</string>
+    <string name="nt_white_desc">每行一个词或短语。包含其中任何一个的通知始终朗读，即使通知朗读已关闭或处于安静情形，但仅限“何时朗读通知”中所选的屏幕状态。永不朗读列表优先。</string>
     <string name="sec_backup">备份与恢复</string>
     <string name="sec_backup_sum">将全部设置保存到文件或从文件恢复</string>
     <string name="bk_intro">将设置、手势、按应用手势和自定义元素菜单保存为文本文件，存放位置由你选择。不包括扩展、错误日志和语音引擎选择。</string>
@@ -559,7 +562,7 @@
     <string name="msg_tts_fallback">所选语音引擎不可用，已改用默认引擎。</string>
     <string name="hp_keys_head">键盘与音量键</string>
     <string name="hp_keys_nav">按住 Alt（或 Windows/Search 键）再按：右或左方向键 = 下一个或上一个元素；下或上方向键 = 向前或向后滚动；Page Down 或 Page Up = 下一页或上一页；Home 或 End = 第一个或最后一个元素；回车或空格 = 激活；Shift+回车 = 长按；Shift+右或 Shift+左 = 按字符、词或行移动；Shift+上 = 切换该单位；H 或 Shift+H = 下一个或上一个标题；K 或 Shift+K = 下一个或上一个链接。</string>
-    <string name="hp_keys_global">同样配合 Alt：退格 = 返回，Shift+退格 = 主屏幕，R = 最近任务，N = 通知，Q = 快捷设置，M = 全局菜单，L = 局部菜单，T = 从头朗读，Shift+T = 从当前元素朗读，Z = 重复上一句，F = 搜索屏幕，S = 时间和电量，O = 用 OCR 读屏，D = 描述当前元素，C = 复制其文字。单按 Ctrl 停止朗读。</string>
+    <string name="hp_keys_global">同样配合 Alt：退格 = 返回，Shift+退格 = 主屏幕，R = 最近任务，N = 通知，Q = 快捷设置，M = 全局菜单，L = 元素菜单，T = 从头朗读，Shift+T = 从当前元素朗读，Z = 重复上一句，F = 搜索屏幕，S = 时间和电量，O = 用 OCR 读屏，D = 描述当前元素，C = 复制其文字。单按 Ctrl 停止朗读。</string>
     <string name="ga_keys_pause">暂停或恢复键盘和音量键</string>
     <string name="ga_volume_app">为此应用关闭或开启音量键导航</string>
     <string name="msg_keys_paused">已暂停键盘和音量键</string>
@@ -639,7 +642,7 @@
     <string name="hp_more_head">来电、位置和清除输入框</string>
     <string name="hp_more_body">来电按号码播报，若您同时允许读取通讯录则按通讯录姓名播报（只有一个开关，位于“工具与插件”的“通话”中，默认关闭；权限仅在您开启时才询问）。“报告我当前位置”（Alt+G，或您分配的手势）会读出地址及精度，需先在“工具与插件”的“位置”中开启。清除所选输入框的全部文字是 Alt+X，若输入框仍为空，Alt+Shift+X 可恢复刚清除的内容。密码框永远不会被清除或记住。</string>
     <string name="hp_voice_head">双语音引擎</string>
-    <string name="hp_voice_body">在“语音”中选择“两个引擎”，一个引擎朗读应用语言（例如越南语），另一个朗读第二语言（例如英语）。混合两种语言的文本会按词或按句拆分并依次朗读，不会重叠。“切换语音模式”手势可在一个和两个引擎之间快速切换。语言检测只是估计：专有名词和很短的词可能会用错误的声音朗读。</string>
+    <string name="hp_voice_body">在“TTS 工具与提示音”中打开“语音（TTS）”，选择“双引擎，各读一种语言”，一个引擎朗读应用语言（例如越南语），另一个朗读第二语言（例如英语）。混合两种语言的文本会按词或按句拆分并依次朗读，不会重叠。“切换语音引擎模式”手势可在一个和两个引擎之间快速切换。语言检测只是估计：专有名词和很短的词可能会用错误的声音朗读。</string>
     <string name="rd_diag_copy_failed">无法复制日志</string>
     <string name="hp_swipes_head">双指或三指系统手势</string>
     <string name="hp_swipes_body">双指向上、向下、向左、向右滑动会像普通滑动一样交给 Android 处理，与其他读屏软件一致：自动滚动内容或翻页。开启手势导航时：双指从底部边缘向上滑动返回主屏幕（上滑并按住为最近使用的应用），双指从左边缘或右边缘向内滑动为返回，双指从顶部边缘向下滑动为打开通知。三指从底部边缘向上滑动属于 Android 的无障碍按钮，因此三指朗读手势只有从更高的位置开始才有效。这些手势无法重新分配。</string>
@@ -655,7 +658,7 @@
     <string name="msg_rate_set">语速百分之%1$d</string>
     <string name="gs_swipe_profile_controls">切换阅读控制项和翻页（默认）</string>
     <string name="hp_std_head">默认手势</string>
-    <string name="hp_std_body">先向上再向左滑动：主屏幕。先向下再向左滑动：返回。先向左再向上滑动：最近使用的应用。先向右再向下滑动：通知。先向下再向右滑动：通用菜单。先向上再向右滑动：元素菜单。先向左再向下滑动：在屏幕上查找文字。双指单击：停止朗读。双指双击：播放或暂停音乐或视频。双指三击：从所选元素开始朗读。三指单击：通用菜单。三指双击：复制所选元素的文字。三指三击：粘贴到输入框。三指双击并按住：剪切输入框中的文字。三指向下或向上滑动：切换阅读控制项。所有手势都可以在“自定义手势”中重新分配，也可以在那里恢复默认设置。</string>
+    <string name="hp_std_body">先向上再向左滑动：主屏幕。先向下再向左滑动：返回。先向左再向上滑动：最近使用的应用。先向右再向下滑动：通知。先向下再向右滑动：通用菜单。先向上再向右滑动：元素菜单。先向左再向下滑动：在屏幕上查找文字。双指单击：停止朗读。双指双击：播放或暂停音乐或视频。双指三击：从所选元素开始朗读。三指单击：通用菜单。三指双击：复制所选元素的文字。三指三击：粘贴到输入框。三指双击并按住：剪切输入框中的文字。三指向下或向上滑动：切换阅读控制项。双击并按住：长按所选元素。三指向左滑动：下一页；向右滑动：上一页。四指单击：切换振动和声音模式。四指双击：报告时间和电量。所有手势都可以在“自定义手势”中重新分配，也可以在那里恢复默认设置。</string>
     <string name="hub_audio">TTS 工具与提示音</string>
     <string name="hub_audio_sum">朗读语音、提示音、振动</string>
     <string name="hub_content_sum">元素、焦点、通知</string>
@@ -679,7 +682,7 @@
     <string name="sec_hw_keys">实体按键与耳机按钮</string>
     <string name="sec_hw_keys_sum">外接键盘快捷键、音量键、耳机按钮</string>
     <string name="log_errors_head">错误日志</string>
-    <string name="log_diag_head">诊断日志</string>
+    <string name="log_diag_head">活动日志</string>
     <string name="ui_back_to_menu">‹ 返回%1$s</string>
     <string name="menu_group_reading">朗读</string>
     <string name="menu_group_browse">快速浏览</string>
@@ -834,7 +837,7 @@
     <string name="cloud_err_server">服务商出现问题。请稍后再试</string>
     <string name="cloud_err_blocked">服务商拒绝描述这张照片</string>
     <string name="cloud_err_empty">服务商没有返回可用的描述</string>
-    <string name="cs_intro">可选功能，使用您自己的 API 密钥。只有在您按下云端 AI 按钮时才会发送内容，默认每次都要确认。应用只能连接下面三家服务商的服务器。</string>
+    <string name="cs_intro">可选功能，使用您自己的 API 密钥。只有在您按下云端 AI 按钮时（默认每次都要确认），或另外开启云端翻译时（此时需要翻译的文字会自动发送），才会发送文字或图片。应用只能连接下面三家服务商的服务器，以及用于下载翻译语言包的 dl.google.com。</string>
     <string name="cs_enable">开启云端 AI</string>
     <string name="cs_provider">服务商</string>
     <string name="cs_model">模型名称</string>

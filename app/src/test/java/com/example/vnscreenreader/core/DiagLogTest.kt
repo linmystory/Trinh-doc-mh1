@@ -2,52 +2,76 @@ package com.example.vnscreenreader.core
 
 import java.io.File
 import java.nio.file.Files
-import java.util.concurrent.Executor
+import java.time.ZoneId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/** Mặt tiền [Diag] và các hàm thuần của [DiagFormat]: cắt đuôi, mô tả lỗi, gộp bản chép (bản ghi quan trọng cũ + đoạn mới nhất). */
 class DiagLogTest {
-    private fun tmp(): File = File.createTempFile("diag", ".log").also { it.delete() }
+    private val zone = ZoneId.of("Asia/Ho_Chi_Minh")
+
+    private fun tmpDir(): File = Files.createTempDirectory("diag").toFile()
+
+    private fun line(ms: Long, tag: String, msg: String, level: LogLevel = LogLevel.INFO) = LogFormat.line(ms, zone, level, tag, msg)
+
+    private fun joined(lines: List<String>) = lines.joinToString(separator = "\n", postfix = "\n")
+
+    // ---- Diag ----
 
     @Test
-    fun format_singleLine_andCapped() {
-        val l = DiagFormat.line(0L, "MOVE", "a\nb\r" + "x".repeat(1000))
-        assertFalse(l.contains('\n'))
-        assertTrue(l.contains(" MOVE a b"))
-        assertTrue(l.length < 450)
-    }
-
-    @Test
-    fun file_appendsReadsCountsAndClears() {
-        val f = DiagFile(tmp())
-        f.append("one"); f.append("two")
-        assertEquals("one\ntwo\n", f.readAll())
-        assertEquals(2, f.lineCount())
-        f.clear()
-        assertEquals("", f.readAll())
-        assertEquals(0, f.lineCount())
-    }
-
-    @Test
-    fun file_trimsToLastHalfOnLineBoundary() {
-        val f = DiagFile(tmp(), maxBytes = 200)
-        repeat(50) { f.append("line-$it-xxxxxxxx") }
-        val text = f.readAll()
-        assertTrue(text.length <= 200)
-        assertTrue(text.trimEnd().endsWith("line-49-xxxxxxxx"))
-        assertTrue(text.lines().filter { it.isNotEmpty() }.all { it.startsWith("line-") && it.endsWith("xxxxxxxx") })
-    }
-
-    @Test
-    fun diag_disabledOrUninitialised_doesNotEvaluateMessage() {
+    fun diag_disabledDoesNotEvaluateTheMessage() {
         Diag.enabled = false
         var evaluated = false
         Diag.log("T") { evaluated = true; "x" }
         assertFalse(evaluated)
         Diag.enabled = true
     }
+
+    @Test
+    fun diag_aMessageThatThrowsNeverReachesTheCaller() {
+        Diag.enabled = true
+        Diag.log("T") { error("boom") }
+    }
+
+    @Test
+    fun diag_initThenLogReachesTheDigestAndClearEmptiesIt() {
+        // Đường đi thật của đối tượng toàn cục: init → log → luồng nền → tệp → digest → clear. Gắn thư mục là MỘT lần cho cả JVM kiểm thử (lần đầu
+        // thắng) nên bài này chỉ dựa vào chính Diag. Dấu nhận biết chỉ gồm chữ cái vì chuỗi số dài bị che.
+        Diag.enabled = true
+        Diag.init(tmpDir())
+        val marker = "dấu-" + (1..12).map { ('a'..'z').random() }.joinToString("")
+        Diag.log("E2E") { marker }
+        val before = Diag.digest(1_000_000)
+        assertTrue(before, before.contains(" I/E2E: $marker"))
+        assertTrue(Diag.digest(60).length <= 60)
+        assertTrue(Diag.sizeBytes() > 0)
+        Diag.clear()
+        assertFalse(Diag.digest(1_000_000).contains(marker))
+    }
+
+    @Test
+    fun diag_levelFollowsTheTag() {
+        assertEquals(LogLevel.FATAL, Diag.levelFor("CRASH"))
+        assertEquals(LogLevel.ERROR, Diag.levelFor("ERROR"))
+        for (tag in listOf("STALL", "EXIT", "NET")) assertEquals(tag, LogLevel.WARN, Diag.levelFor(tag))
+        assertEquals(LogLevel.INFO, Diag.levelFor("GESTURE"))
+    }
+
+    @Test
+    fun diag_removesOnlyTheTwoLegacyFilesNextToTheNewDirectory() {
+        val parent = tmpDir()
+        val legacy = listOf(File(parent, StoragePolicy.DIAG_FILE), File(parent, "diag_events.log"))
+        val other = File(parent, "settings.xml")
+        (legacy + other).forEach { it.writeText("x") }
+        Diag.removeLegacyLogs(File(parent, StoragePolicy.LOG_DIR))
+        legacy.forEach { assertFalse(it.name, it.exists()) }
+        assertTrue(other.exists())
+    }
+
+    // ---- tail ----
 
     @Test
     fun tail_keepsWholeTextWhenShortEnough() {
@@ -83,116 +107,7 @@ class DiagLogTest {
         assertEquals("cdef", DiagFormat.tail("abcdef", 4))
     }
 
-    // ---- Nhật ký ghi từ giây đầu của tiến trình: dòng trước khi có tệp được giữ rồi đổ sang tệp ----
-
-    private val direct = Executor { it.run() }
-
-    @Test
-    fun channel_keepsLinesWrittenBeforeTheFileExistsAndFlushesThemFirstAndInOrder() {
-        val ch = DiagChannel(direct)
-        ch.post("a")
-        ch.post("b")
-        assertEquals(2, ch.pendingCount())
-        assertEquals(null, ch.file())
-        ch.attachIfAbsent { DiagFile(tmp()) }
-        ch.post("c")
-        assertEquals(0, ch.pendingCount())
-        assertEquals("a\nb\nc\n", ch.file()!!.readAll())
-    }
-
-    @Test
-    fun channel_earlyBufferIsBoundedAndDropsTheOldest() {
-        val ch = DiagChannel(direct, maxEarly = 3)
-        (1..5).forEach { ch.post("l$it") }
-        assertEquals(3, ch.pendingCount())
-        ch.attachIfAbsent { DiagFile(tmp()) }
-        assertEquals("l3\nl4\nl5\n", ch.file()!!.readAll())
-        // Không giữ gì khi giới hạn là 0 (không phình bộ nhớ).
-        val none = DiagChannel(direct, maxEarly = 0)
-        none.post("x")
-        assertEquals(0, none.pendingCount())
-    }
-
-    @Test
-    fun channel_theFirstFileWinsAndTheFactoryIsNotCalledAgain() {
-        val ch = DiagChannel(direct)
-        val first = tmp()
-        ch.attachIfAbsent { DiagFile(first) }
-        var called = false
-        ch.attachIfAbsent { called = true; DiagFile(tmp()) }
-        assertFalse(called)
-        ch.post("x")
-        assertEquals("x\n", first.readText())
-    }
-
-    @Test
-    fun channel_postNowWritesOnTheCallingThreadWhileTheBackgroundQueueHasNotRun() {
-        val queued = ArrayList<Runnable>()
-        val ch = DiagChannel(Executor { queued += it })
-        ch.attachIfAbsent { DiagFile(tmp()) }
-        ch.post("queued") // chưa chạy vì luồng nền chưa được lượt
-        ch.postNow("now") // ghi ngay: dùng cho lúc tiến trình sắp chết
-        assertEquals("now\n", ch.file()!!.readAll())
-        queued.forEach { it.run() }
-        assertEquals("now\nqueued\n", ch.file()!!.readAll())
-    }
-
-    @Test
-    fun channel_postNowBeforeTheFileExistsIsKeptForLater() {
-        val ch = DiagChannel(direct)
-        ch.postNow("crash-early")
-        assertEquals(1, ch.pendingCount())
-        ch.attachIfAbsent { DiagFile(tmp()) }
-        assertEquals("crash-early\n", ch.file()!!.readAll())
-    }
-
-    @Test
-    fun channel_aFileThatCannotBeWrittenNeverThrows() {
-        // Đường dẫn là MỘT THƯ MỤC: ghi nối ném IOException; nơi ghi nhật ký phải nuốt lỗi (nó nằm trên đường rê tay và đường lỗi).
-        val dir = Files.createTempDirectory("diagdir").toFile()
-        val ch = DiagChannel(direct)
-        ch.post("early")
-        ch.attachIfAbsent { DiagFile(dir) }
-        ch.post("x")
-        ch.postNow("y")
-        assertTrue(dir.isDirectory)
-    }
-
-    @Test
-    fun file_appendAllWritesOneBlockInOrderAndStillTrims() {
-        val f = DiagFile(tmp(), maxBytes = 100)
-        f.appendAll(emptyList())
-        assertEquals("", f.readAll())
-        f.appendAll(listOf("one", "two"))
-        assertEquals("one\ntwo\n", f.readAll())
-        f.appendAll((1..30).map { "line-$it-xxxxxxxx" })
-        val text = f.readAll()
-        assertTrue(text.length <= 100)
-        assertTrue(text.trimEnd().endsWith("line-30-xxxxxxxx"))
-    }
-
-    @Test
-    fun diag_initThenLogReachesTheFileAndTheReaders() {
-        // Nối cả đường đi thật của đối tượng toàn cục: init → log → luồng nền → tệp → text()/lineCount(). Việc gắn tệp là MỘT lần cho cả JVM kiểm thử (lần đầu
-        // thắng) nên bài này đọc lại bằng chính Diag.text() thay vì giả định tệp nào đang được gắn.
-        Diag.enabled = true
-        Diag.init(tmp())
-        Diag.log("E2E") { "end-to-end" }
-        val deadline = System.currentTimeMillis() + 5_000
-        while (System.currentTimeMillis() < deadline && !Diag.text().contains(" E2E end-to-end")) Thread.sleep(20)
-        assertTrue(Diag.text(), Diag.text().contains(" E2E end-to-end"))
-        assertTrue(Diag.lineCount() >= 1)
-        assertTrue(Diag.text(40).length <= 40)
-    }
-
-    @Test
-    fun diag_aMessageThatThrowsNeverReachesTheCaller() {
-        Diag.enabled = true
-        Diag.log("T") { error("boom") }
-        Diag.logNow("T") { throw IllegalStateException("boom") }
-    }
-
-    // ---- Một dòng mô tả lỗi cho nhật ký chẩn đoán ----
+    // ---- Một dòng mô tả lỗi ----
 
     @Test
     fun exception_namesClassMessageAndTopFramesOnOneLine() {
@@ -222,12 +137,189 @@ class DiagLogTest {
         assertEquals("java.lang.RuntimeException: m", DiagFormat.exception(self))
     }
 
+    // ---- frames ----
+
     @Test
-    fun diag_readersNeverThrowWhateverTheSinkState() {
-        // Không có sink (hoặc sink hỏng) thì các hàm đọc phải trả giá trị rỗng, không ném lỗi ra giao diện.
-        Diag.text()
-        Diag.text(10)
-        assertTrue(Diag.lineCount() >= 0)
-        Diag.clear()
+    fun framesJoinsTheTopFramesOnOneLine() {
+        val stack = arrayOf(
+            StackTraceElement("android.os.BinderProxy", "transactNative", "BinderProxy.java", -2),
+            StackTraceElement("android.speech.tts.TextToSpeech", "speak", "TextToSpeech.java", 1000),
+            StackTraceElement("com.example.vnscreenreader.core.VoiceEngine", "runSpeak", "VoiceEngine.kt", 536),
+        )
+        assertEquals(
+            "BinderProxy.transactNative(BinderProxy.java:-2) < TextToSpeech.speak(TextToSpeech.java:1000)",
+            DiagFormat.frames(stack, 2),
+        )
+        assertEquals(3, " < ".toRegex().findAll(DiagFormat.frames(stack + stack[0], 10)).count())
+    }
+
+    @Test
+    fun framesHandlesEmptyStacksNonPositiveLimitsAndMissingFileNames() {
+        assertEquals("(no stack)", DiagFormat.frames(emptyArray(), 5))
+        assertEquals("(no stack)", DiagFormat.frames(arrayOf(StackTraceElement("a.B", "m", "B.java", 1)), 0))
+        assertEquals("(no stack)", DiagFormat.frames(arrayOf(StackTraceElement("a.B", "m", "B.java", 1)), -1))
+        assertEquals("B.m(?:7)", DiagFormat.frames(arrayOf(StackTraceElement("a.B", "m", null, 7)), 3))
+    }
+
+    // ---- bản ghi quan trọng ----
+
+    @Test
+    fun keyHeadersAreWarningsErrorsAndLifecycleTags() {
+        assertEquals(true, DiagFormat.isKeyHeader(line(0L, "TTS", "ready")))
+        assertEquals(true, DiagFormat.isKeyHeader(line(0L, "GESTURE", "x", LogLevel.WARN)))
+        assertEquals(true, DiagFormat.isKeyHeader(line(0L, "ANYTHING", "x", LogLevel.FATAL)))
+        assertEquals(false, DiagFormat.isKeyHeader(line(0L, "GESTURE", "swipe")))
+        assertEquals("thẻ chỉ nằm trong nội dung, không phải thẻ", false, DiagFormat.isKeyHeader(line(0L, "MOVE", "TTS ready")))
+        assertNull(DiagFormat.isKeyHeader("    at a.B.c(B.kt:1)"))
+        assertNull(DiagFormat.isKeyHeader("# recent: all tags"))
+        assertNull(DiagFormat.isKeyHeader(""))
+    }
+
+    @Test
+    fun keyRecordsKeepTheirTraceLinesUpToALimitAndOnlyTheNewestThatFit() {
+        val keys = KeyRecords(budget = 100_000, traceLines = 2)
+        keys.offer(line(0L, "ERROR", "một", LogLevel.ERROR))
+        keys.offer("    at a")
+        keys.offer("    at b")
+        keys.offer("    at c")
+        keys.offer("    at d")
+        keys.offer(line(1L, "GESTURE", "bỏ"))
+        keys.offer("    dòng nối của bản ghi thường")
+        keys.offer(line(2L, "TTS", "hai"))
+        assertEquals(
+            listOf(line(0L, "ERROR", "một", LogLevel.ERROR), "    at a", "    at b", "    …", line(2L, "TTS", "hai")),
+            keys.finish().lines(),
+        )
+
+        val small = KeyRecords(budget = 80)
+        repeat(10) { small.offer(line(it.toLong(), "TTS", "n-$it")) }
+        val kept = small.finish().lines()
+        assertTrue(kept.size in 1..2)
+        assertEquals(line(9L, "TTS", "n-9"), kept.last())
+    }
+
+    // ---- compose ----
+
+    private fun noise(from: Int, to: Int): List<String> = (from..to).map { line(100_000L + it, "GESTURE", "noise-$it") }
+
+    private fun older(count: Int): List<String> = (1..count).map { line(1_000L * it, "SERVICE", "old-event-${"%03d".format(it)}") }
+
+    @Test
+    fun composeWithoutEventsIsJustTheTailOfEverything() {
+        val all = joined(noise(1, 200))
+        assertEquals(DiagFormat.tail(all, 1_000), DiagFormat.compose("", all, 1_000))
+        assertEquals(DiagFormat.tail(all, 1_000), DiagFormat.compose("\n\n", all, 1_000))
+    }
+
+    @Test
+    fun composeKeepsThePlainTailWhenEveryEventIsAlreadyInIt() {
+        val events = listOf(line(500_000L, "TTS", "ready"), line(500_100L, "UNLOCK", "unlocked"))
+        val all = joined(noise(1, 20) + events[0] + noise(21, 25) + events[1])
+        val out = DiagFormat.compose(joined(events), all, 100_000)
+        assertEquals(DiagFormat.tail(all, 100_000), out)
+        assertFalse(out.contains("# lifecycle"))
+    }
+
+    @Test
+    fun composeKeepsThePlainTailWhenTheEventIsInsideTheFullWindowEvenIfOutsideItsNewest60Percent() {
+        // Dòng quan trọng nằm trong đoạn cuối ĐẦY ĐỦ thì phải trả đúng đoạn cuối đó: ghép "sự kiện cũ + 60% mới nhất" sẽ vừa lặp dòng, vừa mất 40% đoạn cuối.
+        val event = line(500_000L, "TTS", "ready")
+        val all = joined(noise(1, 300) + event + noise(301, 430))
+        val max = 8_000
+        val recentFull = DiagFormat.tail(all, max)
+        val newest60 = DiagFormat.tail(all, max * 60 / 100)
+        assertTrue("điều kiện của bài: dòng quan trọng nằm trong cửa sổ đầy đủ", recentFull.contains(event))
+        assertFalse("điều kiện của bài: dòng quan trọng nằm ngoài 60% mới nhất", newest60.contains(event))
+
+        val out = DiagFormat.compose(joined(listOf(event)), all, max)
+        assertEquals(recentFull, out)
+        assertFalse(out.contains("# lifecycle"))
+        assertEquals("không lặp dòng", 1, out.lines().count { it == event })
+    }
+
+    @Test
+    fun composePrependsOlderImportantLinesThatTheRecentPartNoLongerHolds() {
+        val old = older(5)
+        val noisy = noise(1, 400) // đẩy 5 dòng cũ ra khỏi đoạn cuối
+        val all = joined(old + noisy)
+        val max = 6_000
+        val out = DiagFormat.compose(joined(old), all, max)
+
+        assertTrue("không dài hơn giới hạn: ${out.length}", out.length <= max)
+        assertTrue(out.startsWith("# lifecycle"))
+        for (event in old) assertTrue("thiếu $event", out.contains(event))
+        assertTrue("đoạn mới nhất phải kết thúc bằng dòng cuối của nhật ký", out.endsWith(noisy.last() + "\n"))
+        val eventsHeader = out.indexOf("# lifecycle")
+        val recentHeader = out.indexOf("# recent")
+        assertTrue(recentHeader > eventsHeader)
+        assertTrue("dòng cũ nằm giữa hai tiêu đề", out.indexOf(old.first()) in eventsHeader until recentHeader)
+        assertTrue("dòng ồn nằm sau tiêu đề đoạn mới nhất", out.indexOf(noisy.last()) > recentHeader)
+        assertFalse("dòng ồn cũ không được lẫn vào phần sự kiện", out.substring(eventsHeader, recentHeader).contains("noise-"))
+    }
+
+    @Test
+    fun composeKeepsWholeStackTracesOfOlderErrors() {
+        val error = line(1L, "ERROR", "ngoại lệ", LogLevel.ERROR) + "\n    java.lang.RuntimeException: x\n        at a.B.c(B.kt:1)"
+        val all = joined(listOf(error) + noise(1, 400))
+        val out = DiagFormat.compose(error, all, 3_000)
+        assertTrue(out, out.contains(error))
+    }
+
+    @Test
+    fun composeKeepsTheNewestOlderEventsWhenTheyDoNotAllFit() {
+        val old = older(100)
+        val all = joined(old + noise(1, 400))
+        val out = DiagFormat.compose(joined(old), all, 2_000)
+        assertTrue(out.length <= 2_000)
+        assertTrue("giữ dòng cũ MỚI nhất", out.contains(old.last()))
+        assertFalse("bỏ dòng cũ nhất khi hết chỗ", out.contains(old.first()))
+        val kept = out.lines().filter { it.contains("SERVICE: old-event-") }
+        assertTrue(kept.size in 2 until old.size)
+        assertEquals(old.takeLast(kept.size), kept)
+    }
+
+    @Test
+    fun composeNeverShowsALineTwice() {
+        val old = older(30)
+        val recentImportant = line(900_000L, "TTS", "recent-important")
+        val all = joined(old + noise(1, 300) + recentImportant + noise(301, 305))
+        val out = DiagFormat.compose(joined(old + recentImportant), all, 5_000)
+        val lines = out.lines().filter { it.isNotEmpty() }
+        assertEquals("có dòng bị lặp", lines.size, lines.toSet().size)
+        assertEquals(1, lines.count { it.contains("recent-important") })
+    }
+
+    @Test
+    fun composeFallsBackToThePlainTailWhenThereIsNoRoomForTheEventsSection() {
+        val old = older(3)
+        val all = joined(old + noise(1, 100))
+        val out = DiagFormat.compose(joined(old), all, 100)
+        assertEquals(DiagFormat.tail(all, 100), out)
+        assertFalse(out.contains("# lifecycle"))
+    }
+
+    @Test
+    fun composeNeverExceedsTheLimitForAnyBudget() {
+        val old = older(40)
+        val all = joined(old + noise(1, 300))
+        val events = joined(old)
+        for (max in listOf(0, 1, 10, 50, 91, 92, 100, 150, 300, 777, 1_000, 2_500, 5_000, 18_000, 100_000)) {
+            val out = DiagFormat.compose(events, all, max)
+            assertTrue("max=$max dài ${out.length}", out.length <= max)
+        }
+        assertEquals("", DiagFormat.compose(events, all, 0))
+        assertEquals("", DiagFormat.compose(events, all, -10))
+    }
+
+    @Test
+    fun composeSurvivesAHugeLimitWithoutOverflowing() {
+        // Bản ghi khởi động chỉ còn trong danh sách quan trọng (đoạn gần đây không còn); giới hạn rất lớn không được làm phép nhân tràn số.
+        val onlyInEvents = line(1L, "BOOT", "locked boot started")
+        val all = joined(noise(1, 50))
+        val out = DiagFormat.compose(joined(listOf(onlyInEvents)), all, Int.MAX_VALUE)
+        assertTrue(out.startsWith("# lifecycle"))
+        assertTrue(out.contains(onlyInEvents))
+        for (row in noise(1, 50)) assertTrue("mất dòng cuối của nhật ký", out.contains(row))
+        assertTrue(out.endsWith(noise(50, 50).single() + "\n"))
     }
 }
