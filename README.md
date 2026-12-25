@@ -1365,6 +1365,7 @@ Script là JSON khai báo, không chứa mã thực thi. Xem mẫu trong `sample
 | `<queries>`: TTS_SERVICE, MAIN/LAUNCHER | | Liệt kê công cụ TTS, tra tên ứng dụng (không dùng `QUERY_ALL_PACKAGES`) |
 
 `ACCESS_NETWORK_STATE` do thư viện kéo theo bị gỡ bằng `tools:node="remove"`. Không xin micro hay bộ nhớ.
+APK còn khai báo `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`: quyền nội bộ mức `signature` do thư viện AndroidX thêm để receiver của chính ứng dụng không bị ứng dụng khác gọi; không hỏi người dùng.
 
 Khi đưa lên Google Play:
 - **Rủi ro lớn:** `READ_CALL_LOG` chỉ dành cho ứng dụng Điện thoại hoặc Trợ lý mặc định, hoặc một số ngoại lệ; [danh sách ngoại lệ](https://support.google.com/googleplay/android-developer/answer/10208820) (đọc 25/12/2026) không có trình đọc màn hình, nên khả năng cao bị từ chối. Cách tránh: bản Play bỏ quyền này (mất đọc số người gọi), bản ngoài Play giữ nguyên.
