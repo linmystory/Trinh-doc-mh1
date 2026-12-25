@@ -409,7 +409,10 @@ class ResourceTexts(private val context: Context) : TextProvider {
         S.RD_DIAG_CLEAR -> R.string.rd_diag_clear
         S.RD_DIAG_COPIED -> R.string.rd_diag_copied
         S.RD_DIAG_CLEARED -> R.string.rd_diag_cleared
-        S.RD_DIAG_LINES -> R.string.rd_diag_lines
+        S.LOG_SIZE -> R.string.log_size
+        S.LOG_ZIP_SAVE -> R.string.log_zip_save
+        S.LOG_ZIP_SAVED -> R.string.log_zip_saved
+        S.LOG_ZIP_FAILED -> R.string.log_zip_failed
         S.G_F2_DOUBLE_HOLD -> R.string.g_f2_double_hold
         S.G_F2_TRIPLE_HOLD -> R.string.g_f2_triple_hold
         S.G_F3_HOLD -> R.string.g_f3_hold

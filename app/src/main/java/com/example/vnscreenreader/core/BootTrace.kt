@@ -25,7 +25,7 @@ object BootTrace {
         try {
             val app = context.applicationContext ?: context
             Diag.enabled = SettingsRepository(app).diagnosticsEnabled
-            Diag.init(DeviceStorage.diagFile(app))
+            Diag.init(DeviceStorage.logDir(app))
             attached = true
         } catch (e: RuntimeException) {
             // Không có nhật ký thì thôi.

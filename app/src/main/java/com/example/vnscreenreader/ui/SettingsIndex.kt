@@ -208,6 +208,7 @@ internal val SETTINGS_INDEX: Map<String, List<IndexString>> = mapOf(
         IndexString(R.string.log_diag_head, true),
         IndexString(R.string.rd_diag_title, true),
         IndexString(R.string.rd_diag_desc, false),
+        IndexString(R.string.log_zip_save, true),
     ),
     "help" to listOf(
         IndexString(R.string.hp_title, true),

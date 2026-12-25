@@ -51,6 +51,14 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
+      # Quyền THẬT của APK sau khi gộp manifest của mọi thư viện (hiện ở phần chú thích của lượt chạy). Chỉ để xem, không làm đỏ lượt chạy.
+      - name: Quyền trong APK
+        continue-on-error: true
+        run: |
+          AAPT2=$(find "$ANDROID_HOME/build-tools" -name aapt2 -type f | sort -V | tail -n 1)
+          LIST=$("$AAPT2" dump permissions app/build/outputs/apk/debug/app-debug.apk | grep -i permission | sed 's/^ *//' | tr '\n' ';')
+          echo "::notice title=Quyền trong APK::$LIST"
+
       # 2) Test + lint: nếu lỗi thì bước này đỏ (để bạn biết cần sửa) nhưng APK ở trên vẫn có.
       - name: Unit test và lint
         run: ./gradlew :app:testDebugUnitTest :app:lintDebug --continue

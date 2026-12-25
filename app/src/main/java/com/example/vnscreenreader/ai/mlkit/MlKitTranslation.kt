@@ -2,6 +2,7 @@ package com.example.vnscreenreader.ai.mlkit
 
 import android.annotation.SuppressLint
 import com.example.vnscreenreader.core.Diag
+import com.example.vnscreenreader.core.LogLevel
 import com.example.vnscreenreader.core.EngineKind
 import com.example.vnscreenreader.core.EngineResult
 import com.example.vnscreenreader.core.LanguageDetector
@@ -155,7 +156,7 @@ class MlKitTranslationEngine(
 
     private fun markFailed(key: String, error: Throwable) {
         synchronized(lock) { states[key] = PairState.Failed(clock()) }
-        Diag.log("TRANSLATE") { "model failed pair=$key error=${error.javaClass.simpleName}" }
+        Diag.log("TRANSLATE", LogLevel.WARN) { "model failed pair=$key error=${error.javaClass.simpleName}" }
     }
 
     private fun runTranslate(key: String, translator: Translator, text: String): EngineResult {
@@ -167,7 +168,7 @@ class MlKitTranslationEngine(
         } catch (e: ExecutionException) {
             // Gói có thể vừa bị xóa trong màn hình cài đặt: bỏ trạng thái "sẵn sàng" để lần sau kiểm tra lại (tải lại nếu thiếu).
             synchronized(lock) { states.remove(key) }
-            Diag.log("TRANSLATE") { "translate failed pair=$key error=${e.cause?.javaClass?.simpleName}" }
+            Diag.log("TRANSLATE", LogLevel.WARN) { "translate failed pair=$key error=${e.cause?.javaClass?.simpleName}" }
             return EngineResult.Failed("task:" + (e.cause?.javaClass?.simpleName ?: "?"))
         } catch (e: InterruptedException) {
             Thread.currentThread().interrupt()
@@ -323,7 +324,7 @@ class MlKitTranslationModels : TranslationModels {
                 // Hết giờ, bị hủy, không có mạng/Wi-Fi...: ghi nhận gói lỗi rồi tải tiếp các gói còn lại.
                 failed += language
                 cause = cause ?: (e.cause ?: e)
-                Diag.log("TRANSLATE") { "model download failed lang=$language error=${(e.cause ?: e).javaClass.simpleName}" }
+                Diag.log("TRANSLATE", LogLevel.WARN) { "model download failed lang=$language error=${(e.cause ?: e).javaClass.simpleName}" }
             }
         }
         return if (failed.isEmpty()) Result.success(Unit) else Result.failure(TranslationModelException(failed, cause))

@@ -230,7 +230,7 @@
     <string name="vo_engine_head">Motor de texto a voz (TTS)</string>
     <string name="vo_system_default">Predeterminado del sistema</string>
     <string name="vo_engine_desc">Motor TTS, actualmente %1$s. Toca para cambiar</string>
-    <string name="vo_engine_note">El cambio de motor se aplica de inmediato al servicio en ejecución. La aplicación solo usa voces instaladas en el teléfono y nunca envía texto por la red. Instala una voz de tu idioma en el motor elegido.</string>
+    <string name="vo_engine_note">El cambio de motor se aplica de inmediato al servicio en ejecución. La voz la genera el motor elegido; que use o no la red depende de ese motor. Instala en él una voz para tu idioma.</string>
     <string name="vo_test">Probar la voz</string>
     <string name="vo_test_phrase">Hola, esta es la voz de lectura.</string>
     <string name="vo_lang_head">Idioma de la aplicación</string>
@@ -262,9 +262,9 @@
     <string name="hp_basic_1">Toca la pantalla con un dedo para oír ese elemento. Desliza a la derecha/izquierda para cambiar de elemento. Toca dos veces en cualquier lugar para pulsar el elemento que acabas de oír.</string>
     <string name="hp_basic_2">La mayoría de los gestos se pueden reasignar en «Gestos personalizados».</string>
     <string name="hp_perm_head">Permisos que usa la aplicación</string>
-    <string name="hp_perm_body">Solo Accesibilidad (la activas tú) y Vibración. La aplicación no pide permisos de red, contactos, ubicación, micrófono ni almacenamiento. Los scripts cargados desde un archivo usan el selector de archivos del sistema, así que no hace falta permiso de almacenamiento.</string>
+    <string name="hp_perm_body">Accesibilidad: la activas tú. Concedidos automáticamente: vibración; Internet (solo para la IA en la nube que actives y aceptes, y para descargar los paquetes de idiomas de traducción); el aviso de que el teléfono ha terminado de arrancar, para seguir leyendo en la pantalla de bloqueo. Solo se piden al usar la función: cámara; ubicación; estado del teléfono, registro de llamadas y contactos (para anunciar quién llama). Sin permisos de micrófono ni de almacenamiento: los archivos se guardan y abren con el selector del sistema.</string>
     <string name="hp_limits_head">Límites, sin rodeos</string>
-    <string name="hp_limit_ocr">El OCR usa el reconocedor de escritura latina de ML Kit: lee bien el texto latino, pero los acentos pueden fallar con texto pequeño o borroso, y otras escrituras (chino, árabe, cirílico) no se reconocen.</string>
+    <string name="hp_limit_ocr">El OCR usa los reconocedores de ML Kit en el dispositivo: escritura latina, o chino cuando el idioma de la aplicación es el chino. Los acentos pueden fallar con texto pequeño o borroso; el árabe, el cirílico y escrituras similares no se reconocen.</string>
     <string name="hp_limit_describe">«Describir la imagen» solo enumera los objetos reconocidos (unos 400 tipos, en inglés, traducidos cuando es posible) y no escribe frases completas.</string>
     <string name="hp_limit_secure">Android bloquea las capturas en pantallas seguras (contraseñas, banca).</string>
     <string name="hp_limit_edge">Android no permite que un servicio de accesibilidad capture deslizamientos desde el borde ni caracteres dibujados.</string>
@@ -374,13 +374,16 @@
     <string name="msg_swiped_next">Deslizado a la página siguiente</string>
     <string name="msg_swiped_prev">Deslizado a la página anterior</string>
     <string name="img_hint">Abra el menú del elemento para describir la imagen o leer su texto.</string>
-    <string name="rd_diag_title">Registro de diagnóstico automático</string>
-    <string name="rd_diag_desc">Registra gestos, desplazamiento y toques (sin texto de pantalla) para rastrear problemas. Se queda en el dispositivo; cópialo para enviarlo.</string>
-    <string name="rd_diag_copy">Copiar registro</string>
+    <string name="rd_diag_title">Grabar el registro de actividad</string>
+    <string name="rd_diag_desc">Registra pantallas, navegación, gestos y toques importantes, errores de red y cierres con la pila completa (sin texto de pantalla; contraseñas y códigos ocultos). Se queda en el teléfono, hasta 15 MB; lo más antiguo se borra solo.</string>
+    <string name="rd_diag_copy">Copiar la versión breve</string>
     <string name="rd_diag_clear">Borrar registro</string>
     <string name="rd_diag_copied">Registro copiado</string>
     <string name="rd_diag_cleared">Registro borrado</string>
-    <string name="rd_diag_lines">Líneas del registro: %1$d</string>
+    <string name="log_size">Tamaño del registro: %1$d KB, máximo 15 MB.</string>
+    <string name="log_zip_save">Guardar el registro en un zip</string>
+    <string name="log_zip_saved">Archivo zip guardado</string>
+    <string name="log_zip_failed">No se pudo guardar el archivo zip</string>
     <string name="g_f2_double_hold">Dos dedos: doble toque y mantener</string>
     <string name="g_f2_triple_hold">Dos dedos: triple toque y mantener</string>
     <string name="g_f3_hold">Tres dedos: tocar y mantener</string>
@@ -457,9 +460,9 @@
     <string name="gs_f3_profile_title">Perfil de deslizamiento con tres dedos</string>
     <string name="gs_swipe_profile_textunits">Leer por unidad y cambiar de página</string>
     <string name="sec_log">Registros y asistencia</string>
-    <string name="sec_log_sum">Registros de errores y diagnóstico para compartir con el soporte</string>
+    <string name="sec_log_sum">Registros de errores y actividad para compartir con el soporte</string>
     <string name="log_enable_title">Guardar registro de errores</string>
-    <string name="log_enable_desc">Guarda solo detalles técnicos del error en el almacenamiento privado de la aplicación, en ningún otro sitio. Conserva como máximo 3 informes de cierre y una lista breve de eventos, unos 70 KB en total. No se envía nada automáticamente.</string>
+    <string name="log_enable_desc">Guarda solo detalles técnicos de errores en el almacenamiento privado de la aplicación. Conserva como máximo 3 informes de cierre y una lista breve de eventos, unos 80 KB en total. No se envía nada automáticamente; solo sale del teléfono si lo compartes o lo guardas como zip.</string>
     <string name="log_summary">%1$d archivos de registro, %2$d KB en uso</string>
     <string name="log_empty">No se ha registrado ningún error.</string>
     <string name="log_view">Ver registro</string>
@@ -472,7 +475,7 @@
     <string name="log_clear_msg">Esta acción no se puede deshacer.</string>
     <string name="log_clear_confirm">Eliminar</string>
     <string name="log_cleared">Registros eliminados.</string>
-    <string name="log_privacy_note">El registro no contiene contenido de la pantalla, solo tipos de error, ubicaciones en el código y la versión de la aplicación. Revíselo antes de compartirlo.</string>
+    <string name="log_privacy_note">Los registros no guardan el contenido de la pantalla. Los mensajes de error del sistema se conservan tras ocultar lo sensible, pero la ocultación no lo detecta todo: revísalos antes de compartirlos.</string>
     <string name="msg_tts_voice_missing">No hay una voz instalada para el idioma %1$s, así que la lectura puede sonar mal. Instala los datos de voz en los ajustes de síntesis de voz.</string>
     <string name="vo_voice_missing_head">Faltan datos de voz</string>
     <string name="vo_voice_missing_body">El motor de voz no tiene una voz para el idioma de la aplicación, así que el texto puede leerse con una voz incorrecta. Instala los datos de voz para solucionarlo.</string>
@@ -536,7 +539,7 @@
     <string name="nt_black_title">Palabras que nunca se leen</string>
     <string name="nt_black_desc">Una palabra o frase por línea. Una notificación que contenga alguna nunca se lee. Ignora mayúsculas y acentos.</string>
     <string name="nt_white_title">Palabras que siempre se leen</string>
-    <string name="nt_white_desc">Una palabra o frase por línea. Una notificación que contenga alguna siempre se lee, incluso con la lectura desactivada o en una situación silenciosa, salvo con la pantalla apagada. La lista de nunca leer tiene prioridad.</string>
+    <string name="nt_white_desc">Una palabra o frase por línea. Una notificación que contenga alguna siempre se lee, incluso con la lectura desactivada o en una situación silenciosa, pero solo en los estados de pantalla elegidos en «Cuándo leer las notificaciones». La lista de nunca leer tiene prioridad.</string>
     <string name="sec_backup">Copia de seguridad y restauración</string>
     <string name="sec_backup_sum">Guardar o restaurar todos los ajustes en un archivo</string>
     <string name="bk_intro">Guarda sus ajustes, gestos, gestos por aplicación y menú del elemento personalizado en un archivo de texto donde usted elija. No incluye extensiones, el registro de errores ni el motor de voz.</string>
@@ -559,7 +562,7 @@
     <string name="msg_tts_fallback">El motor de voz elegido no está disponible. Se usa el motor predeterminado.</string>
     <string name="hp_keys_head">Teclado y teclas de volumen</string>
     <string name="hp_keys_nav">Mantenga Alt (o la tecla Windows/Buscar) y pulse: flecha derecha o izquierda = elemento siguiente o anterior; flecha abajo o arriba = desplazar adelante o atrás; Av Pág o Re Pág = página siguiente o anterior; Inicio o Fin = primer o último elemento; Intro o Espacio = activar; Mayús+Intro = pulsación larga; Mayús+derecha o Mayús+izquierda = mover por carácter, palabra o línea; Mayús+arriba = cambiar esa unidad; H o Mayús+H = encabezado siguiente o anterior; K o Mayús+K = enlace siguiente o anterior.</string>
-    <string name="hp_keys_global">También con Alt: Retroceso = atrás, Mayús+Retroceso = inicio, R = apps recientes, N = notificaciones, Q = ajustes rápidos, M = menú global, L = menú local, T = leer desde el principio, Mayús+T = leer desde el elemento actual, Z = repetir lo último dicho, F = buscar en la pantalla, S = hora y batería, O = leer la pantalla con OCR, D = describir el elemento enfocado, C = copiar su texto. Pulsar Ctrl solo detiene la voz.</string>
+    <string name="hp_keys_global">También con Alt: Retroceso = atrás, Mayús+Retroceso = inicio, R = apps recientes, N = notificaciones, Q = ajustes rápidos, M = menú global, L = menú del elemento, T = leer desde el principio, Mayús+T = leer desde el elemento actual, Z = repetir lo último dicho, F = buscar en la pantalla, S = hora y batería, O = leer la pantalla con OCR, D = describir el elemento enfocado, C = copiar su texto. Pulsar Ctrl solo detiene la voz.</string>
     <string name="ga_keys_pause">Pausar o reanudar teclado y teclas de volumen</string>
     <string name="ga_volume_app">Desactivar o activar la navegación con teclas de volumen en esta aplicación</string>
     <string name="msg_keys_paused">Teclado y teclas de volumen en pausa</string>
@@ -639,7 +642,7 @@
     <string name="hp_more_head">Llamadas, ubicación y borrar un campo</string>
     <string name="hp_more_body">Las llamadas entrantes se anuncian por número, o por nombre del contacto si también permite leer los contactos (un solo interruptor, en Herramientas y complementos, apartado Llamadas, desactivado por defecto; los permisos solo se piden al activarlo). Decir mi ubicación actual (Alt+G, o un gesto que usted asigne) lee la dirección y la precisión; actívela antes en Herramientas y complementos, apartado Ubicación. Borrar todo el texto del campo seleccionado es Alt+X, y Alt+Mayús+X restaura lo recién borrado si el campo sigue vacío. Los campos de contraseña nunca se borran ni se recuerdan.</string>
     <string name="hp_voice_head">Dos motores de voz</string>
-    <string name="hp_voice_body">En Voz, elija \"ambos motores\" para que un motor lea el idioma de la aplicación (por ejemplo, vietnamita) y el otro un segundo idioma (por ejemplo, inglés). El texto que mezcla ambos se divide por palabra o por frase y se lee por turnos, sin solaparse. El gesto \"cambiar modo de voz\" alterna rápidamente entre uno y dos motores. La detección del idioma es una estimación: los nombres propios y las palabras muy cortas pueden leerse con la voz equivocada.</string>
+    <string name="hp_voice_body">En «Herramientas TTS y sonidos de aviso», abre «Voz (TTS)» y elige «Dos motores, uno por idioma» para que un motor lea el idioma de la aplicación (por ejemplo, vietnamita) y el otro un segundo idioma (por ejemplo, inglés). El texto que mezcla ambos se divide por palabra o por frase y se lee por turnos, sin solaparse. El gesto «Cambiar el modo de los motores de voz» alterna rápidamente entre uno y dos motores. La detección del idioma es una estimación: los nombres propios y las palabras muy cortas pueden leerse con la voz equivocada.</string>
     <string name="rd_diag_copy_failed">No se pudo copiar el registro</string>
     <string name="hp_swipes_head">Gestos del sistema con dos o tres dedos</string>
     <string name="hp_swipes_body">Los deslizamientos con dos dedos hacia arriba, abajo, izquierda y derecha se pasan a Android como deslizamientos normales, igual que en otros lectores de pantalla: desplazan el contenido o cambian de página por sí solos. Con la navegación por gestos activada: desliza hacia arriba desde el borde inferior con dos dedos para ir a Inicio (desliza y mantén para las aplicaciones recientes), desliza desde el borde izquierdo o derecho con dos dedos para volver atrás y desliza hacia abajo desde el borde superior con dos dedos para abrir las notificaciones. Un deslizamiento hacia arriba con tres dedos desde el borde inferior pertenece al botón de accesibilidad de Android, así que el gesto de lectura con tres dedos solo funciona si empieza más arriba. Estos gestos no se pueden reasignar.</string>
@@ -655,7 +658,7 @@
     <string name="msg_rate_set">Velocidad de lectura %1$d por ciento</string>
     <string name="gs_swipe_profile_controls">Cambiar el control de lectura y la página (predeterminado)</string>
     <string name="hp_std_head">Gestos por defecto</string>
-    <string name="hp_std_body">Deslizar hacia arriba y luego a la izquierda: Inicio. Deslizar hacia abajo y luego a la izquierda: Atrás. Deslizar a la izquierda y luego hacia arriba: Aplicaciones recientes. Deslizar a la derecha y luego hacia abajo: Notificaciones. Deslizar hacia abajo y luego a la derecha: menú general. Deslizar hacia arriba y luego a la derecha: menú del elemento. Deslizar a la izquierda y luego hacia abajo: buscar texto en pantalla. Tocar con dos dedos: detener la lectura. Tocar dos veces con dos dedos: reproducir o pausar música o vídeo. Tocar tres veces con dos dedos: leer desde el elemento seleccionado. Tocar con tres dedos: menú general. Tocar dos veces con tres dedos: copiar el texto del elemento seleccionado. Tocar tres veces con tres dedos: pegar en el campo de texto. Tres dedos, doble toque y mantener: cortar el texto del campo de texto. Deslizar hacia abajo o hacia arriba con tres dedos: cambiar el control de lectura. Todos los gestos se pueden reasignar en Gestos personalizados, donde también puede restaurar los valores predeterminados.</string>
+    <string name="hp_std_body">Deslizar hacia arriba y luego a la izquierda: Inicio. Deslizar hacia abajo y luego a la izquierda: Atrás. Deslizar a la izquierda y luego hacia arriba: Aplicaciones recientes. Deslizar a la derecha y luego hacia abajo: Notificaciones. Deslizar hacia abajo y luego a la derecha: menú general. Deslizar hacia arriba y luego a la derecha: menú del elemento. Deslizar a la izquierda y luego hacia abajo: buscar texto en pantalla. Tocar con dos dedos: detener la lectura. Tocar dos veces con dos dedos: reproducir o pausar música o vídeo. Tocar tres veces con dos dedos: leer desde el elemento seleccionado. Tocar con tres dedos: menú general. Tocar dos veces con tres dedos: copiar el texto del elemento seleccionado. Tocar tres veces con tres dedos: pegar en el campo de texto. Tres dedos, doble toque y mantener: cortar el texto del campo de texto. Deslizar hacia abajo o hacia arriba con tres dedos: cambiar el control de lectura. Tocar dos veces y mantener: pulsación larga en el elemento seleccionado. Deslizar con tres dedos a la izquierda: página siguiente; a la derecha: página anterior. Tocar con cuatro dedos: cambiar el modo de vibración y sonido. Tocar dos veces con cuatro dedos: anunciar hora y batería. Todos los gestos se pueden reasignar en Gestos personalizados, donde también puede restaurar los valores predeterminados.</string>
     <string name="hub_audio">Herramientas TTS y sonidos de aviso</string>
     <string name="hub_audio_sum">Voz de lectura, sonidos, vibración</string>
     <string name="hub_content_sum">Elementos, enfoque, notificaciones</string>
@@ -679,7 +682,7 @@
     <string name="sec_hw_keys">Teclas físicas y botón de los auriculares</string>
     <string name="sec_hw_keys_sum">Atajos del teclado físico, teclas de volumen, botón de los auriculares</string>
     <string name="log_errors_head">Registro de errores</string>
-    <string name="log_diag_head">Registro de diagnóstico</string>
+    <string name="log_diag_head">Registro de actividad</string>
     <string name="ui_back_to_menu">‹ Volver a %1$s</string>
     <string name="menu_group_reading">Lectura</string>
     <string name="menu_group_browse">Navegación rápida</string>
@@ -834,7 +837,7 @@
     <string name="cloud_err_server">El proveedor tiene un problema. Inténtalo más tarde</string>
     <string name="cloud_err_blocked">El proveedor se negó a describir esta foto</string>
     <string name="cloud_err_empty">El proveedor no devolvió ninguna descripción utilizable</string>
-    <string name="cs_intro">Opcional. Usa tu propia clave API. No se envía nada hasta que pulses un botón de IA en la nube y, por defecto, confirmas cada vez. Solo se puede acceder a los servidores de los tres proveedores de abajo.</string>
+    <string name="cs_intro">Opcional. Usa tu propia clave API. El texto o las imágenes solo se envían cuando pulsas un botón de IA en la nube (por defecto confirmas cada vez), o si activas aparte la traducción en la nube (entonces el texto a traducir se envía automáticamente). La aplicación solo puede acceder a los servidores de los tres proveedores de abajo y a dl.google.com para descargar los paquetes de idiomas.</string>
     <string name="cs_enable">Activar la IA en la nube</string>
     <string name="cs_provider">Proveedor</string>
     <string name="cs_model">Nombre del modelo</string>

@@ -230,7 +230,7 @@
     <string name="vo_engine_head">Text-to-speech (TTS) engine</string>
     <string name="vo_system_default">System default</string>
     <string name="vo_engine_desc">TTS engine, currently %1$s. Tap to change</string>
-    <string name="vo_engine_note">Changing the engine takes effect immediately for the running service. The app only uses voices installed on the phone and never sends text over the network. Install a voice for your language in the chosen engine.</string>
+    <string name="vo_engine_note">Changing the engine takes effect immediately for the running service. The chosen engine produces the speech; whether it uses the network depends on that engine. Install a voice for your language in it.</string>
     <string name="vo_test">Test the voice</string>
     <string name="vo_test_phrase">Hello, this is the reading voice.</string>
     <string name="vo_lang_head">App language</string>
@@ -262,9 +262,9 @@
     <string name="hp_basic_1">Touch the screen with one finger to hear that element. Swipe right/left to move between elements. Double-tap anywhere to tap the element you just heard.</string>
     <string name="hp_basic_2">Most gestures can be reassigned in \"Custom gestures\".</string>
     <string name="hp_perm_head">Permissions the app uses</string>
-    <string name="hp_perm_body">Only Accessibility (which you turn on yourself) and Vibration. The app asks for no network, contacts, location, microphone or storage permission. Scripts loaded from a file use the system file picker, so no storage permission is needed.</string>
+    <string name="hp_perm_body">Accessibility: you turn it on yourself. Granted automatically: Vibration; Internet (only for cloud AI that you enable and agree to, and to download translation language packs); a notice that the phone has finished starting, so reading resumes on the lock screen. Asked only when you use the matching feature: Camera; location; phone state, call log and contacts (to announce callers). No microphone or storage permission: files are saved and opened with the system file picker.</string>
     <string name="hp_limits_head">Honest limits</string>
-    <string name="hp_limit_ocr">OCR uses ML Kit\'s Latin-script recognizer: it reads Latin text well, but accents may be wrong with small or blurry text, and other scripts (Chinese, Arabic, Cyrillic) are not recognized.</string>
+    <string name="hp_limit_ocr">OCR uses ML Kit\'s on-device recognizers: Latin script, or Chinese when the app language is Chinese. Accents may be wrong with small or blurry text. Arabic, Cyrillic and similar scripts are not recognized.</string>
     <string name="hp_limit_describe">\"Describe image\" only lists recognized objects (about 400 kinds, in English, translated where possible) and does not write full sentences.</string>
     <string name="hp_limit_secure">Android blocks screenshots on secure screens (passwords, banking).</string>
     <string name="hp_limit_edge">Android doesn\'t let an accessibility service capture edge swipes or drawn characters.</string>
@@ -374,13 +374,16 @@
     <string name="msg_swiped_next">Swiped to the next page</string>
     <string name="msg_swiped_prev">Swiped to the previous page</string>
     <string name="img_hint">Open the element menu to describe the image or read its text.</string>
-    <string name="rd_diag_title">Automatic diagnostic log</string>
-    <string name="rd_diag_desc">Records gestures, scrolling and tap attempts (no on-screen text) so problems can be traced. Stays on this device; copy it to send.</string>
-    <string name="rd_diag_copy">Copy log</string>
+    <string name="rd_diag_title">Record the activity log</string>
+    <string name="rd_diag_desc">Records screens, navigation, gestures and important taps, network errors and crashes with full stack traces (no on-screen text; passwords and codes are masked). Stays on this phone, up to 15 MB; the oldest part is removed automatically.</string>
+    <string name="rd_diag_copy">Copy the short version</string>
     <string name="rd_diag_clear">Clear log</string>
     <string name="rd_diag_copied">Log copied</string>
     <string name="rd_diag_cleared">Log cleared</string>
-    <string name="rd_diag_lines">Log lines: %1$d</string>
+    <string name="log_size">Log size: %1$d KB, at most 15 MB.</string>
+    <string name="log_zip_save">Save the log as a zip file</string>
+    <string name="log_zip_saved">Zip file saved</string>
+    <string name="log_zip_failed">Could not save the zip file</string>
     <string name="g_f2_double_hold">Two-finger double tap and hold</string>
     <string name="g_f2_triple_hold">Two-finger triple tap and hold</string>
     <string name="g_f3_hold">Three-finger tap and hold</string>
@@ -457,9 +460,9 @@
     <string name="gs_f3_profile_title">Three-finger swipe profile</string>
     <string name="gs_swipe_profile_textunits">Read by unit and turn pages</string>
     <string name="sec_log">Logs and support</string>
-    <string name="sec_log_sum">Error and diagnostic logs to share for support</string>
+    <string name="sec_log_sum">Error and activity logs to share for support</string>
     <string name="log_enable_title">Record error log</string>
-    <string name="log_enable_desc">Saves only technical error details inside the app\'s private storage, never anywhere else. Keeps at most 3 crash reports and one short event list, about 70 KB in total. Nothing is sent by itself.</string>
+    <string name="log_enable_desc">Saves only technical error details inside the app\'s private storage. Keeps at most 3 crash reports and one short event list, about 80 KB in total. Nothing is sent by itself; it leaves the phone only if you share it or save it as a zip.</string>
     <string name="log_summary">%1$d log files, %2$d KB used</string>
     <string name="log_empty">No errors recorded.</string>
     <string name="log_view">View log</string>
@@ -472,7 +475,7 @@
     <string name="log_clear_msg">This cannot be undone.</string>
     <string name="log_clear_confirm">Delete</string>
     <string name="log_cleared">All logs deleted.</string>
-    <string name="log_privacy_note">The log holds no screen content, only error types, code locations and app version. Check it before sharing.</string>
+    <string name="log_privacy_note">The logs do not record screen content. System error messages are kept with sensitive parts masked, but masking cannot catch everything, so check before sharing.</string>
     <string name="msg_tts_voice_missing">No voice for %1$s is installed, so speech may sound wrong. Install voice data in the text-to-speech settings.</string>
     <string name="vo_voice_missing_head">Voice data missing</string>
     <string name="vo_voice_missing_body">The speech engine has no voice for the app language, so text may be read with the wrong voice. Install the voice data to fix this.</string>
@@ -536,7 +539,7 @@
     <string name="nt_black_title">Never read these words</string>
     <string name="nt_black_desc">One word or phrase per line. A notification containing any of them is never read. Ignores case and accents.</string>
     <string name="nt_white_title">Always read these words</string>
-    <string name="nt_white_desc">One word or phrase per line. A notification containing any of them is always read, even when notification reading is off or a quiet situation applies, but never while the screen is off. The never-read list wins.</string>
+    <string name="nt_white_desc">One word or phrase per line. A notification containing any of them is always read, even when notification reading is off or a quiet situation applies, but only in the screen states chosen under “When to read notifications”. The never-read list wins.</string>
     <string name="sec_backup">Backup and restore</string>
     <string name="sec_backup_sum">Save or restore all settings in a file</string>
     <string name="bk_intro">Saves your settings, gestures, per-app gestures and custom element menu in a text file stored wherever you choose. It does not include extensions, the error log or the speech engine choice.</string>
@@ -559,7 +562,7 @@
     <string name="msg_tts_fallback">The chosen speech engine is unavailable. Using the default engine.</string>
     <string name="hp_keys_head">Keyboard and volume keys</string>
     <string name="hp_keys_nav">Hold Alt (or the Windows/Search key) and press: Right or Left arrow = next or previous element; Down or Up arrow = scroll forward or back; Page Down or Page Up = next or previous page; Home or End = first or last element; Enter or Space = activate; Shift+Enter = long press; Shift+Right or Shift+Left = move by character, word or line; Shift+Up = change that unit; H or Shift+H = next or previous heading; K or Shift+K = next or previous link.</string>
-    <string name="hp_keys_global">Also with Alt: Backspace = back, Shift+Backspace = Home, R = recent apps, N = notifications, Q = quick settings, M = global menu, L = local menu, T = read from the top, Shift+T = read from the current element, Z = repeat last speech, F = search the screen, S = time and battery, O = read the screen by OCR, D = describe the focused element, C = copy its text. Pressing Ctrl alone stops speech.</string>
+    <string name="hp_keys_global">Also with Alt: Backspace = back, Shift+Backspace = Home, R = recent apps, N = notifications, Q = quick settings, M = global menu, L = element menu, T = read from the top, Shift+T = read from the current element, Z = repeat last speech, F = search the screen, S = time and battery, O = read the screen by OCR, D = describe the focused element, C = copy its text. Pressing Ctrl alone stops speech.</string>
     <string name="ga_keys_pause">Pause or resume keyboard and volume keys</string>
     <string name="ga_volume_app">Turn volume-key navigation off or on for this app</string>
     <string name="msg_keys_paused">Keyboard and volume keys paused</string>
@@ -639,7 +642,7 @@
     <string name="hp_more_head">Calls, location and clearing a field</string>
     <string name="hp_more_body">Incoming calls can be announced by number, or by contact name if you also allow reading contacts (one switch, in Tools and plugins, under Calls, off by default; permissions are asked only when you turn it on). Say my current location (Alt+G, or a gesture you assign) reads the address and how accurate it is; turn it on first in Tools and plugins, under Location. Clear all text in the selected field is Alt+X, and Alt+Shift+X restores what was just cleared if the field is still empty. Password fields are never cleared or remembered.</string>
     <string name="hp_voice_head">Two voice engines</string>
-    <string name="hp_voice_body">In Voice, choose \"both engines\" so one engine reads the app language (for example Vietnamese) and the other reads a second language (for example English). Text that mixes the two is split by word or by sentence and read in turn, never overlapping. The \"switch voice mode\" gesture toggles quickly between one and two engines. Language detection is a best guess: proper names and very short words may be read with the wrong voice.</string>
+    <string name="hp_voice_body">In “TTS tools and alert sounds”, open “Voice (TTS)” and choose “Two engines, one per language” so one engine reads the app language (for example Vietnamese) and the other reads a second language (for example English). Text that mixes the two is split by word or by sentence and read in turn, never overlapping. The “Switch speech engine mode” gesture toggles quickly between one and two engines. Language detection is a best guess: proper names and very short words may be read with the wrong voice.</string>
     <string name="rd_diag_copy_failed">Could not copy the log</string>
     <string name="hp_swipes_head">System gestures with two or three fingers</string>
     <string name="hp_swipes_body">Two-finger swipes up, down, left and right are passed to Android as ordinary swipes, like in other screen readers: they scroll the content or turn pages on their own. With gesture navigation turned on: swipe up from the bottom edge with two fingers to go Home (swipe up and hold for recent apps), swipe in from the left or right edge with two fingers to go Back, and swipe down from the top edge with two fingers to open notifications. A three-finger swipe up from the bottom edge belongs to Android\'s accessibility button, so the three-finger reading gesture works only when it starts higher up. These gestures cannot be reassigned.</string>
@@ -655,7 +658,7 @@
     <string name="msg_rate_set">Speech rate %1$d percent</string>
     <string name="gs_swipe_profile_controls">Change reading control and turn pages (default)</string>
     <string name="hp_std_head">Default gestures</string>
-    <string name="hp_std_body">Swipe up then left: Home. Swipe down then left: Back. Swipe left then up: Recent apps. Swipe right then down: Notifications. Swipe down then right: General menu. Swipe up then right: Element menu. Swipe left then down: Find text on screen. Two-finger tap: stop speaking. Two-finger double-tap: play or pause music or video. Two-finger triple-tap: read from the selected element. Three-finger tap: General menu. Three-finger double-tap: copy the text of the selected element. Three-finger triple-tap: paste into the text field. Three-finger double tap and hold: cut the text in the text field. Three-finger swipe down or up: change the reading control. Every gesture can be reassigned in Custom gestures, where you can also restore the defaults.</string>
+    <string name="hp_std_body">Swipe up then left: Home. Swipe down then left: Back. Swipe left then up: Recent apps. Swipe right then down: Notifications. Swipe down then right: General menu. Swipe up then right: Element menu. Swipe left then down: Find text on screen. Two-finger tap: stop speaking. Two-finger double-tap: play or pause music or video. Two-finger triple-tap: read from the selected element. Three-finger tap: General menu. Three-finger double-tap: copy the text of the selected element. Three-finger triple-tap: paste into the text field. Three-finger double tap and hold: cut the text in the text field. Three-finger swipe down or up: change the reading control. Double-tap and hold: long press the selected element. Three-finger swipe left: next page; right: previous page. Four-finger tap: change vibration and sound mode. Four-finger double-tap: speak time and battery. Every gesture can be reassigned in Custom gestures, where you can also restore the defaults.</string>
     <string name="hub_audio">TTS tools and alert sounds</string>
     <string name="hub_audio_sum">Reading voice, sounds, vibration</string>
     <string name="hub_content_sum">Elements, focus, notifications</string>
@@ -679,7 +682,7 @@
     <string name="sec_hw_keys">Hardware keys and headset button</string>
     <string name="sec_hw_keys_sum">External keyboard shortcuts, volume keys, headset button</string>
     <string name="log_errors_head">Error log</string>
-    <string name="log_diag_head">Diagnostic log</string>
+    <string name="log_diag_head">Activity log</string>
     <string name="ui_back_to_menu">‹ Back to %1$s</string>
     <string name="menu_group_reading">Reading</string>
     <string name="menu_group_browse">Quick browsing</string>
@@ -834,7 +837,7 @@
     <string name="cloud_err_server">The provider has a problem. Try again later</string>
     <string name="cloud_err_blocked">The provider declined to describe this photo</string>
     <string name="cloud_err_empty">The provider returned no usable description</string>
-    <string name="cs_intro">Optional. Uses your own API key. Nothing is sent unless you press a cloud button, and by default you confirm every time. Only the servers of the three providers below can be reached.</string>
+    <string name="cs_intro">Optional. Uses your own API key. Text or images are sent only when you press a cloud button (by default you confirm every time), or if you separately turn on cloud translation (then the text to translate is sent automatically). The app can reach only the servers of the three providers below, plus dl.google.com to download translation language packs.</string>
     <string name="cs_enable">Turn on cloud AI</string>
     <string name="cs_provider">Provider</string>
     <string name="cs_model">Model name</string>

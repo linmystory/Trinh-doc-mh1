@@ -42,6 +42,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.example.vnscreenreader.R
+import com.example.vnscreenreader.core.Diag
+
+/** Lượt chạm quan trọng (bật/tắt, bấm nút, đổi giá trị) vào nhật ký hoạt động: chỉ nhãn do ứng dụng đặt, không có dữ liệu người dùng nhập. */
+private fun logTap(message: () -> String) = Diag.log("TAP", msg = message)
 
 /** Khung chuẩn của mọi màn hình cài đặt: tiêu đề (đánh dấu heading cho trình đọc màn hình) + nội dung cuộn được. */
 @Composable
@@ -94,7 +98,10 @@ fun SettingSwitch(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 80.dp)
-            .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
+            .toggleable(value = checked, role = Role.Switch) { on ->
+                logTap { "công tắc \"$title\": ${if (on) "bật" else "tắt"}" }
+                onCheckedChange(on)
+            }
             .semantics {
                 contentDescription = if (description.isNullOrBlank()) title else "$title. $description"
                 stateDescription = if (checked) onText else offText
@@ -110,10 +117,14 @@ fun SettingSwitch(
     }
 }
 
+/** [logLabel] là nhãn ghi vào nhật ký hoạt động: truyền nhãn chung khi chữ trên nút chứa dữ liệu của người dùng (tên ứng dụng). */
 @Composable
-fun PrimaryButton(text: String, onClick: () -> Unit) {
+fun PrimaryButton(text: String, logLabel: String = text, onClick: () -> Unit) {
     Button(
-        onClick = onClick,
+        onClick = {
+            logTap { "nút \"$logLabel\"" }
+            onClick()
+        },
         modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
         colors = ButtonDefaults.buttonColors(containerColor = HighContrastYellow, contentColor = Color.Black),
     ) {
@@ -140,7 +151,10 @@ fun LabeledSlider(
         Slider(
             value = value,
             onValueChange = onValueChange,
-            onValueChangeFinished = onValueChangeFinished,
+            onValueChangeFinished = {
+                logTap { "thanh trượt \"$title\": $display" }
+                onValueChangeFinished()
+            },
             valueRange = valueRange,
             steps = steps,
             modifier = Modifier
@@ -200,6 +214,7 @@ fun SettingPicker(
                                 .heightIn(min = 56.dp)
                                 .selectable(selected = index == selectedIndex, role = Role.RadioButton) {
                                     open = false
+                                    logTap { "chọn \"$title\": mục ${index + 1}" }
                                     onSelect(index)
                                 },
                             verticalAlignment = Alignment.CenterVertically,
@@ -237,7 +252,10 @@ fun SettingChoice(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 64.dp)
-                    .selectable(selected = index == selectedIndex, role = Role.RadioButton) { onSelect(index) },
+                    .selectable(selected = index == selectedIndex, role = Role.RadioButton) {
+                        logTap { "chọn \"$title\": mục ${index + 1}" }
+                        onSelect(index)
+                    },
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {

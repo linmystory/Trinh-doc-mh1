@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Đọc Màn Hình Việt Pro</string>
     <string name="service_label">Đọc Màn Hình Việt Pro</string>
-    <string name="service_description">Đọc to nội dung màn hình bằng tiếng Việt với cử chỉ tùy biến, xử lý sự kiện nền độ trễ thấp và hệ thống tiện ích (plugin) dạng script.</string>
+    <string name="service_description">Đọc to nội dung màn hình với cử chỉ tùy biến, xử lý sự kiện nền độ trễ thấp và hệ thống tiện ích (plugin) dạng script.</string>
     <string name="service_toggle_hint">Chạm vào công tắc để mở Cài đặt Hỗ trợ tiếp cận, chọn \"%1$s\" rồi bật hoặc tắt dịch vụ.</string>
     <string name="accessibility_settings_unavailable">Không mở được Cài đặt Hỗ trợ tiếp cận trên thiết bị này. Hãy mở thủ công: Cài đặt → Hỗ trợ tiếp cận.</string>
     <string name="search_title">Tìm chữ trên màn hình</string>
@@ -230,7 +230,7 @@
     <string name="vo_engine_head">Công cụ giọng nói (TTS)</string>
     <string name="vo_system_default">Mặc định của hệ thống</string>
     <string name="vo_engine_desc">Công cụ giọng nói, hiện là %1$s. Chạm để đổi</string>
-    <string name="vo_engine_note">Đổi công cụ có hiệu lực ngay cho dịch vụ đang chạy. Ứng dụng chỉ dùng giọng cài trên máy, không gửi văn bản ra mạng. Cần cài giọng của ngôn ngữ bạn dùng trong công cụ đã chọn.</string>
+    <string name="vo_engine_note">Đổi công cụ có hiệu lực ngay cho dịch vụ đang chạy. Giọng đọc do công cụ TTS bạn chọn tạo ra; công cụ đó có dùng mạng hay không là tùy ở chính nó. Hãy cài giọng của ngôn ngữ bạn dùng trong công cụ đó.</string>
     <string name="vo_test">Đọc thử giọng nói</string>
     <string name="vo_test_phrase">Xin chào, đây là giọng đọc tiếng Việt.</string>
     <string name="vo_lang_head">Ngôn ngữ ứng dụng</string>
@@ -262,9 +262,9 @@
     <string name="hp_basic_1">Chạm một ngón lên màn hình để nghe phần tử đó. Vuốt phải/trái để chuyển phần tử. Chạm hai lần ở bất kỳ đâu để nhấn phần tử vừa nghe.</string>
     <string name="hp_basic_2">Hầu hết cử chỉ có thể đổi chức năng trong mục \"Cử chỉ tùy chỉnh\".</string>
     <string name="hp_perm_head">Quyền ứng dụng sử dụng</string>
-    <string name="hp_perm_body">Chỉ có Hỗ trợ tiếp cận (bạn tự bật) và Rung. Ứng dụng không xin quyền mạng, danh bạ, vị trí, micro hay bộ nhớ. Script nạp từ tệp dùng hộp chọn tệp của hệ thống nên không cần quyền bộ nhớ.</string>
+    <string name="hp_perm_body">Hỗ trợ tiếp cận: bạn tự bật. Được cấp tự động: Rung; mạng Internet (chỉ cho AI đám mây khi bạn bật và đồng ý, và để tải gói ngôn ngữ dịch); nhận tin khi máy khởi động xong để đọc lại ngay ở màn hình khóa. Chỉ hỏi khi bạn dùng tính năng tương ứng: Camera; vị trí; trạng thái điện thoại, nhật ký cuộc gọi và danh bạ (để đọc tên người gọi). Không xin quyền micro hay bộ nhớ: tệp được lưu và mở bằng hộp chọn tệp của hệ thống.</string>
     <string name="hp_limits_head">Giới hạn nói thẳng</string>
-    <string name="hp_limit_ocr">OCR dùng bộ nhận dạng chữ Latin của ML Kit: đọc được chữ Việt ở mức cơ bản, dấu thanh có thể sai với chữ nhỏ hoặc mờ; chữ Hán, Ả Rập, Kirin chưa được nhận dạng.</string>
+    <string name="hp_limit_ocr">OCR dùng bộ nhận dạng chữ ML Kit chạy trên máy: chữ Latin (đọc được chữ Việt ở mức cơ bản), hoặc chữ Trung khi ngôn ngữ ứng dụng là tiếng Trung. Dấu thanh có thể sai với chữ nhỏ hoặc mờ; chữ Ả Rập, Kirin và tương tự chưa được nhận dạng.</string>
     <string name="hp_limit_describe">\"Mô tả hình ảnh\" chỉ liệt kê vật thể nhận ra (khoảng 400 loại), không viết thành câu văn.</string>
     <string name="hp_limit_secure">Android chặn chụp màn hình ở màn hình bảo mật (mật khẩu, ngân hàng).</string>
     <string name="hp_limit_edge">Android không cho dịch vụ hỗ trợ tiếp cận bắt cử chỉ vuốt từ cạnh màn hình hay vẽ ký tự.</string>
@@ -374,13 +374,16 @@
     <string name="msg_swiped_next">Đã vuốt sang trang kế</string>
     <string name="msg_swiped_prev">Đã vuốt về trang trước</string>
     <string name="img_hint">Mở trình đơn phần tử để mô tả ảnh hoặc đọc chữ trong ảnh.</string>
-    <string name="rd_diag_title">Nhật ký chẩn đoán tự động</string>
-    <string name="rd_diag_desc">Tự ghi cử chỉ, cuộn và các lần nhấn (không ghi chữ trên màn hình) để truy lỗi. Chỉ lưu trên máy; bạn tự sao chép để gửi.</string>
-    <string name="rd_diag_copy">Sao chép nhật ký</string>
+    <string name="rd_diag_title">Ghi nhật ký hoạt động</string>
+    <string name="rd_diag_desc">Tự ghi vòng đời màn hình, điều hướng, cử chỉ và các lượt chạm quan trọng, lỗi mạng và lỗi sập kèm toàn bộ ngăn xếp (không ghi chữ trên màn hình; mật khẩu và mã xác thực được che). Chỉ lưu trên máy, tối đa 15 MB; phần cũ nhất tự bị xóa.</string>
+    <string name="rd_diag_copy">Sao chép bản rút gọn</string>
     <string name="rd_diag_clear">Xóa nhật ký</string>
     <string name="rd_diag_copied">Đã sao chép nhật ký</string>
     <string name="rd_diag_cleared">Đã xóa nhật ký</string>
-    <string name="rd_diag_lines">Số dòng nhật ký: %1$d</string>
+    <string name="log_size">Dung lượng nhật ký: %1$d KB, tối đa 15 MB.</string>
+    <string name="log_zip_save">Lưu nhật ký thành tệp zip</string>
+    <string name="log_zip_saved">Đã lưu tệp zip</string>
+    <string name="log_zip_failed">Không lưu được tệp zip</string>
     <string name="g_f2_double_hold">Hai ngón chạm hai lần và giữ</string>
     <string name="g_f2_triple_hold">Hai ngón chạm ba lần và giữ</string>
     <string name="g_f3_hold">Ba ngón chạm và giữ</string>
@@ -457,9 +460,9 @@
     <string name="gs_f3_profile_title">Bộ cử chỉ vuốt ba ngón</string>
     <string name="gs_swipe_profile_textunits">Đọc theo đơn vị và chuyển trang</string>
     <string name="sec_log">Nhật ký và hỗ trợ</string>
-    <string name="sec_log_sum">Nhật ký lỗi và chẩn đoán để nhờ hỗ trợ</string>
+    <string name="sec_log_sum">Nhật ký lỗi và hoạt động để nhờ hỗ trợ</string>
     <string name="log_enable_title">Ghi nhật ký lỗi</string>
-    <string name="log_enable_desc">Chỉ lưu thông tin kỹ thuật của lỗi trong bộ nhớ riêng của ứng dụng, không lưu ở nơi nào khác. Giữ tối đa 3 báo cáo sập và một danh sách sự kiện ngắn, tổng cộng khoảng 70 KB. Không tự gửi đi đâu.</string>
+    <string name="log_enable_desc">Chỉ lưu thông tin kỹ thuật của lỗi trong bộ nhớ riêng của ứng dụng. Giữ tối đa 3 báo cáo sập và một danh sách sự kiện ngắn, tổng cộng khoảng 80 KB. Không tự gửi đi đâu; chỉ ra khỏi máy khi bạn chia sẻ hoặc lưu thành tệp zip.</string>
     <string name="log_summary">%1$d tệp nhật ký, đang dùng %2$d KB</string>
     <string name="log_empty">Chưa ghi nhận lỗi nào.</string>
     <string name="log_view">Xem nhật ký</string>
@@ -472,7 +475,7 @@
     <string name="log_clear_msg">Không thể khôi phục sau khi xóa.</string>
     <string name="log_clear_confirm">Xóa</string>
     <string name="log_cleared">Đã xóa toàn bộ nhật ký.</string>
-    <string name="log_privacy_note">Nhật ký không chứa nội dung màn hình, chỉ có loại lỗi, vị trí trong mã và phiên bản ứng dụng. Hãy xem lại trước khi chia sẻ.</string>
+    <string name="log_privacy_note">Nhật ký không ghi nội dung màn hình. Thông báo lỗi của hệ thống được giữ lại sau khi che phần nhạy cảm, nhưng việc che không bắt được mọi trường hợp: hãy xem lại trước khi chia sẻ.</string>
     <string name="msg_tts_voice_missing">Chưa cài giọng đọc cho ngôn ngữ %1$s nên giọng đọc có thể sai. Hãy cài dữ liệu giọng trong cài đặt chuyển văn bản thành giọng nói.</string>
     <string name="vo_voice_missing_head">Thiếu dữ liệu giọng đọc</string>
     <string name="vo_voice_missing_body">Bộ đọc chưa có giọng cho ngôn ngữ của ứng dụng nên văn bản có thể bị đọc bằng giọng sai. Hãy cài dữ liệu giọng để khắc phục.</string>
@@ -536,7 +539,7 @@
     <string name="nt_black_title">Từ khóa không bao giờ đọc</string>
     <string name="nt_black_desc">Mỗi dòng một từ hoặc cụm từ. Thông báo chứa bất kỳ từ nào trong đó sẽ không bao giờ được đọc. Không phân biệt hoa thường và dấu.</string>
     <string name="nt_white_title">Từ khóa luôn đọc</string>
-    <string name="nt_white_desc">Mỗi dòng một từ hoặc cụm từ. Thông báo chứa bất kỳ từ nào trong đó luôn được đọc, kể cả khi đang tắt đọc thông báo hoặc đang ở hoàn cảnh yên lặng, trừ khi màn hình đang tắt. Danh sách không bao giờ đọc được ưu tiên hơn.</string>
+    <string name="nt_white_desc">Mỗi dòng một từ hoặc cụm từ. Thông báo chứa bất kỳ từ nào trong đó luôn được đọc, kể cả khi đang tắt đọc thông báo hoặc đang ở hoàn cảnh yên lặng, nhưng chỉ ở trạng thái màn hình đã chọn trong “Đọc thông báo khi nào”. Danh sách không bao giờ đọc được ưu tiên hơn.</string>
     <string name="sec_backup">Sao lưu và khôi phục</string>
     <string name="sec_backup_sum">Lưu hoặc khôi phục toàn bộ cài đặt bằng một tệp</string>
     <string name="bk_intro">Lưu cài đặt, cử chỉ, cử chỉ theo ứng dụng và trình đơn phần tử tùy chỉnh vào một tệp văn bản, nơi lưu do bạn chọn. Không gồm tiện ích mở rộng, nhật ký lỗi và lựa chọn công cụ giọng đọc.</string>
@@ -559,7 +562,7 @@
     <string name="msg_tts_fallback">Engine giọng đọc đã chọn không dùng được. Đang dùng engine mặc định.</string>
     <string name="hp_keys_head">Phím cứng và phím âm lượng</string>
     <string name="hp_keys_nav">Giữ Alt (hoặc phím Windows/Search) rồi nhấn: mũi tên Phải hoặc Trái = phần tử kế hoặc trước; mũi tên Xuống hoặc Lên = cuộn tới hoặc lui; Page Down hoặc Page Up = trang kế hoặc trước; Home hoặc End = phần tử đầu hoặc cuối; Enter hoặc Space = kích hoạt; Shift+Enter = nhấn giữ; Shift+Phải hoặc Shift+Trái = di chuyển theo ký tự, từ hoặc dòng; Shift+Lên = đổi đơn vị đó; H hoặc Shift+H = tiêu đề kế hoặc trước; K hoặc Shift+K = liên kết kế hoặc trước.</string>
-    <string name="hp_keys_global">Cũng với Alt: Backspace = quay lại, Shift+Backspace = màn hình chính, R = ứng dụng gần đây, N = thông báo, Q = cài đặt nhanh, M = trình đơn chung, L = trình đơn cục bộ, T = đọc từ đầu, Shift+T = đọc từ phần tử hiện tại, Z = đọc lại câu vừa rồi, F = tìm trên màn hình, S = giờ và pin, O = đọc màn hình bằng OCR, D = mô tả phần tử đang chọn, C = sao chép chữ của nó. Nhấn riêng phím Ctrl để dừng đọc.</string>
+    <string name="hp_keys_global">Cũng với Alt: Backspace = quay lại, Shift+Backspace = màn hình chính, R = ứng dụng gần đây, N = thông báo, Q = cài đặt nhanh, M = trình đơn chung, L = trình đơn phần tử, T = đọc từ đầu, Shift+T = đọc từ phần tử hiện tại, Z = đọc lại câu vừa rồi, F = tìm trên màn hình, S = giờ và pin, O = đọc màn hình bằng OCR, D = mô tả phần tử đang chọn, C = sao chép chữ của nó. Nhấn riêng phím Ctrl để dừng đọc.</string>
     <string name="ga_keys_pause">Tạm dừng hoặc tiếp tục phím cứng và phím âm lượng</string>
     <string name="ga_volume_app">Tắt hoặc bật điều hướng bằng phím âm lượng cho ứng dụng này</string>
     <string name="msg_keys_paused">Đã tạm dừng phím cứng và phím âm lượng</string>
@@ -639,7 +642,7 @@
     <string name="hp_more_head">Cuộc gọi, vị trí và xóa ô nhập</string>
     <string name="hp_more_body">Cuộc gọi đến được đọc theo số, hoặc theo tên trong danh bạ nếu bạn cấp thêm quyền đọc danh bạ (một công tắc duy nhất, ở Công cụ và tiện ích, mục Cuộc gọi, mặc định tắt; quyền chỉ được hỏi khi bạn bật). Nói vị trí hiện tại của tôi (Alt+G, hoặc cử chỉ bạn gán) đọc địa chỉ và độ chính xác; cần bật trước ở Công cụ và tiện ích, mục Vị trí. Xóa tất cả chữ trong ô nhập đang chọn là Alt+X, và Alt+Shift+X khôi phục chữ vừa xóa nếu ô vẫn còn trống. Ô mật khẩu không bao giờ bị xóa hay được nhớ lại.</string>
     <string name="hp_voice_head">Hai công cụ giọng nói</string>
-    <string name="hp_voice_body">Trong mục Giọng nói, chọn \"cả hai công cụ\" để một công cụ đọc ngôn ngữ của ứng dụng (ví dụ tiếng Việt) và công cụ kia đọc ngôn ngữ thứ hai (ví dụ tiếng Anh). Văn bản trộn hai ngôn ngữ được tách theo từng từ hoặc từng câu và đọc lần lượt, không chồng lên nhau. Cử chỉ \"đổi chế độ giọng\" chuyển nhanh giữa một và hai công cụ. Việc nhận diện ngôn ngữ chỉ là ước đoán: tên riêng và từ rất ngắn có thể bị đọc nhầm giọng.</string>
+    <string name="hp_voice_body">Trong “Công cụ TTS và âm báo”, mở “Giọng nói (TTS)” và chọn “Hai công cụ, mỗi công cụ một ngôn ngữ” để một công cụ đọc ngôn ngữ của ứng dụng (ví dụ tiếng Việt) và công cụ kia đọc ngôn ngữ thứ hai (ví dụ tiếng Anh). Văn bản trộn hai ngôn ngữ được tách theo từng từ hoặc từng câu và đọc lần lượt, không chồng lên nhau. Cử chỉ “Đổi chế độ công cụ đọc” chuyển nhanh giữa một và hai công cụ. Việc nhận diện ngôn ngữ chỉ là ước đoán: tên riêng và từ rất ngắn có thể bị đọc nhầm giọng.</string>
     <string name="rd_diag_copy_failed">Không sao chép được nhật ký</string>
     <string name="hp_swipes_head">Cử chỉ hệ thống bằng hai hoặc ba ngón</string>
     <string name="hp_swipes_body">Hai ngón vuốt lên, xuống, trái, phải được chuyển nguyên cho Android như thao tác vuốt thường, giống các trình đọc màn hình khác: tự cuộn nội dung hoặc chuyển trang. Khi dùng điều hướng bằng cử chỉ: hai ngón vuốt lên từ mép dưới là Màn hình chính (vuốt lên và giữ là Ứng dụng gần đây), hai ngón vuốt vào từ mép trái hoặc mép phải là Quay lại, hai ngón vuốt xuống từ mép trên là mở Thông báo. Ba ngón vuốt lên từ mép dưới thuộc về nút hỗ trợ tiếp cận của Android, nên cử chỉ đọc ba ngón vuốt lên chỉ dùng được khi bắt đầu cao hơn mép dưới. Các cử chỉ này không gán lại được.</string>
@@ -655,7 +658,7 @@
     <string name="msg_rate_set">Tốc độ đọc %1$d phần trăm</string>
     <string name="gs_swipe_profile_controls">Đổi điều khiển đọc và chuyển trang (mặc định)</string>
     <string name="hp_std_head">Cử chỉ mặc định</string>
-    <string name="hp_std_body">Vuốt lên rồi sang trái: Màn hình chính. Vuốt xuống rồi sang trái: Quay lại. Vuốt trái rồi lên: Ứng dụng gần đây. Vuốt phải rồi xuống: Thông báo. Vuốt xuống rồi sang phải: trình đơn chung. Vuốt lên rồi sang phải: trình đơn phần tử. Vuốt trái rồi xuống: Tìm chữ trên màn hình. Hai ngón chạm một lần: dừng đọc. Hai ngón chạm hai lần: phát hoặc tạm dừng nhạc hoặc video. Hai ngón chạm ba lần: đọc từ phần tử đang chọn. Ba ngón chạm một lần: trình đơn chung. Ba ngón chạm hai lần: sao chép chữ của phần tử đang chọn. Ba ngón chạm ba lần: dán vào ô nhập. Ba ngón chạm hai lần và giữ: cắt chữ ở ô nhập. Ba ngón vuốt xuống hoặc lên: đổi điều khiển đọc. Mọi cử chỉ đều gán lại được trong mục Cử chỉ tùy chỉnh, nơi cũng có nút khôi phục cài đặt mặc định.</string>
+    <string name="hp_std_body">Vuốt lên rồi sang trái: Màn hình chính. Vuốt xuống rồi sang trái: Quay lại. Vuốt trái rồi lên: Ứng dụng gần đây. Vuốt phải rồi xuống: Thông báo. Vuốt xuống rồi sang phải: trình đơn chung. Vuốt lên rồi sang phải: trình đơn phần tử. Vuốt trái rồi xuống: Tìm chữ trên màn hình. Hai ngón chạm một lần: dừng đọc. Hai ngón chạm hai lần: phát hoặc tạm dừng nhạc hoặc video. Hai ngón chạm ba lần: đọc từ phần tử đang chọn. Ba ngón chạm một lần: trình đơn chung. Ba ngón chạm hai lần: sao chép chữ của phần tử đang chọn. Ba ngón chạm ba lần: dán vào ô nhập. Ba ngón chạm hai lần và giữ: cắt chữ ở ô nhập. Ba ngón vuốt xuống hoặc lên: đổi điều khiển đọc. Chạm hai lần và giữ: nhấn giữ phần tử đang chọn. Ba ngón vuốt sang trái: trang sau; sang phải: trang trước. Bốn ngón chạm một lần: đổi chế độ rung và âm báo. Bốn ngón chạm hai lần: đọc giờ và pin. Mọi cử chỉ đều gán lại được trong mục Cử chỉ tùy chỉnh, nơi cũng có nút khôi phục cài đặt mặc định.</string>
     <string name="hub_audio">Công cụ TTS và âm báo</string>
     <string name="hub_audio_sum">Giọng đọc, âm báo, rung</string>
     <string name="hub_content_sum">Phần tử, tiêu điểm, thông báo</string>
@@ -679,7 +682,7 @@
     <string name="sec_hw_keys">Phím cứng và nút tai nghe</string>
     <string name="sec_hw_keys_sum">Phím tắt bàn phím ngoài, phím âm lượng, nút tai nghe</string>
     <string name="log_errors_head">Nhật ký lỗi</string>
-    <string name="log_diag_head">Nhật ký chẩn đoán</string>
+    <string name="log_diag_head">Nhật ký hoạt động</string>
     <string name="ui_back_to_menu">‹ Quay lại %1$s</string>
     <string name="menu_group_reading">Đọc</string>
     <string name="menu_group_browse">Duyệt nhanh</string>
@@ -834,7 +837,7 @@
     <string name="cloud_err_server">Nhà cung cấp đang gặp sự cố. Hãy thử lại sau</string>
     <string name="cloud_err_blocked">Nhà cung cấp từ chối mô tả ảnh này</string>
     <string name="cloud_err_empty">Nhà cung cấp không trả về mô tả dùng được</string>
-    <string name="cs_intro">Tùy chọn. Dùng khóa API của chính bạn. Không có gì được gửi đi nếu bạn không bấm nút dùng AI đám mây, và mặc định bạn phải xác nhận từng lần. Ứng dụng chỉ kết nối được tới máy chủ của ba nhà cung cấp bên dưới.</string>
+    <string name="cs_intro">Tùy chọn. Dùng khóa API của chính bạn. Chữ hoặc ảnh chỉ được gửi đi khi bạn bấm nút dùng AI đám mây (mặc định phải xác nhận từng lần), hoặc khi bạn bật riêng mục dịch bằng AI đám mây (khi đó chữ cần dịch được gửi tự động). Ứng dụng chỉ kết nối được tới máy chủ của ba nhà cung cấp bên dưới, và dl.google.com để tải gói ngôn ngữ dịch.</string>
     <string name="cs_enable">Bật AI đám mây</string>
     <string name="cs_provider">Nhà cung cấp</string>
     <string name="cs_model">Tên mô hình</string>

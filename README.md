@@ -12,7 +12,7 @@ Trình đọc màn hình (screen reader) cho Android dành cho người khiếm 
 - Khám phá bằng cảm ứng: đặt ngón tay lên phần tử nào thì đọc phần tử đó; chạm hai lần (ở bất kỳ đâu) để nhấn
   phần tử vừa nghe.
 - 45 cử chỉ chạm (1 ngón: vuốt 4 hướng, 12 cử chỉ hai bước, chạm hai lần, chạm hai lần và giữ; 2, 3, 4 ngón) và 8 cử chỉ phím cứng (phím âm lượng, nút tai nghe), gán chức năng tùy ý. Riêng bốn cú **hai ngón vuốt** do Android xử lý như ở các trình đọc màn hình lớn nên không gán lại được (xem bản 2.18.1).
-- **AI trên máy** (mặc định không dùng mạng; mô hình ML Kit đóng gói sẵn trong APK). Từ bản 2.34.0 ứng dụng có quyền INTERNET **chỉ** cho tính năng AI đám mây tùy chọn (tắt mặc định, dùng khóa API của chính bạn, chỉ tới 3 máy chủ cố định, xem "Bản 2.34.0"):
+- **AI trên máy** (mặc định không dùng mạng; mô hình ML Kit đóng gói sẵn trong APK). Quyền INTERNET chỉ dùng cho AI đám mây tùy chọn (từ bản 2.34.0: tắt mặc định, khóa API của chính bạn, 3 máy chủ cố định) và để tải gói ngôn ngữ dịch ML Kit (từ bản 2.36.0, `dl.google.com`); xem "Quyền (manifest) và Google Play":
   - *Camera nhận diện* (bản 2.34.0): đọc chữ có hướng dẫn đưa khung hình, nhận diện vật thể và vị trí, nói màu và ánh sáng; chia sẻ ảnh sang ứng dụng AI khác; nhận ảnh chia sẻ từ ứng dụng khác. Từ bản 2.35.0: thêm chế độ **quét mã QR và mã vạch** (trên máy), nút **Hỏi thêm về ảnh vừa chụp** (AI đám mây), và ở Cài đặt AI đám mây có **danh sách mô hình theo nhà cung cấp kèm nút Tải danh sách mô hình** (xem "Bản 2.35.0").
   - *Đọc chữ trên màn hình (OCR)* và *Mô tả hình ảnh của phần tử đang chọn* - gán vào cử chỉ bất kỳ trong thẻ "Cử chỉ".
   - Đọc thông báo mới đã được tóm tắt (bỏ trùng, rút gọn, gộp khi dồn dập); bật/tắt ở thẻ cài đặt chung. Mặc định không đọc khi màn hình tắt (từ bản 2.33.0 đổi được ở trang Thông báo).
@@ -25,6 +25,7 @@ Trình đọc màn hình (screen reader) cho Android dành cho người khiếm 
 - Chạy ngay ở màn hình nhập mã sau khi khởi động lại máy, trước khi mở khóa lần đầu (Direct Boot, xem "Bản 2.25.0"), và nối lại giọng đọc ngay khi máy khởi động xong (xem "Bản 2.27.0").
 - Cài đặt gồm công tắc bật trình đọc ngay ở đầu danh sách chính cùng 5 menu và 20 trang (xem "Bản 2.21.0", "Bản 2.23.0", "Bản 2.29.0", "Bản 2.36.0" và "Bản 2.37.0"), bố cục thích ứng: máy rộng hiện cây menu + nội dung song song; máy hẹp mở từng tầng, Back lùi từng tầng.
 - Hệ thống tiện ích: plugin dựng sẵn và script JSON nạp từ tệp.
+- **Nhật ký hoạt động** (bản 2.38.0, bật sẵn, tắt được ở trang Nhật ký): chỉ ở bộ nhớ riêng của ứng dụng, tối đa 15 MB, tự cắt phần cũ nhất, che mật khẩu và mã xác thực, lưu thành tệp zip khi bạn bấm. Xem "Bản 2.38.0".
 - Giao diện độ tương phản cao (đen/vàng).
 
 ## Cử chỉ mặc định
@@ -78,6 +79,26 @@ Yêu cầu (2/12/2026): "xóa những tệp còn dư trong kho lưu trữ khi đ
 - **Mã nguồn:** `tools/zipsync/` (xem `tools/zipsync/README.md`); `unzip.yml` được dựng từ đó, đừng sửa tay.
 - **Kiểm chứng:** 56 bài kiểm thử đơn vị + 33 bài giả lập chạy đúng đoạn lệnh trong `unzip.yml` trên kho git cục bộ (gồm bản sao kho thật + zip v68); actionlint, shellcheck, pyflakes sạch; kiểm đột biến 66/68 bị bắt (2 cái còn lại tương đương về hành vi). **Chưa chạy trên GitHub Actions thật** (giả lập không có `actions/checkout`, quyền của token, runner thật): nếu lượt chạy đầu đỏ, gửi nhật ký hoặc bỏ chọn ô "Xóa tệp dư".
 - **Làm được ở bản sau nhờ tính năng này:** xóa hẳn các tệp "chỉ có chú thích" còn sót (`core/GestureTestMode.kt`, `ui/GestureTestScreen.kt`).
+
+## Bản 2.38.0: nhật ký hoạt động xoay vòng (tối đa 15 MB, lưu zip) và sửa câu giải thích quyền
+
+Yêu cầu (22/12/2026): bộ ghi nhật ký xoay vòng trong phạm vi ứng dụng, không vượt quyền; và sửa câu Trợ giúp về quyền cùng các lỗi tìm thêm được.
+
+- **Không thêm quyền nào.** Ghi vào `app_logs/` trong bộ nhớ riêng (device-protected nên ghi được cả lúc máy còn khóa). Tệp chỉ rời máy khi bạn bấm lưu zip, chia sẻ hoặc sao chép.
+- **Dung lượng:** các đoạn `log-NNNNNN.txt` 1 MB, tổng log ≤ 14,8 MB, cộng báo cáo lỗi vẫn dưới 15 MB. Đầy thì xóa nguyên đoạn cũ nhất.
+- **Định dạng:** mỗi dòng `yyyy-MM-dd HH:mm:ss.SSS+07:00 M/THẺ: nội dung` (M là D, I, W, E, F); ngăn xếp lỗi thụt lề, đủ mọi khung, cause và suppressed.
+- **Luồng nền:** một luồng "app-log", hàng đợi 2.000 dòng (đầy thì bỏ dòng cũ nhất và đếm). Ghi hỏng không làm sập ứng dụng. Lỗi không bắt được thì ghi và fsync ngay trên luồng đang sập, sau đó mới chuyển cho hệ thống.
+- **Bỏ lặp:** dòng giống hệt liên tiếp được gộp thành "dòng trên lặp thêm N lần"; cùng một cảnh báo hoặc lỗi trong 60 giây chỉ ghi một lần (số đo `ms=`, `bytes=` không tính là khác).
+- **Tự gắn vào:** vòng đời màn hình (`Application.ActivityLifecycleCallbacks`), điều hướng trang cài đặt, công tắc, nút, thanh trượt và danh sách chọn, cử chỉ, trình đơn, lỗi mạng của AI đám mây và tải gói dịch, ngoại lệ đã bắt và chưa bắt.
+- **Che dữ liệu:** không ghi chữ trên màn hình. Che mật khẩu, OTP và mã xác thực, token và khóa API (theo tiền tố công khai), email, URL, chuỗi từ 6 chữ số trở lên (trừ ngày giờ và số đo kỹ thuật). Che theo khuôn nên không bắt được mọi bí mật viết tự do.
+- **Trang Nhật ký:** "Lưu nhật ký thành tệp zip" (hộp thoại lưu của hệ thống; trong zip có `thong-tin.txt`, `bao-cao-loi.txt`, `nhat-ky/log-*.txt`), "Sao chép bản rút gọn" (tối đa 18.000 ký tự), "Xóa nhật ký".
+- **Đổi so với bản trước:** thay `diag.log` và `diag_events.log` (hai tệp cũ tự xóa khi chạy bản mới).
+- **Sửa lỗi câu chữ (9 ngôn ngữ):** câu quyền trong Trợ giúp nói sai là không xin quyền mạng, danh bạ, vị trí; phần giới thiệu AI đám mây không nói dịch đám mây tự gửi chữ; danh sách "luôn đọc" của thông báo; giới hạn OCR (nay có chữ Trung); hướng dẫn hai công cụ đọc còn nhắc tên menu cũ; thiếu năm cử chỉ mặc định; "trình đơn cục bộ"; ghi chú công cụ TTS; mô tả dịch vụ.
+- **Sửa lỗi khác:** sao lưu ghi đè lên tệp đã có có thể để sót đuôi tệp cũ (nay mở chế độ `wt`); bản chữ Hán phồn thể còn chữ giản thể (旧, 着, 堆栈).
+- **Bài kiểm thử mới:** bộ ghi nhật ký, che dữ liệu, và `PermissionDocTest` (khai thêm quyền mà quên giải thích trong Trợ giúp hoặc README thì test đỏ).
+- **Kiểm chứng:** phần không cần Android chạy JUnit ngoại tuyến; biên dịch cả ứng dụng, toàn bộ test và lint chạy trên GitHub Actions ("Build APK").
+- **Chưa xác minh trên máy thật:** nghe các nút mới bằng trình đọc, hộp thoại lưu zip, ghi log lúc máy còn khóa.
+- **Hoàn tác:** `git revert` commit của bản này.
 
 ## Bản 2.37.0: sắp xếp lại cài đặt (công tắc bật trình đọc ra danh sách chính; Pin, Camera, Cuộc gọi, Vị trí, Dịch tự động vào "Công cụ và tiện ích"), gỡ hẳn "Nhãn của tôi", hai lựa chọn thành danh sách
 
@@ -1331,17 +1352,25 @@ Script là JSON khai báo, không chứa mã thực thi. Xem mẫu trong `sample
 - **Không dịch vụ nền (foreground service):** dịch vụ trợ năng đã được hệ thống giữ chạy.
 
 ## Quyền (manifest) và Google Play
-| Quyền / khai báo | Lý do |
-|---|---|
-| `BIND_ACCESSIBILITY_SERVICE` (dịch vụ) | Đọc và điều khiển giao diện để làm trình đọc màn hình |
-| `canTakeScreenshot` (cấu hình dịch vụ) | OCR/mô tả ảnh; ảnh chỉ nằm trong RAM, giải phóng ngay |
-| `VIBRATE` | Rung phản hồi khi chuyển phần tử |
-| `RECEIVE_BOOT_COMPLETED` | Nhận tin "máy khởi động xong, còn khóa" để nối lại giọng đọc ngay (bộ nhận `BootSignalReceiver`, chỉ ghi tin vào RAM). Quyền loại thường: không hỏi người dùng, không cho đọc dữ liệu nào |
-| `<queries>`: TTS_SERVICE, MAIN/LAUNCHER | Liệt kê công cụ TTS; tra tên ứng dụng khi đọc thông báo (không dùng `QUERY_ALL_PACKAGES`) |
-| Không có INTERNET / ACCESS_NETWORK_STATE | Mọi xử lý trên máy, không gửi dữ liệu đi đâu |
+| Quyền / khai báo | Khi nào | Lý do |
+|---|---|---|
+| `BIND_ACCESSIBILITY_SERVICE` (dịch vụ) | Bạn tự bật | Đọc và điều khiển giao diện để làm trình đọc màn hình |
+| `canTakeScreenshot`, `isAccessibilityTool` (cấu hình dịch vụ) | Cùng dịch vụ | OCR và mô tả ảnh; ảnh chỉ nằm trong RAM. Gửi ảnh lên AI đám mây chỉ khi bạn bấm |
+| `VIBRATE` | Cấp tự động | Rung phản hồi |
+| `RECEIVE_BOOT_COMPLETED` | Cấp tự động | Nối lại giọng đọc ngay khi máy khởi động xong, còn khóa |
+| `INTERNET` | Cấp tự động | AI đám mây (tắt mặc định) và tải gói ngôn ngữ dịch ML Kit |
+| `CAMERA` | Hỏi khi dùng camera | Camera nhận diện |
+| `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION` | Hỏi khi bật "Nói vị trí" | Đọc vị trí hiện tại |
+| `READ_PHONE_STATE`, `READ_CALL_LOG`, `READ_CONTACTS` | Hỏi khi bật "Đọc người gọi đến" | Đọc số và tên người gọi |
+| `<queries>`: TTS_SERVICE, MAIN/LAUNCHER | | Liệt kê công cụ TTS, tra tên ứng dụng (không dùng `QUERY_ALL_PACKAGES`) |
 
-Khi đưa lên Google Play: chỉ khai báo các quyền trên, khai báo mục đích dịch vụ hỗ trợ tiếp cận (Accessibility API
-declaration) và chính sách quyền riêng tư nêu rõ **không thu thập, không gửi dữ liệu ra ngoài thiết bị**.
+`ACCESS_NETWORK_STATE` do thư viện kéo theo bị gỡ bằng `tools:node="remove"`. Không xin micro hay bộ nhớ.
+APK còn khai báo `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`: quyền nội bộ mức `signature` do thư viện AndroidX thêm để receiver của chính ứng dụng không bị ứng dụng khác gọi; không hỏi người dùng.
+
+Khi đưa lên Google Play:
+- **Rủi ro lớn:** `READ_CALL_LOG` chỉ dành cho ứng dụng Điện thoại hoặc Trợ lý mặc định, hoặc một số ngoại lệ; [danh sách ngoại lệ](https://support.google.com/googleplay/android-developer/answer/10208820) (đọc 25/12/2026) không có trình đọc màn hình, nên khả năng cao bị từ chối. Cách tránh: bản Play bỏ quyền này (mất đọc số người gọi), bản ngoài Play giữ nguyên.
+- Phải khai Accessibility API và điền mục Data safety kèm chính sách quyền riêng tư. **Không được ghi "không thu thập, không gửi dữ liệu":** AI đám mây gửi chữ hoặc ảnh khi bạn dùng, và [ML Kit ghi rõ](https://developers.google.com/ml-kit/android-data-disclosure) SDK thu thập thông tin máy, số liệu hiệu năng để chẩn đoán. `network_security_config` được cấu hình để chặn máy chủ lạ, nhưng chưa kiểm chứng trên máy là ML Kit không gửi được.
+- Chi tiết các biểu mẫu của Play Console chưa kiểm tra.
 
 **Quyền trong ứng dụng (từ bản 2.37.0 nằm ở từng trang, không còn một trang "Quyền" chung).** Các trang Camera, Cuộc gọi và Vị trí (trong "Công cụ và tiện ích") mỗi trang hiện đúng quyền của tính năng đó (tên, trạng thái "Đã cấp"/"Chưa cấp", nút mở đúng màn hình quyền của ứng dụng) và cập nhật khi quay lại từ Cài đặt hệ thống. Mở trang không bao giờ tự xin quyền. Luồng xin quyền: có quyền thì làm ngay; chưa có thì đọc lời giải thích rồi mới hiện hộp thoại hệ thống; bị từ chối thì đọc thông báo và kết thúc (không hỏi lại trong cùng một lần bấm); "không hỏi lại" thì kèm nút "Mở Cài đặt". Với gọi điện sẽ dùng `ACTION_DIAL` (không xin `CALL_PHONE`); với ảnh trong bộ nhớ sẽ dùng `PickVisualMedia` (không xin quyền đọc ảnh).
 
@@ -1369,13 +1398,13 @@ Việc còn lại: chạy bản debug với en-XA/ar-XB, cỡ chữ lớn nhất
   `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`, rồi chạy tay workflow **Build release** (`release.yml`) để lấy APK/AAB đã ký.
   Giữ kỹ keystore: mất khóa là không cập nhật được ứng dụng.
 
-## Công nghệ (cập nhật 11/2026)
+## Công nghệ (cập nhật 12/2026)
 | Thành phần | Phiên bản |
 |---|---|
-| Android Gradle Plugin | 9.5.2 (Kotlin tích hợp sẵn, không còn plugin `kotlin-android`) |
-| Gradle | 9.9.2 |
-| Kotlin / Compose compiler plugin | 2.4.21 |
-| Compose BOM | 2026.11.01 (Compose 1.13.0, Material3 1.5.0; đòi Kotlin 2.2+ và compileSdk 37.1) |
+| Android Gradle Plugin | 9.5.3 (Kotlin tích hợp sẵn, không còn plugin `kotlin-android`) |
+| Gradle | 9.9.4 |
+| Kotlin / Compose compiler plugin | 2.5.0 (lùi được về 2.4.21) |
+| Compose BOM | 2026.12.00 (đòi compileSdk 37.1) |
 | lifecycle-runtime-compose | 2.11.1 |
 | compileSdk / targetSdk / minSdk | 37.1 / 36 / 35 (Android 15+); compileSdk 37.1 cần gói "Android SDK Platform 37.1" |
 | JDK | 17 trở lên (CI dùng 21) |

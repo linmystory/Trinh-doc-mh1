@@ -365,19 +365,14 @@ class TtsThreadingSourceTest {
     }
 
     @Test
-    fun theDiagnosticFileKeepsASeparateEventsFileAndTheCopyButtonUsesIt() {
-        val diag = source("DiagLog.kt")
+    fun theLogScreenCopiesTheCompactDigestSavesAZipThroughTheSystemDialogAndClearsEverything() {
         val screen = source("LogScreen.kt")
-        assumeTrue(diag != null && screen != null)
-        assertTrue("Diag.init phải gắn cả tệp sự kiện", diag!!.contains("channel.attachIfAbsent(events = { DiagFile(eventsFileFor(file), EVENTS_MAX_BYTES) }) { DiagFile(file) }"))
-        // Nút chép phải dùng bản gộp (đoạn mới nhất + dòng quan trọng cũ), không chỉ đoạn cuối: đoạn cuối toàn dòng cử chỉ đã từng làm mất dòng khởi động/giọng đọc.
-        assertTrue(screen!!.contains("Diag.textForCopy(DIAG_COPY_MAX_CHARS)"))
-        assertFalse(screen.contains("Diag.text(DIAG_COPY_MAX_CHARS)"))
-        // Xóa nhật ký xóa cả tệp sự kiện.
-        val diagObject = diag.substring(diag.indexOf("object Diag {"))
-        val clear = body(diagObject, "    fun clear() {")
-        assertTrue("không thấy Diag.clear()", clear != null)
-        assertTrue(clear!!.contains("channel.file()?.clear()") && clear.contains("channel.eventsFile()?.clear()"))
+        assumeTrue(screen != null)
+        // Nút chép dùng bản gộp (đoạn mới nhất + lỗi/vòng đời cũ), không chỉ đoạn cuối: đoạn cuối toàn dòng cử chỉ đã từng làm mất dòng khởi động/giọng đọc.
+        assertTrue(screen!!.contains("Diag.digest(DIAG_COPY_MAX_CHARS)"))
+        // Tệp zip chỉ ra ngoài qua hộp thoại lưu của hệ thống: không cần quyền bộ nhớ.
+        assertTrue(screen.contains("ActivityResultContracts.CreateDocument(\"application/zip\")"))
+        assertTrue(screen.contains("Diag.clear()"))
     }
 
     @Test
@@ -400,8 +395,8 @@ class TtsThreadingSourceTest {
         assertTrue(logNow != null && logNow.contains("getHistoricalProcessExitReasons("))
         assertEquals("chỉ một nơi gọi API hệ thống", 1, Regex("""getHistoricalProcessExitReasons\(""").findAll(e).count())
         assertTrue("không bao giờ ném lỗi ra khỏi luồng nền", logNow!!.contains("catch (e: RuntimeException)") && logNow.contains("catch (e: java.io.IOException)"))
-        // Tệp mốc nằm cạnh tệp nhật ký (bộ nhớ bảo vệ theo thiết bị: mở được cả lúc máy còn khóa).
-        assertTrue(logNow.contains("DeviceStorage.diagFile(app)"))
+        // Tệp mốc nằm ở bộ nhớ bảo vệ theo thiết bị (mở được cả lúc máy còn khóa).
+        assertTrue(logNow.contains("DeviceStorage.filesDir(app)"))
     }
 
     @Test

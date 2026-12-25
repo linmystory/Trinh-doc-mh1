@@ -230,7 +230,7 @@
     <string name="vo_engine_head">Moteur de synthèse vocale (TTS)</string>
     <string name="vo_system_default">Valeur par défaut du système</string>
     <string name="vo_engine_desc">Moteur TTS, actuellement %1$s. Touchez pour changer</string>
-    <string name="vo_engine_note">Le changement de moteur s\'applique immédiatement au service en cours. L\'application n\'utilise que les voix installées sur le téléphone et n\'envoie jamais de texte sur le réseau. Installez une voix pour votre langue dans le moteur choisi.</string>
+    <string name="vo_engine_note">Le changement de moteur s\'applique immédiatement au service en cours. La voix est produite par le moteur choisi ; l\'utilisation du réseau dépend de ce moteur. Installez-y une voix pour votre langue.</string>
     <string name="vo_test">Tester la voix</string>
     <string name="vo_test_phrase">Bonjour, voici la voix de lecture.</string>
     <string name="vo_lang_head">Langue de l\'application</string>
@@ -262,9 +262,9 @@
     <string name="hp_basic_1">Touchez l\'écran avec un doigt pour entendre l\'élément. Balayez vers la droite/gauche pour changer d\'élément. Touchez deux fois n\'importe où pour activer l\'élément qui vient d\'être lu.</string>
     <string name="hp_basic_2">La plupart des gestes peuvent être réattribués dans « Gestes personnalisés ».</string>
     <string name="hp_perm_head">Autorisations utilisées par l\'application</string>
-    <string name="hp_perm_body">Uniquement l\'accessibilité (que vous activez vous-même) et la vibration. L\'application ne demande aucune autorisation réseau, contacts, position, micro ou stockage. Les scripts chargés depuis un fichier utilisent le sélecteur de fichiers du système, donc aucune autorisation de stockage n\'est nécessaire.</string>
+    <string name="hp_perm_body">Accessibilité : vous l\'activez vous-même. Accordées automatiquement : vibration ; Internet (uniquement pour l\'IA en ligne que vous activez et acceptez, et pour télécharger les packs de langues de traduction) ; être avertie que le téléphone a fini de démarrer, pour reprendre la lecture sur l\'écran de verrouillage. Demandées seulement quand vous utilisez la fonction : appareil photo ; position ; état du téléphone, journal des appels et contacts (pour annoncer l\'appelant). Aucune autorisation de micro ni de stockage : les fichiers sont enregistrés et ouverts avec le sélecteur du système.</string>
     <string name="hp_limits_head">Limites, sans détour</string>
-    <string name="hp_limit_ocr">L\'OCR utilise le module d\'écriture latine de ML Kit : il lit bien le texte latin, mais les accents peuvent être faux avec du texte petit ou flou, et les autres écritures (chinois, arabe, cyrillique) ne sont pas reconnues.</string>
+    <string name="hp_limit_ocr">L\'OCR utilise les modules ML Kit sur l\'appareil : écriture latine, ou chinois quand la langue de l\'application est le chinois. Les accents peuvent être faux avec du texte petit ou flou ; l\'arabe, le cyrillique et les écritures similaires ne sont pas reconnus.</string>
     <string name="hp_limit_describe">« Décrire l\'image » ne liste que les objets reconnus (environ 400 types, en anglais, traduits quand c\'est possible) et n\'écrit pas de phrases.</string>
     <string name="hp_limit_secure">Android bloque les captures d\'écran sur les écrans sécurisés (mots de passe, banque).</string>
     <string name="hp_limit_edge">Android ne permet pas à un service d\'accessibilité de capter les balayages depuis le bord ni les caractères dessinés.</string>
@@ -374,13 +374,16 @@
     <string name="msg_swiped_next">Balayage vers la page suivante</string>
     <string name="msg_swiped_prev">Balayage vers la page précédente</string>
     <string name="img_hint">Ouvrez le menu de l\'élément pour décrire l\'image ou lire son texte.</string>
-    <string name="rd_diag_title">Journal de diagnostic automatique</string>
-    <string name="rd_diag_desc">Enregistre gestes, défilement et appuis (sans texte de l\'écran) pour retrouver les problèmes. Reste sur l\'appareil ; copiez-le pour l\'envoyer.</string>
-    <string name="rd_diag_copy">Copier le journal</string>
+    <string name="rd_diag_title">Enregistrer le journal d\'activité</string>
+    <string name="rd_diag_desc">Enregistre les écrans, la navigation, les gestes et les appuis importants, les erreurs réseau et les plantages avec la pile complète (sans texte de l\'écran ; mots de passe et codes masqués). Reste sur le téléphone, 15 Mo au plus ; la partie la plus ancienne est supprimée automatiquement.</string>
+    <string name="rd_diag_copy">Copier la version courte</string>
     <string name="rd_diag_clear">Effacer le journal</string>
     <string name="rd_diag_copied">Journal copié</string>
     <string name="rd_diag_cleared">Journal effacé</string>
-    <string name="rd_diag_lines">Lignes du journal : %1$d</string>
+    <string name="log_size">Taille du journal : %1$d Ko, 15 Mo au maximum.</string>
+    <string name="log_zip_save">Enregistrer le journal en fichier zip</string>
+    <string name="log_zip_saved">Fichier zip enregistré</string>
+    <string name="log_zip_failed">Impossible d\'enregistrer le fichier zip</string>
     <string name="g_f2_double_hold">Deux doigts : double appui prolongé</string>
     <string name="g_f2_triple_hold">Deux doigts : triple appui prolongé</string>
     <string name="g_f3_hold">Trois doigts : appui prolongé</string>
@@ -457,9 +460,9 @@
     <string name="gs_f3_profile_title">Profil du balayage à trois doigts</string>
     <string name="gs_swipe_profile_textunits">Lire par unité et changer de page</string>
     <string name="sec_log">Journaux et assistance</string>
-    <string name="sec_log_sum">Journaux d\'erreurs et de diagnostic à partager pour l\'assistance</string>
+    <string name="sec_log_sum">Journaux d\'erreurs et d\'activité à partager pour l\'assistance</string>
     <string name="log_enable_title">Enregistrer le journal d\'erreurs</string>
-    <string name="log_enable_desc">N\'enregistre que des détails techniques d\'erreur dans le stockage privé de l\'application, nulle part ailleurs. Conserve au plus 3 rapports de plantage et une courte liste d\'événements, environ 70 Ko au total. Rien n\'est envoyé automatiquement.</string>
+    <string name="log_enable_desc">N\'enregistre que des détails techniques d\'erreur dans le stockage privé de l\'application. Conserve au plus 3 rapports de plantage et une courte liste d\'événements, environ 80 Ko au total. Rien n\'est envoyé automatiquement ; ces données ne sortent que si vous les partagez ou les enregistrez en zip.</string>
     <string name="log_summary">%1$d fichiers de journal, %2$d Ko utilisés</string>
     <string name="log_empty">Aucune erreur enregistrée.</string>
     <string name="log_view">Afficher le journal</string>
@@ -472,7 +475,7 @@
     <string name="log_clear_msg">Cette action est irréversible.</string>
     <string name="log_clear_confirm">Supprimer</string>
     <string name="log_cleared">Journal supprimé.</string>
-    <string name="log_privacy_note">Le journal ne contient aucun contenu de l\'écran, seulement les types d\'erreur, les emplacements dans le code et la version de l\'application. Vérifiez-le avant de le partager.</string>
+    <string name="log_privacy_note">Les journaux n\'enregistrent pas le texte de l\'écran. Les messages d\'erreur du système sont conservés après masquage des parties sensibles, mais le masquage ne détecte pas tout : vérifiez avant de partager.</string>
     <string name="msg_tts_voice_missing">Aucune voix n\'est installée pour la langue %1$s ; la lecture peut sembler incorrecte. Installez les données vocales dans les paramètres de synthèse vocale.</string>
     <string name="vo_voice_missing_head">Données vocales manquantes</string>
     <string name="vo_voice_missing_body">Le moteur vocal n\'a pas de voix pour la langue de l\'application ; le texte peut être lu avec une mauvaise voix. Installez les données vocales pour corriger cela.</string>
@@ -536,7 +539,7 @@
     <string name="nt_black_title">Mots à ne jamais lire</string>
     <string name="nt_black_desc">Un mot ou une expression par ligne. Une notification qui en contient un n\'est jamais lue. Sans distinction de casse ni d\'accents.</string>
     <string name="nt_white_title">Mots à toujours lire</string>
-    <string name="nt_white_desc">Un mot ou une expression par ligne. Une notification qui en contient un est toujours lue, même si la lecture des notifications est désactivée ou si une situation silencieuse s\'applique, sauf lorsque l\'écran est éteint. La liste à ne jamais lire est prioritaire.</string>
+    <string name="nt_white_desc">Un mot ou une expression par ligne. Une notification qui en contient un est toujours lue, même si la lecture des notifications est désactivée ou si une situation silencieuse s\'applique, mais seulement dans les états d\'écran choisis sous « Quand lire les notifications ». La liste à ne jamais lire est prioritaire.</string>
     <string name="sec_backup">Sauvegarde et restauration</string>
     <string name="sec_backup_sum">Enregistrer ou restaurer tous les réglages dans un fichier</string>
     <string name="bk_intro">Enregistre vos réglages, gestes, gestes par application et menu de l\'élément personnalisé dans un fichier texte à l\'endroit de votre choix. N\'inclut ni les extensions, ni le journal d\'erreurs, ni le choix du moteur vocal.</string>
@@ -559,7 +562,7 @@
     <string name="msg_tts_fallback">Le moteur vocal choisi est indisponible. Utilisation du moteur par défaut.</string>
     <string name="hp_keys_head">Clavier et touches de volume</string>
     <string name="hp_keys_nav">Maintenez Alt (ou la touche Windows/Recherche) puis appuyez sur : flèche droite ou gauche = élément suivant ou précédent ; flèche bas ou haut = défiler vers l\'avant ou l\'arrière ; Page suivante ou Page précédente = page suivante ou précédente ; Début ou Fin = premier ou dernier élément ; Entrée ou Espace = activer ; Maj+Entrée = appui long ; Maj+droite ou Maj+gauche = se déplacer par caractère, mot ou ligne ; Maj+haut = changer cette unité ; H ou Maj+H = titre suivant ou précédent ; K ou Maj+K = lien suivant ou précédent.</string>
-    <string name="hp_keys_global">Toujours avec Alt : Retour arrière = retour, Maj+Retour arrière = accueil, R = applications récentes, N = notifications, Q = réglages rapides, M = menu global, L = menu local, T = lire depuis le début, Maj+T = lire depuis l\'élément courant, Z = répéter la dernière phrase, F = chercher dans l\'écran, S = heure et batterie, O = lire l\'écran par OCR, D = décrire l\'élément sélectionné, C = copier son texte. Appuyer seul sur Ctrl arrête la lecture.</string>
+    <string name="hp_keys_global">Toujours avec Alt : Retour arrière = retour, Maj+Retour arrière = accueil, R = applications récentes, N = notifications, Q = réglages rapides, M = menu global, L = menu de l\'élément, T = lire depuis le début, Maj+T = lire depuis l\'élément courant, Z = répéter la dernière phrase, F = chercher dans l\'écran, S = heure et batterie, O = lire l\'écran par OCR, D = décrire l\'élément sélectionné, C = copier son texte. Appuyer seul sur Ctrl arrête la lecture.</string>
     <string name="ga_keys_pause">Suspendre ou reprendre les touches clavier et volume</string>
     <string name="ga_volume_app">Désactiver ou activer la navigation par touches de volume pour cette application</string>
     <string name="msg_keys_paused">Touches clavier et volume suspendues</string>
@@ -639,7 +642,7 @@
     <string name="hp_more_head">Appels, position et effacement d\'un champ</string>
     <string name="hp_more_body">Les appels entrants sont annoncés par numéro, ou par nom du contact si vous autorisez aussi la lecture des contacts (un seul interrupteur, dans Outils et modules, rubrique Appels, désactivé par défaut ; les autorisations ne sont demandées qu\'à l\'activation). Dire ma position actuelle (Alt+G, ou un geste que vous attribuez) lit l\'adresse et la précision ; activez-la d\'abord dans Outils et modules, rubrique Position. Effacer tout le texte du champ sélectionné se fait avec Alt+X, et Alt+Maj+X restaure ce qui vient d\'être effacé si le champ est encore vide. Les champs de mot de passe ne sont jamais effacés ni mémorisés.</string>
     <string name="hp_voice_head">Deux moteurs vocaux</string>
-    <string name="hp_voice_body">Dans Voix, choisissez \"les deux moteurs\" pour qu\'un moteur lise la langue de l\'application (par exemple le vietnamien) et l\'autre une seconde langue (par exemple l\'anglais). Un texte mêlant les deux est découpé par mot ou par phrase et lu à tour de rôle, sans chevauchement. Le geste \"changer de mode vocal\" bascule rapidement entre un et deux moteurs. La détection de la langue est une estimation : les noms propres et les mots très courts peuvent être lus avec la mauvaise voix.</string>
+    <string name="hp_voice_body">Dans « Outils TTS et sons d\'alerte », ouvrez « Voix (TTS) » et choisissez « Deux moteurs, un par langue » pour qu\'un moteur lise la langue de l\'application (par exemple le vietnamien) et l\'autre une seconde langue (par exemple l\'anglais). Un texte mêlant les deux est découpé par mot ou par phrase et lu à tour de rôle, sans chevauchement. Le geste « Changer le mode des moteurs vocaux » bascule rapidement entre un et deux moteurs. La détection de la langue est une estimation : les noms propres et les mots très courts peuvent être lus avec la mauvaise voix.</string>
     <string name="rd_diag_copy_failed">Impossible de copier le journal</string>
     <string name="hp_swipes_head">Gestes système à deux ou trois doigts</string>
     <string name="hp_swipes_body">Les balayages à deux doigts vers le haut, le bas, la gauche et la droite sont transmis à Android comme des balayages ordinaires, comme dans les autres lecteurs d\'écran : ils font défiler le contenu ou changent de page d\'eux-mêmes. Avec la navigation par gestes activée : balayez vers le haut depuis le bord inférieur avec deux doigts pour revenir à l\'accueil (balayez et maintenez pour les applications récentes), balayez depuis le bord gauche ou droit avec deux doigts pour revenir en arrière, et balayez vers le bas depuis le bord supérieur avec deux doigts pour ouvrir les notifications. Un balayage à trois doigts vers le haut depuis le bord inférieur appartient au bouton d\'accessibilité d\'Android : le geste de lecture à trois doigts ne fonctionne donc que s\'il commence plus haut. Ces gestes ne peuvent pas être réattribués.</string>
@@ -655,7 +658,7 @@
     <string name="msg_rate_set">Vitesse de lecture %1$d pour cent</string>
     <string name="gs_swipe_profile_controls">Changer de contrôle de lecture et de page (par défaut)</string>
     <string name="hp_std_head">Gestes par défaut</string>
-    <string name="hp_std_body">Glisser vers le haut puis la gauche : Accueil. Glisser vers le bas puis la gauche : Retour. Glisser vers la gauche puis le haut : Applications récentes. Glisser vers la droite puis le bas : Notifications. Glisser vers le bas puis la droite : menu général. Glisser vers le haut puis la droite : menu de l\'élément. Glisser vers la gauche puis le bas : rechercher du texte à l\'écran. Toucher à deux doigts : arrêter la lecture. Toucher deux fois à deux doigts : lire ou mettre en pause la musique ou la vidéo. Toucher trois fois à deux doigts : lire à partir de l\'élément sélectionné. Toucher à trois doigts : menu général. Toucher deux fois à trois doigts : copier le texte de l\'élément sélectionné. Toucher trois fois à trois doigts : coller dans le champ de saisie. Trois doigts, double appui prolongé : couper le texte du champ de saisie. Balayer vers le bas ou vers le haut à trois doigts : changer de contrôle de lecture. Tous les gestes peuvent être réattribués dans Gestes personnalisés, où vous pouvez aussi rétablir les valeurs par défaut.</string>
+    <string name="hp_std_body">Glisser vers le haut puis la gauche : Accueil. Glisser vers le bas puis la gauche : Retour. Glisser vers la gauche puis le haut : Applications récentes. Glisser vers la droite puis le bas : Notifications. Glisser vers le bas puis la droite : menu général. Glisser vers le haut puis la droite : menu de l\'élément. Glisser vers la gauche puis le bas : rechercher du texte à l\'écran. Toucher à deux doigts : arrêter la lecture. Toucher deux fois à deux doigts : lire ou mettre en pause la musique ou la vidéo. Toucher trois fois à deux doigts : lire à partir de l\'élément sélectionné. Toucher à trois doigts : menu général. Toucher deux fois à trois doigts : copier le texte de l\'élément sélectionné. Toucher trois fois à trois doigts : coller dans le champ de saisie. Trois doigts, double appui prolongé : couper le texte du champ de saisie. Balayer vers le bas ou vers le haut à trois doigts : changer de contrôle de lecture. Toucher deux fois et maintenir : appui long sur l\'élément sélectionné. Balayer à trois doigts vers la gauche : page suivante ; vers la droite : page précédente. Toucher à quatre doigts : changer le mode vibration et son. Toucher deux fois à quatre doigts : annoncer l\'heure et la batterie. Tous les gestes peuvent être réattribués dans Gestes personnalisés, où vous pouvez aussi rétablir les valeurs par défaut.</string>
     <string name="hub_audio">Outils TTS et sons d\'alerte</string>
     <string name="hub_audio_sum">Voix de lecture, sons, vibrations</string>
     <string name="hub_content_sum">Éléments, focus, notifications</string>
@@ -679,7 +682,7 @@
     <string name="sec_hw_keys">Touches physiques et bouton du casque</string>
     <string name="sec_hw_keys_sum">Raccourcis du clavier physique, touches de volume, bouton du casque</string>
     <string name="log_errors_head">Journal des erreurs</string>
-    <string name="log_diag_head">Journal de diagnostic</string>
+    <string name="log_diag_head">Journal d\'activité</string>
     <string name="ui_back_to_menu">‹ Retour à %1$s</string>
     <string name="menu_group_reading">Lecture</string>
     <string name="menu_group_browse">Navigation rapide</string>
@@ -834,7 +837,7 @@
     <string name="cloud_err_server">Le fournisseur rencontre un problème. Réessayez plus tard</string>
     <string name="cloud_err_blocked">Le fournisseur a refusé de décrire cette photo</string>
     <string name="cloud_err_empty">Le fournisseur n\'a renvoyé aucune description exploitable</string>
-    <string name="cs_intro">Facultatif. Utilise votre propre clé API. Rien n\'est envoyé tant que vous n\'appuyez pas sur un bouton d\'IA en ligne, et par défaut vous confirmez à chaque fois. Seuls les serveurs des trois fournisseurs ci-dessous sont joignables.</string>
+    <string name="cs_intro">Facultatif. Utilise votre propre clé API. Le texte ou les images ne sont envoyés que lorsque vous appuyez sur un bouton d\'IA en ligne (par défaut vous confirmez à chaque fois), ou si vous activez séparément la traduction en ligne (le texte à traduire est alors envoyé automatiquement). L\'application ne peut joindre que les serveurs des trois fournisseurs ci-dessous, et dl.google.com pour télécharger les packs de langues.</string>
     <string name="cs_enable">Activer l\'IA en ligne</string>
     <string name="cs_provider">Fournisseur</string>
     <string name="cs_model">Nom du modèle</string>

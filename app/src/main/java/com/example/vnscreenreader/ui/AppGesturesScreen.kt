@@ -119,8 +119,8 @@ fun AppGesturesScreen() {
             val label = labelOf(pkg)
             val count = AppGestureOverrides.count(store.overridesFor(pkg))
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                PrimaryButton(stringResource(R.string.ag_row, label, count)) { selected = pkg }
-                PrimaryButton(stringResource(R.string.ag_remove, label)) {
+                PrimaryButton(stringResource(R.string.ag_row, label, count), logLabel = "cử chỉ riêng: sửa") { selected = pkg }
+                PrimaryButton(stringResource(R.string.ag_remove, label), logLabel = "cử chỉ riêng: xóa") {
                     store.remove(pkg)
                     packages = store.packages()
                 }
@@ -139,7 +139,7 @@ fun AppGesturesScreen() {
                 )
             }
             items(launchable, key = { "pick_${it.first}" }) { (pkg, label) ->
-                PrimaryButton(label) {
+                PrimaryButton(label, logLabel = "cử chỉ riêng: chọn ứng dụng") {
                     selected = pkg
                     picking = false
                 }

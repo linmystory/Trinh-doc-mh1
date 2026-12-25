@@ -31,6 +31,8 @@ class VnApplication : Application() {
         } catch (e: RuntimeException) {
             Log.w(TAG, "Không cài được bộ ghi lỗi", e)
         }
+        // Vòng đời các màn hình vào nhật ký hoạt động (chỉ ghi khi người dùng đang bật nhật ký).
+        registerActivityLifecycleCallbacks(ScreenLifecycleLogger())
         try {
             Texts.provider = ResourceTexts(this)
         } catch (e: RuntimeException) {
